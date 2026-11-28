@@ -2,12 +2,16 @@
 
 import torch
 from torch import nn
+from torch.nn import functional as F
 
 from model import _router_top1, _swiglu
 
 
 POLICIES = ("resident", "stage-copy", "cpu-blocks", "joint-copy")
 CUDA_POLICIES = ("stage-pinned", "joint-pinned", "async-copy")
+EXCHANGE_POLICY = "resident-fused-exchange"
+FUSED_POLICIES = ("resident-fused-router", "resident-fused-projections", EXCHANGE_POLICY)
+RESIDENT_POLICIES = ("resident", *FUSED_POLICIES)
 
 
 class RoutedFFN(nn.Module):
@@ -15,13 +19,34 @@ class RoutedFFN(nn.Module):
         super().__init__()
         self.cfg = ffn.cfg
         self.policy = policy
-        self.w_gate, self.w_up, self.w_out = ffn.w_gate, ffn.w_up, ffn.w_out
+        self.w_out = ffn.w_out
         dual = hasattr(ffn, "router2")
-        self.routers = nn.ModuleList((ffn.router1, ffn.router2) if dual else (ffn.router,))
+        routers = (ffn.router1, ffn.router2) if dual else (ffn.router,)
+        self.stages = len(routers)
+        self.fused_router = policy in ("resident-fused-router", "resident-fused-projections") and dual
+        self.fused_projections = policy == "resident-fused-projections"
+        if policy == EXCHANGE_POLICY:
+            if not dual:
+                raise ValueError("Fused exchange requires a two-stage FFN")
+            from composed_cuda import project_exchange
+
+            self.project_exchange = project_exchange
+        if self.fused_router:
+            self.register_buffer("router_weight", torch.cat(
+                tuple(router.weight.detach() for router in routers)
+            ), persistent=False)
+        else:
+            self.routers = nn.ModuleList(routers)
+        if self.fused_projections:
+            self.register_buffer("input_weight", torch.cat(
+                (ffn.w_gate.weight.detach(), ffn.w_up.weight.detach())
+            ), persistent=False)
+        else:
+            self.w_gate, self.w_up = ffn.w_gate, ffn.w_up
         self.register_buffer("swap_idx", ffn.swap_idx if dual else None, persistent=False)
         tables = (ffn.blocks1, ffn.blocks2) if dual else (ffn.blocks,)
         bank = torch.stack(tuple(table.detach().to(device="cpu", dtype=dtype) for table in tables))
-        if policy == "resident":
+        if policy in RESIDENT_POLICIES:
             self.register_buffer("bank", bank, persistent=False)
         else:
             # Kept as an ordinary tensor so module.to(cuda) leaves it on the host.
@@ -38,7 +63,7 @@ class RoutedFFN(nn.Module):
         return ids, prob.gather(-1, ids.unsqueeze(-1))
 
     def apply_stage(self, h, stage, ids):
-        if self.policy == "resident":
+        if self.policy in RESIDENT_POLICIES:
             selected = self.bank[stage, self.groups, ids]
         else:
             selected = self.bank[stage, self.host_groups, ids.to("cpu")]
@@ -52,9 +77,17 @@ class RoutedFFN(nn.Module):
         return torch.einsum("bsgi,bsgio->bsgo", h, selected)
 
     def forward(self, x):
-        h = _swiglu(self.w_gate(x), self.w_up(x)).unflatten(-1, (
-            self.cfg.n_groups, self.cfg.group_dim
-        ))
+        if self.fused_projections:
+            gate, up = F.linear(x, self.input_weight).chunk(2, dim=-1)
+        else:
+            gate, up = self.w_gate(x), self.w_up(x)
+        h = _swiglu(gate, up).unflatten(-1, (self.cfg.n_groups, self.cfg.group_dim))
+        if self.policy == EXCHANGE_POLICY:
+            routes = [self.route(x, router) for router in self.routers]
+            ids = torch.stack([route[0] for route in routes], dim=-2)
+            scores = torch.stack([route[1] for route in routes], dim=-3)
+            h = self.project_exchange(h, self.bank, ids, scores, self.swap_idx)
+            return self.w_out(h.flatten(-2))
         jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
         pinned_decode = self.policy in CUDA_POLICIES and x.is_cuda and x.numel() == x.shape[-1]
         if jointly_routed:
@@ -67,7 +100,13 @@ class RoutedFFN(nn.Module):
                 selected = selected.to(x.device)
             elif self.policy == "async-copy":
                 in_flight = self.enqueue_stages(selected, x.device)
-        for stage, router in enumerate(self.routers):
+        if self.fused_router:
+            logits = F.linear(x, self.router_weight).unflatten(
+                -1, (self.stages, self.cfg.n_groups, self.cfg.n_candidates)
+            )
+            prob, ids = _router_top1(logits, self.cfg.router_temp)
+            scores = prob.gather(-1, ids.unsqueeze(-1))
+        for stage in range(self.stages):
             if stage:
                 h = h.flatten(-2).index_select(-1, self.swap_idx).reshape_as(h)
             if jointly_routed:
@@ -82,8 +121,11 @@ class RoutedFFN(nn.Module):
                         weights = weights.to(x.device)
                 h = self.multiply(h, weights) * routes[stage][1]
             else:
-                ids, weight = self.route(x, router)
-                h = self.apply_stage(h, stage, ids) * weight
+                if self.fused_router:
+                    stage_ids, weight = ids[:, :, stage], scores[:, :, stage]
+                else:
+                    stage_ids, weight = self.route(x, self.routers[stage])
+                h = self.apply_stage(h, stage, stage_ids) * weight
         return self.w_out(h.flatten(-2))
 
     def enqueue_stages(self, selected, device):
@@ -100,7 +142,9 @@ class RoutedFFN(nn.Module):
 
 
 def install_policy(model, kind, dtype, *, policy):
-    if kind not in ("single", "two", "two_no_swap") or policy not in (*POLICIES, *CUDA_POLICIES):
+    if kind not in ("single", "two", "two_no_swap") or policy not in (
+        *POLICIES, *CUDA_POLICIES, *FUSED_POLICIES
+    ):
         raise ValueError("Unsupported model kind or execution policy")
     for layer in model.layers:
         layer.ffn = RoutedFFN(layer.ffn, policy, dtype)
@@ -110,18 +154,18 @@ def host_weight_bytes(model):
     return sum(
         layer.ffn.bank.numel() * layer.ffn.bank.element_size()
         for layer in model.layers
-        if isinstance(layer.ffn, RoutedFFN) and layer.ffn.policy != "resident"
+        if isinstance(layer.ffn, RoutedFFN) and layer.ffn.policy not in RESIDENT_POLICIES
     )
 
 
 def logical_transfer_bytes(model, dtype, policy):
     """Explicit FFN payload per incremental token on a CUDA device."""
-    if policy in ("reference", "resident"):
+    if policy in ("reference", *RESIDENT_POLICIES):
         return dict(device_to_host=0, host_to_device=0)
     bytes_per_value = torch.empty((), dtype=dtype).element_size()
-    keys = sum(len(layer.ffn.routers) * layer.ffn.cfg.n_groups for layer in model.layers)
+    keys = sum(layer.ffn.stages * layer.ffn.cfg.n_groups for layer in model.layers)
     elements = sum(
-        len(layer.ffn.routers) * layer.ffn.cfg.n_groups
+        layer.ffn.stages * layer.ffn.cfg.n_groups
         * layer.ffn.cfg.group_dim ** (1 if policy == "cpu-blocks" else 2)
         for layer in model.layers
     )

@@ -2,16 +2,19 @@
 
 import argparse
 import json
+import mmap
 import os
 from pathlib import Path
 from random import Random
+import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import time
 
 import torch
 
-from dac_pinned_store import direct_load, load_pinned
+from dac_pinned_store import direct_load, load_cache_aware, load_pinned, resident_pages
 from probe_expert_delivery import kernel_read_bytes, sha256
 
 
@@ -37,6 +40,66 @@ def timed_delivery(fetch, x):
     )
 
 
+def warm_windows(path, length, window_bytes, fraction, geometry):
+    windows = (length + window_bytes - 1) // window_bytes
+    warm_count = round(windows * fraction)
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.posix_fadvise(fd, 0, length, os.POSIX_FADV_DONTNEED)
+        os.posix_fadvise(fd, 0, length, os.POSIX_FADV_RANDOM)
+        for index in range(warm_count):
+            window = index if geometry == "prefix" else index * windows // warm_count
+            offset = window * window_bytes
+            size = min(window_bytes, length - offset)
+            if len(os.pread(fd, size, offset)) != size:
+                raise OSError(f"Short warm-up read at {offset}")
+        pages = resident_pages(fd, length)
+        return pages.count(1) / len(pages)
+    finally:
+        os.close(fd)
+
+
+def replay_partial_cache(args, source, shape, factory, x, length):
+    window = args.cache_window_mib * 2**20
+    rng = Random(args.seed)
+    trials, reference = [], None
+    with TemporaryDirectory(dir=args.private_scratch, prefix="micro-page-probe-") as temp:
+        path = Path(temp) / source.name
+        shutil.copyfile(source, path)
+        with path.open("rb") as stream:
+            os.fsync(stream.fileno())
+        for geometry in args.cache_geometries:
+            fractions = list(args.cache_fractions)
+            rng.shuffle(fractions)
+            for fraction in fractions:
+                for round_no in range(args.warmup + args.rounds):
+                    order = ["direct", "buffered", "adaptive"]
+                    rng.shuffle(order)
+                    for method in order:
+                        residency = warm_windows(path, length, window, fraction, geometry)
+                        details = dict(direct_bytes=length if method == "direct" else 0, segments=1)
+
+                        def load():
+                            if method == "adaptive":
+                                weights, reads = load_cache_aware(path, shape, factory, chunk_bytes=window,
+                                                                warm_threshold=args.warm_threshold)
+                                details.update(reads)
+                                return weights
+                            return load_pinned(path, shape, factory, direct=method == "direct", drop_cache=False)
+
+                        output, sample = timed_delivery(load, x)
+                        if reference is None:
+                            reference = output
+                        torch.testing.assert_close(output, reference, rtol=0, atol=0)
+                        if round_no >= args.warmup:
+                            trials.append(dict(geometry=geometry, fraction=fraction, resident_before=residency,
+                                               round=round_no - args.warmup + 1, method=method, **sample, **details))
+    return dict(schema="micro-dac-partial-cache-v1", scope="one expert, privately warmed file pages",
+                weight_sha256=sha256(source), payload_bytes=length, window_bytes=window,
+                warm_threshold=args.warm_threshold, seed=args.seed, bitwise_same_output=True,
+                layer=args.layer, expert=args.expert, dtype="float16", tokens=args.tokens, trials=trials)
+
+
 @torch.inference_mode()
 def run(args):
     root = args.mecc_root.resolve()
@@ -53,6 +116,11 @@ def run(args):
     path = Path(store.path(uid))
     if not store.has(uid):
         raise ValueError(f"Missing matching source expert {path}")
+    torch.manual_seed(args.seed)
+    x = torch.randn((args.tokens, args.hidden), dtype=torch.float16, device="cuda")
+    if args.cache_fractions is not None:
+        result = replay_partial_cache(args, path, store.shapes, ExpertWeights, x, store.total_bytes)
+        return dict(result, dac_revision=revision, store_source_sha256=sha256(source_path))
     methods = {
         "pinned_direct": lambda: direct_load(path, store.shapes, ExpertWeights),
     }
@@ -69,8 +137,6 @@ def run(args):
             methods["dac_buffered_pinned"] = lambda: load_pinned(
                 path, store.shapes, ExpertWeights, direct=False
             )
-    torch.manual_seed(args.seed)
-    x = torch.randn((args.tokens, args.hidden), dtype=torch.float16, device="cuda")
     rng = Random(args.seed)
     reference = None
     trials = []
@@ -111,9 +177,22 @@ def main():
                           help="Use an unconstrained, prewarmed OS file cache in the buffered control")
     controls.add_argument("--isolate-staging", action="store_true",
                           help="Also measure a buffered cold read into the same aligned pinned tensor")
+    controls.add_argument("--cache-fractions", nargs="+", type=float,
+                          help="Probe buffered/direct mixtures on a private copy, with these warm fractions")
+    parser.add_argument("--private-scratch", type=Path)
+    parser.add_argument("--cache-window-mib", type=int, default=8)
+    parser.add_argument("--warm-threshold", type=float, default=0.65)
+    parser.add_argument("--cache-geometries", nargs="+", choices=("prefix", "striped"),
+                        default=("prefix", "striped"))
     args = parser.parse_args()
     if min(args.hidden, args.intermediate, args.tokens, args.rounds) < 1 or args.warmup < 0:
         parser.error("Positive tensor and benchmark dimensions are required")
+    if args.cache_fractions is not None and (
+        args.private_scratch is None or not args.private_scratch.is_dir() or
+        args.cache_window_mib < 1 or args.cache_window_mib * 2**20 % mmap.PAGESIZE or
+        not 0 < args.warm_threshold <= 1 or any(not 0 <= f <= 1 for f in args.cache_fractions)
+    ):
+        parser.error("Partial cache probes require private scratch, aligned windows and valid fractions")
     print(json.dumps(run(args), indent=2))
 
 

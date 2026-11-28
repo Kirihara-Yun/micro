@@ -3,6 +3,7 @@
 import argparse
 from collections import OrderedDict
 from contextlib import ExitStack
+import hashlib
 import os
 import json
 import mmap
@@ -55,6 +56,11 @@ def read_data(handle, buffer):
         raise OSError(f"Short expert read: {read}")
 
 
+def sample_pages(buffer):
+    # Demand-touch each page without making another full-weight copy.
+    return buffer[::mmap.PAGESIZE]
+
+
 def run(args):
     root, limit = scope()
     routes = json.loads(args.routes.read_text(encoding="utf-8"))
@@ -74,6 +80,7 @@ def run(args):
         raise ValueError("The cgroup is too small to hold one delivery buffer")
     initial_memory = memory(root)
     records = []
+    contents = hashlib.sha256() if args.verify_pages or args.method == "kernel_mmap" else None
     with ExitStack() as handles:
         files = {}
         flags = os.O_RDONLY | (os.O_DIRECT if args.method == "explicit_lru" else 0)
@@ -83,14 +90,22 @@ def run(args):
             files[key] = fd
         cache = OrderedDict()
         scratch = handles.enter_context(mmap.mmap(-1, size)) if args.method == "kernel" else None
+        mapped = {
+            key: handles.enter_context(mmap.mmap(fd, size, access=mmap.ACCESS_READ))
+            for key, fd in files.items()
+        } if args.method == "kernel_mmap" else {}
         for token_index, token in enumerate(routes):
             before = process_reads()
             began = time.perf_counter()
             for key in token:
                 if scratch is not None:
-                    read_data(files[key], scratch)
+                    buffer = scratch
+                    read_data(files[key], buffer)
+                elif mapped:
+                    buffer = mapped[key]
                 elif key in cache:
                     cache.move_to_end(key)
+                    buffer = cache[key]
                 else:
                     if len(cache) >= slots:
                         _, buffer = cache.popitem(last=False)
@@ -98,6 +113,8 @@ def run(args):
                         buffer = handles.enter_context(mmap.mmap(-1, size))
                     read_data(files[key], buffer)
                     cache[key] = buffer
+                if contents is not None:
+                    contents.update(sample_pages(buffer))
             elapsed_ms = (time.perf_counter() - began) * 1000
             if token_index >= args.warm_tokens:
                 records.append(dict(token=token_index, ms=elapsed_ms,
@@ -108,6 +125,8 @@ def run(args):
                 scope="CPU-only expert payload replay in a private cgroup; no GPU forward",
                 limit_bytes=limit, reserve_bytes=args.reserve_bytes,
                 payload_bytes=size, explicit_slots=slots if args.method == "explicit_lru" else None,
+                sampled_content_sha256=contents.hexdigest() if contents is not None else None,
+                sampled_bytes_per_expert=size // mmap.PAGESIZE if contents is not None else None,
                 warm_tokens=args.warm_tokens, initial_memory=initial_memory,
                 final_memory=final_memory, trials=records)
 
@@ -123,10 +142,12 @@ def main():
         command.add_argument("--experts", type=int, default=8)
     staging.add_argument("--out", type=Path, required=True)
     replay.add_argument("--routes", type=Path, required=True)
-    replay.add_argument("--method", choices=("kernel", "explicit_lru"), required=True)
+    replay.add_argument("--method", choices=("kernel", "kernel_mmap", "explicit_lru"), required=True)
     replay.add_argument("--tokens", type=int, default=64)
     replay.add_argument("--warm-tokens", type=int, default=8)
     replay.add_argument("--reserve-bytes", type=int, default=64 * 2**20)
+    replay.add_argument("--verify-pages", action="store_true",
+                        help="Record a digest of one byte from each page of every expert access")
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args)

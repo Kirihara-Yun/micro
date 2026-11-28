@@ -26,6 +26,25 @@ def benchmark_bars(record):
     return bars
 
 
+def summarize_physical(cases, scale):
+    rows = []
+    for run in cases.values():
+        if not run["bitwise_same_output"]:
+            raise ValueError("Unequal physical replay output")
+        starts = {(policy["resident_bytes"], policy["gpu_staging_bytes"])
+                  for policy in run["trials"].values()}
+        if len(starts) != 1:
+            raise ValueError("Unequal physical replay byte budget")
+    for key, title in (("whole_mean", "整专家"), ("joint_tiled_tail", "联合分片"),
+                       ("uniform", "均匀分片")):
+        samples = [sorted(row["ms"] for row in case["trials"][key]["trials"])
+                   for case in cases.values()]
+        rows.append(dict(label=title, whole=key == "whole_mean",
+                         mean=mean(mean(sample) for sample in samples) / scale,
+                         p95=mean(sample[ceil(0.95 * len(sample)) - 1] for sample in samples) / scale))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -63,26 +82,10 @@ def main():
                 bars.append(dict(label=f"L{layer} · {'直读' if direct else '原生'}",
                                  direct=direct, p95=p95, p50=median(samples)))
         result["dac_cache"] = bars
-    physical = args.directory / "physical_tile_residency.json"
-    if physical.exists():
-        cases = read(physical)
-        rows = []
-        for direction in ("forward", "reverse"):
-            run = cases[direction]
-            if not run["bitwise_same_output"]:
-                raise ValueError("Unequal physical replay output")
-            starts = {(policy["resident_bytes"], policy["gpu_staging_bytes"])
-                      for policy in run["trials"].values()}
-            if len(starts) != 1:
-                raise ValueError("Unequal physical replay byte budget")
-        for key, title in (("whole_mean", "整专家"), ("joint_tiled_tail", "联合分片"),
-                           ("uniform", "均匀分片")):
-            samples = [sorted(row["ms"] for row in case["trials"][key]["trials"])
-                       for case in cases.values()]
-            rows.append(dict(label=title, whole=key == "whole_mean",
-                             mean=mean(mean(sample) for sample in samples),
-                             p95=mean(sample[ceil(0.95 * len(sample)) - 1] for sample in samples)))
-        result["physical"] = rows
+    for suffix, key, scale in (("", "physical", 1), ("_16", "physical16", 1000)):
+        physical = args.directory / f"physical_tile_residency{suffix}.json"
+        if physical.exists():
+            result[key] = summarize_physical(read(physical), scale)
     fineweb = args.directory / "fineweb_incremental_residency.json"
     if fineweb.exists():
         sample = read(fineweb)
@@ -132,6 +135,19 @@ def main():
                     rows[regime].append(dict(label=labels[method], whole=method == "dac_native",
                                              ms=median(row["complete_ms"] for row in samples)))
         result["staging"] = rows
+    partial_pages = args.directory / "dac_partial_page_cache.json"
+    if partial_pages.exists():
+        record = read(partial_pages)
+        if not record["bitwise_same_output"]:
+            raise ValueError("Adaptive reader changed the output")
+        trials = record["trials"]
+        result["partial_pages"] = {
+            method: [dict(fraction=fraction, ms=median(t["complete_ms"] for t in trials
+                                                      if t["geometry"] == "prefix" and t["method"] == method
+                                                      and t["fraction"] == fraction))
+                     for fraction in sorted({t["fraction"] for t in trials})]
+            for method in ("direct", "buffered", "adaptive")
+        }
     host = args.directory / "host_cache_cgroup.json"
     if host.exists():
         rows = []
@@ -154,6 +170,19 @@ def main():
                  p95=records[key]["p95_missing_tiles"], whole="whole" in key)
             for key, label in titles
         ]
+    bounds = args.directory / "fineweb_placement_bounds.json"
+    if bounds.exists():
+        result["placement_bounds"] = [
+            dict(label="原序拆分" if name == "sequential" else f"拆分 {name}",
+                 p95=run["heldout_paired_bootstrap"]["deltas"]["p95_missing_tiles"],
+                 tail=run["heldout_paired_bootstrap"]["deltas"]["tail_mean_missing_tiles"])
+            for name, run in read(bounds).items()
+        ]
+    training = args.directory / "matched_training_100m.json"
+    if training.exists():
+        runs = read(training)["runs"]
+        pair = runs["two_no_swap"]["val_nll"] - runs["two"]["val_nll"]
+        result["matched_training"] = dict(swap_gain=pair, **runs)
     target = args.directory / "deck_evidence.json"
     target.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

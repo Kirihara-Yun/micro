@@ -13,6 +13,13 @@ from probe_expert_delivery import Delivery, Shape, kernel_read_bytes, sha256
 
 
 def placement(plan, budget, mode, layers):
+    if mode.startswith("global_"):
+        selected = plan["global_budget_fit"][str(budget)][mode]
+        if {int(layer) for layer in selected} != set(layers):
+            raise ValueError("A cross-layer plan must be replayed across all fitted layers")
+        if sum(map(sum, selected.values())) != len(layers) * budget:
+            raise ValueError("Unequal global residence budget")
+        return {layer: selected[str(layer)] for layer in layers}
     result = {}
     for layer in layers:
         key = str(layer)
@@ -59,9 +66,10 @@ def run_plan(args, capture, shape, plan, handles, paths):
     delivery = Delivery(shape, "pipeline", "pinned-direct", None)
     staging_bytes = sum(slot.nbytes for slot in delivery.device)
     start = sum(capture["prompt_lengths"][:args.fit_requests])
-    hidden = {layer: capture["activations"][layer][start:start+args.tokens].to("cuda")
+    stop = start + args.token_stride * args.tokens
+    hidden = {layer: capture["activations"][layer][start:stop:args.token_stride].to("cuda")
               for layer in args.layers}
-    selected = {layer: capture["routes"][layer][start:start+args.tokens].tolist()
+    selected = {layer: capture["routes"][layer][start:stop:args.token_stride].tolist()
                 for layer in args.layers}
     output, trials = [], []
     torch.cuda.synchronize()
@@ -88,7 +96,8 @@ def run_plan(args, capture, shape, plan, handles, paths):
         reads = kernel_read_bytes() - before
         if reads != missing * shape.expert_bytes // shape.tiles:
             raise RuntimeError(f"Kernel reads {reads} disagree with missing tiles {missing}")
-        trials.append(dict(token=token, ms=elapsed_ms, missing_tiles=missing, kernel_read_bytes=reads))
+        trials.append(dict(token=token, capture_index=start + args.token_stride * token,
+                           ms=elapsed_ms, missing_tiles=missing, kernel_read_bytes=reads))
     return dict(resident_bytes=device_bytes, gpu_staging_bytes=staging_bytes,
                 host_staging_bytes=delivery.host_bytes,
                 cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
@@ -107,14 +116,12 @@ def replay(args):
         raise ValueError("Plans were fitted from a different capture")
     if plans["split_seed"] is not None or plans["fit_requests"] != args.fit_requests:
         raise ValueError("Physical replay requires the original order and matching fit boundary")
-    if args.tokens > sum(capture["prompt_lengths"][args.fit_requests:]):
+    if (args.tokens - 1) * args.token_stride >= sum(capture["prompt_lengths"][args.fit_requests:]):
         raise ValueError("Too few held-out tokens")
     hidden = capture["activations"][args.layers[0]].size(-1)
     shape = Shape(hidden, args.intermediate, plans["tiles_per_expert"])
     records, reference = {}, None
-    order = ("uniform", "joint_tiled_tail", "whole_mean") if args.reverse else (
-        "whole_mean", "joint_tiled_tail", "uniform"
-    )
+    order = list(reversed(args.policies)) if args.reverse else args.policies
     with ExitStack() as handles:
         files, paths = open_layouts(handles, args.layouts, args.layers, capture["num_experts"], shape)
         for policy in order:
@@ -128,7 +135,9 @@ def replay(args):
     print(json.dumps(dict(
         schema="micro-mixtral-tile-residency-v1", device=torch.cuda.get_device_name(),
         scope="selected layers and captured expert inputs; identical GPU tile order",
-        layers=args.layers, tokens=args.tokens, resident_tiles_per_layer=args.budget_tiles,
+        layers=args.layers, tokens=args.tokens, token_stride=args.token_stride,
+        resident_tiles_per_layer=None if any(p.startswith("global_") for p in order) else args.budget_tiles,
+        budget_tiles_per_layer_equivalent=args.budget_tiles,
         tile_bytes=shape.expert_bytes // shape.tiles, bitwise_same_output=True,
         capture_sha256=sha256(args.capture), plan_sha256=sha256(args.plans), trials=records,
     ), indent=2))
@@ -142,12 +151,17 @@ def main():
     parser.add_argument("--layers", type=int, nargs="+", default=[0, 15])
     parser.add_argument("--budget-tiles", type=int, default=8)
     parser.add_argument("--tokens", type=int, default=48)
+    parser.add_argument("--token-stride", type=int, default=1)
     parser.add_argument("--fit-requests", type=int, default=10)
     parser.add_argument("--intermediate", type=int, default=14336)
     parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--policies", nargs="+", choices=("uniform", "whole_mean", "whole_tail",
+                        "joint_tiled_tail", "global_whole_mean", "global_whole_tail", "global_tiled_tail"),
+                        default=("whole_mean", "joint_tiled_tail", "uniform"))
     args = parser.parse_args()
-    if min(args.tokens, args.fit_requests, args.intermediate) < 1 or len(set(args.layers)) != len(args.layers):
-        parser.error("Use positive trial sizes and distinct layers")
+    if (min(args.tokens, args.fit_requests, args.intermediate, args.token_stride) < 1
+            or len(set(args.layers)) != len(args.layers) or len(set(args.policies)) != len(args.policies)):
+        parser.error("Use positive trial sizes and distinct layers and policies")
     replay(args)
 
 

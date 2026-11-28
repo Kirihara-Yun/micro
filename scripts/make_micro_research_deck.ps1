@@ -1,332 +1,298 @@
 param(
     [Parameter(Mandatory=$true)][string]$Template,
     [Parameter(Mandatory=$true)][string]$Output,
-    [string]$Evidence
+    [Parameter(Mandatory=$true)][string]$Evidence
 )
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference='Stop'
+function RGB([string]$h) { [Convert]::ToInt32($h.Substring(0,2),16)+256*[Convert]::ToInt32($h.Substring(2,2),16)+65536*[Convert]::ToInt32($h.Substring(4,2),16) }
+$navy=RGB '163A62'; $ink=RGB '172B3D'; $muted=RGB '425B72'; $bg=RGB 'FFFFFF'
+$blue=RGB '2866A1'; $soft=RGB 'E8F1F8'; $line=RGB 'BBCAD8'; $white=RGB 'FFFFFF'
+$black=RGB '151515'; $red=RGB 'DE342D'; $amberText=RGB 'A67240'
 
-function RGB([string]$hex) {
-    [Convert]::ToInt32($hex.Substring(0,2),16) + 256*[Convert]::ToInt32($hex.Substring(2,2),16) +
-      65536*[Convert]::ToInt32($hex.Substring(4,2),16)
-}
-
-$ink=RGB '142F49'; $blue=RGB '2865A0'; $pale=RGB 'E9F1F8'; $muted=RGB '516676'
-$light=RGB 'F3F6F8'; $rule=RGB 'B5C8D9'; $accent=RGB 'AE642B'; $white=RGB 'FFFFFF'
-
-function Box($s,$x,$y,$w,$h,$color) {
+function Rect($s,$x,$y,$w,$h,$color) {
     $a=$s.Shapes.AddShape(1,$x,$y,$w,$h)
-    $a.Fill.ForeColor.RGB=$color
-    $a.Line.Visible=0
+    $a.Fill.Solid(); $a.Fill.ForeColor.RGB=$color; $a.Line.Visible=0
 }
-
-function Label($s,$x,$y,$w,$h,[string]$text,[int]$size,$color,[bool]$bold=$false,[int]$align=1) {
+function Txt($s,$x,$y,$w,$h,[string]$text,[int]$size,$color,[bool]$bold=$false,[int]$align=1) {
     $a=$s.Shapes.AddTextbox(1,$x,$y,$w,$h)
-    $frame=$a.TextFrame
-    $frame.MarginLeft=0; $frame.MarginRight=0; $frame.MarginTop=0; $frame.MarginBottom=0
-    $frame.WordWrap=-1
-    $range=$frame.TextRange
-    $range.Text=$text
-    $range.Font.Name='Times New Roman'
-    $range.Font.NameFarEast='Microsoft YaHei'
-    $range.Font.Size=$size
-    $range.Font.Color.RGB=$color
-    $range.Font.Bold=$(if ($bold) {-1} else {0})
-    $range.ParagraphFormat.Alignment=$align
+    $f=$a.TextFrame
+    $f.MarginLeft=0; $f.MarginRight=0; $f.MarginTop=0; $f.MarginBottom=0; $f.WordWrap=-1
+    $f.AutoSize=0
+    $r=$f.TextRange; $r.Text=$text
+    $r.Font.Name='Times New Roman'; $r.Font.NameFarEast='SimSun'; $r.Font.Size=$size
+    $r.Font.Color.RGB=$color; $r.Font.Bold=$(if($bold){-1}else{0}); $r.ParagraphFormat.Alignment=$align
+    $a.Width=$w; $a.Height=$h
 }
-
-function Page([string]$title,[string]$subtitle,[string]$takeaway,[string]$source) {
+function Segment($s,$x1,$y1,$x2,$y2,$color,[float]$weight=1,[bool]$arrow=$false) {
+    $a=$s.Shapes.AddLine($x1,$y1,$x2,$y2)
+    $a.Line.ForeColor.RGB=$color; $a.Line.Weight=$weight
+    if($arrow){$a.Line.EndArrowheadStyle=3}
+}
+function Blank {
     $s=$script:deck.Slides.Add($script:deck.Slides.Count+1,12)
-    $s.FollowMasterBackground=0
-    $s.Background.Fill.ForeColor.RGB=$white
-    Label $s 45 12 870 47 $title 28 (RGB '161616') $true 2
-    Box $s 0 66 960 2 $blue
-    Box $s 48 87 7 7 $blue
-    Label $s 65 80 842 53 $subtitle 16 $ink
-    Box $s 55 476 850 1 $rule
-    Label $s 55 488 850 25 $takeaway 16 $ink $true 2
-    Label $s 55 520 842 13 $source 9 $muted
-    Label $s 908 519 18 13 $s.SlideIndex 10 $blue $false 3
+    $s.DisplayMasterShapes=0; $s.FollowMasterBackground=0; $s.Background.Fill.Solid()
+    $s.Background.Fill.ForeColor.RGB=$bg
     return $s
 }
-
-function Panel($s,$x,$y,$w,$h,$title) {
-    Box $s $x $y $w $h $light
-    Label $s ($x+14) ($y+10) ($w-28) 27 $title 17 $ink $true
-    Box $s ($x+14) ($y+42) ($w-28) 1 $rule
+function Page([string]$section,[string]$title,[string]$subtitle,[string]$source,[string]$notes) {
+    $s=Blank
+    Txt $s 42 9 876 43 "$($section): $title" 28 $black $true 2
+    Rect $s 0 66 960 2 $navy
+    Rect $s 55 79 8 8 $blue
+    Txt $s 73 74 825 69 $subtitle 17 $ink $true
+    Segment $s 61 472 898 472 $line
+    Txt $s 61 514 804 17 $source 9 $muted
+    Txt $s 871 510 45 19 ([string]($s.SlideIndex-$script:original)) 11 $red $false 3
+    Notes $s $notes
+    return $s
 }
-
-function Bars($s,$x,$y,$w,$extent,$items,[string]$units,[int]$spacing=37) {
-    for($i=0;$i -lt $items.Count;$i++){
-        $item=$items[$i]
-        $top=$y+($i*$spacing)
-        $barWidth=($w-147)*$item.Value/$extent
-        Label $s $x ($top+1) 130 28 $item.Name 13 $ink
-        if ($barWidth -gt 0) { Box $s ($x+127) $top $barWidth 24 $item.Color }
-        Label $s ($x+131+$barWidth) ($top+2) 75 24 ($item.Display+$units) 13 $ink $true
+function Notes($s,[string]$value) {
+    $s.NotesPage.Shapes.Placeholders.Item(2).TextFrame.TextRange.Text=$value
+}
+function Heading($s,$x,$y,$w,$text) { Txt $s $x $y $w 28 $text 18 $navy $true 2 }
+function Band($s,[string]$value) {
+    Txt $s 61 480 837 26 $value 16 $navy $true 2
+}
+function Node($s,$x,$y,$w,$h,$title,$body,[bool]$active=$false) {
+    Rect $s $x $y $w $h $(if($active){$blue}else{$soft})
+    Txt $s ($x+12) ($y+11) ($w-24) 29 $title 17 $(if($active){$white}else{$ink}) $true
+    if($body){Txt $s ($x+12) ($y+43) ($w-24) ($h-44) $body 13 $(if($active){$white}else{$muted})}
+}
+function Bar($s,$x,$y,$label,$value,$scale,$display,$color) {
+    Txt $s $x ($y-1) 114 24 $label 14 $muted
+    $w=$value*$scale
+    if($w -gt 0){Rect $s ($x+116) $y $w 20 $color}
+    Txt $s ($x+125+$w) ($y-2) 82 25 $display 15 $ink $true
+}
+function TileRow($s,$x,$y,[int]$kept,$caption) {
+    for($i=0;$i -lt 4;$i++){
+        Rect $s ($x+($i*67)) $y 59 38 $(if($i -lt $kept){$blue}else{$line})
     }
+    Txt $s $x ($y+45) 257 28 $caption 14 $muted
+}
+function Highlight($s,$x,$y,$value,$caption) {
+    Txt $s $x $y 260 65 $value 48 $navy $true 2
+    Txt $s ($x+1) ($y+67) 264 40 $caption 16 $muted $false 2
 }
 
-function Stat($s,$x,$y,$w,$value,$caption) {
-    Box $s $x $y $w 88 $pale
-    Label $s ($x+8) ($y+5) ($w-16) 39 $value 33 $blue $true 2
-    Label $s ($x+8) ($y+51) ($w-16) 31 $caption 13 $ink $false 2
-}
-
-function Row($s,$x,$y,$w,$tag,$detail) {
-    Box $s $x $y $w 50 $pale
-    Box $s $x $y 4 50 $blue
-    Label $s ($x+12) ($y+7) 140 35 $tag 15 $ink $true
-    Label $s ($x+153) ($y+7) ($w-161) 40 $detail 13 $ink
-}
-
-function CompareMeanTail($s,$rows,$leftTitle,$rightTitle,$leftMax,$rightMax) {
-    Panel $s 62 143 412 294 $leftTitle
-    $left=@(foreach($row in $rows){
-        @{Name=$row.label; Value=$row.mean; Display=('{0:F1}' -f $row.mean); Color=$(if($row.whole){$rule}else{$blue})}
-    })
-    Bars $s 78 204 325 $leftMax $left ''
-    Panel $s 492 143 406 294 $rightTitle
-    $right=@(foreach($row in $rows){
-        @{Name=$row.label; Value=$row.p95; Display=('{0:F0}' -f $row.p95); Color=$(if($row.whole){$rule}else{$blue})}
-    })
-    Bars $s 507 204 320 $rightMax $right ''
-}
-
-$data=$null
-if($Evidence -and (Test-Path -LiteralPath $Evidence)) {
-    $data=Get-Content -LiteralPath $Evidence -Raw -Encoding UTF8 | ConvertFrom-Json
-}
+$data=Get-Content -LiteralPath $Evidence -Raw -Encoding UTF8 | ConvertFrom-Json
 $app=New-Object -ComObject PowerPoint.Application
-$sourceDeck=$app.Presentations.Open((Resolve-Path -LiteralPath $Template).Path,-1,0,0)
+$templatePath=(Resolve-Path -LiteralPath $Template).Path
 $outputPath=[IO.Path]::GetFullPath($Output)
-if($outputPath -eq $sourceDeck.FullName){throw 'Keep the source template intact'}
+if($templatePath -eq $outputPath){throw 'Use a separate output file'}
 [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($outputPath))
-$temp=Join-Path ([IO.Path]::GetDirectoryName($outputPath)) ('.micro-'+[guid]::NewGuid().ToString()+'.pptx')
-$sourceDeck.SaveCopyAs($temp)
-$sourceDeck.Close()
+$temp=Join-Path ([IO.Path]::GetDirectoryName($outputPath)) ('.micro-'+[guid]::NewGuid()+'.pptx')
+$source=$app.Presentations.Open($templatePath,-1,0,0)
+try {$source.SaveCopyAs($temp)} finally {$source.Close()}
 $script:deck=$app.Presentations.Open($temp,0,0,0)
+$script:original=$deck.Slides.Count
 try {
-    $original=$deck.Slides.Count
-
-    $s=Page 'micro：从整专家缓存到可分段权重交付' '单卡 MoE 研究进展。用原生 baseline 定位瓶颈，用固定权重、固定输入和固定预算检验子专家交付。' '优先验证关键路径和容量收益，再决定是否扩大训练。' '2026-11-28 组会研究记录  |  A100 80GB PCIe  |  micro'
-    Stat $s 62 153 253 '3/3' '跨组交换的验证 NLL 改善方向一致'
-    Stat $s 353 153 253 '2' '同一层输入确定两阶段的精确路由'
-    Stat $s 644 153 253 '1' '一块 A100 上的可复现实验'
-    Panel $s 62 269 835 173 '本轮要决定什么'
-    Row $s 78 321 802 '系统路径' '哪些收益来自少搬字节，哪些来自更早就绪，哪些只是忽略了暂存预算？'
-    Row $s 78 380 802 '科研判断' '保留有证据的组成模型，把机制对照与新贡献分开，给负结果明确的停止条件。'
-
-    $s=Page '原生 baseline 回答不同机制问题' '三条路径各有自己的模型、权重格式和后端。统一记录实验配置，同模型收益用匹配对照归因。' 'micro 的待证问题是同一次前向中的精确请求如何按依赖交付。' 'Pre-Gated MoE · ISCA 2024  |  KTransformers · SOSP 2025  |  DAC 27 MECC'
-    Panel $s 62 140 835 300 '三条可复现路径'
-    Row $s 78 194 802 'Pre-Gated MoE' 'Switch T5。用上一块的门控提前选中专家，异步搬权重到 GPU。源码 6b0a666。'
-    Row $s 78 259 802 'KTransformers' 'Mixtral。CPU 专家核与 GPU 主干协作，需匹配精度和 CPU 后端。源码 ca198c5。'
-    Row $s 78 324 802 'DAC 27 MECC' '完整专家、初始放置和 HBM/CPU 联合替换。已有真实整专家工作负载与原生冒烟。'
-    Label $s 78 395 802 26 '以上原生系统保留独立复现入口，PyTorch 对照用于隔离机制。' 14 $muted
-
-    $s=Page '跨组交换的质量收益可重复，幅度有波动' '50M tokens。每个种子内匹配初始化和训练条件，比较跨组交换与恒等索引。' '平均改善 0.0147 NLL。双阶段的解码成本要另外解决。' 'REPORT_SWAP_FOLLOWUP.md  |  855aae1  |  NLL(恒等) − NLL(交换)'
-    Panel $s 62 142 490 294 '三个配对种子的 NLL 改善'
-    Bars $s 80 213 388 0.03 @(
-        @{Name='20261123'; Value=.0258; Display='0.0258'; Color=$blue},
-        @{Name='20261124'; Value=.0128; Display='0.0128'; Color=$blue},
-        @{Name='20261125'; Value=.0056; Display='0.0056'; Color=$blue}
-    ) ''
-    Panel $s 576 142 321 294 '结果怎样用'
-    Label $s 593 204 284 77 '三个终点都为正。最小效应只有最大效应的约五分之一。' 17 $ink
-    Label $s 593 296 284 94 'Profiler 中双阶段的路由、索引和块乘均更重。硬件优化必须单独测量。' 16 $ink
-
-    $s=Page '两阶段调度：同一输入决定全部请求' '路由同时可知，激活仍沿第一阶段、通道交换、第二阶段流动。固定 checkpoint 可直接比较三种交付顺序。' '先保留同步合并。当前 PyTorch 异步事件与提交开销超过可覆盖窗口。' 'A100 BF16 固定 token 回放  |  两个 checkpoint  |  3 轮每轮 P50 的中位数'
-    Panel $s 62 141 412 299 '模型依赖'
-    Row $s 79 193 377 '输入 x' '路由器 1 与路由器 2 同时读 x'
-    Row $s 79 255 377 '第一阶段' '选块 → 组内乘 → 通道交换'
-    Row $s 79 317 377 '第二阶段' '使用交换后激活和自己的块'
-    Panel $s 491 141 406 299 '种子 20261123 的 P50'
-    Bars $s 510 199 315 6 @(
-        @{Name='全驻留'; Value=4.432; Display='4.43'; Color=$rule},
-        @{Name='逐阶段同步'; Value=5.277; Display='5.28'; Color=$blue},
-        @{Name='联合同步'; Value=4.989; Display='4.99'; Color=$blue},
-        @{Name='分阶段异步'; Value=5.768; Display='5.77'; Color=$accent}
-    ) ' ms'
-    Label $s 509 369 360 55 '异步为 pinned 对照。对应联合 pinned 路径为 5.12 ms。' 12 $muted
-
-    $s=Page '真实 Mixtral 权重：提早开算与整体完成' 'FP16 单专家 336 MiB。整专家和分片读相同的权重字节；直接读入对齐的 pinned 内存，避免中间复制。' '首片更早可用，整体完成仍由剩余读取决定。' '三名真实 Mixtral 专家  |  Linux O_DIRECT  |  FP16  |  先导批次'
-    Panel $s 62 144 834 296 'L15 E3 首批计算时间与完整输出时间'
-    $whole=330.03; $pipe=325.04; $firstWhole=329.72; $firstPipe=83.43
-    if($data -and $data.mixtral){$whole=$data.mixtral.whole; $pipe=$data.mixtral.pipeline; $firstWhole=$data.mixtral.first_whole; $firstPipe=$data.mixtral.first_pipeline}
-    Bars $s 80 207 610 360 @(
-        @{Name='整专家 · 开算'; Value=$firstWhole; Display=('{0:F1}' -f $firstWhole); Color=$rule},
-        @{Name='四分片 · 开算'; Value=$firstPipe; Display=('{0:F1}' -f $firstPipe); Color=$blue},
-        @{Name='整专家 · 完成'; Value=$whole; Display=('{0:F1}' -f $whole); Color=$rule},
-        @{Name='四分片 · 完成'; Value=$pipe; Display=('{0:F1}' -f $pipe); Color=$blue}
-    ) ' ms'
-    Label $s 79 381 783 39 '四分片双缓冲的显存权重暂存为 168 MiB，整专家为 336 MiB。文件系统直读无法证明 RAID 控制器冷缓存。' 13 $muted
-
-    if($data -and $data.geometry){
-        $s=Page '分片越细，首片越早，整体完成有拐点' '固定 L15 E3 权重和 batch=1。各配置使用两槽流水、对齐 pinned 直读，读入同样的 336 MiB。' '四片在本设备上最快。继续细分可压低暂存，但要付出更多读取请求。' '原始数据 expert_delivery_raw.jsonl  |  每配置 7 次  |  图示为中位数'
-        Panel $s 62 143 412 293 '至首批 GPU 计算（ms）'
-        $starts=@(foreach($row in $data.geometry){
-            @{Name=([string]$row.tiles+' 片'); Value=$row.first_compute_p50_ms; Display=('{0:F1}' -f $row.first_compute_p50_ms); Color=$blue}
-        })
-        Bars $s 78 203 326 180 $starts ''
-        Panel $s 491 143 406 293 '至完整专家输出（ms）'
-        $ends=@(foreach($row in $data.geometry){
-            @{Name=([string]$row.tiles+' 片'); Value=$row.wall_p50_ms; Display=('{0:F1}' -f $row.wall_p50_ms); Color=$(if($row.tiles -eq 4){$blue}else{$rule})}
-        })
-        Bars $s 507 203 319 390 $ends ''
-        Label $s 78 369 780 45 '2、4、8、16 片的 GPU 权重暂存预算实际用量分别为 336、168、84、42 MiB。' 13 $muted
-
-        $s=Page '真正少读权重，比提前开算更有效' '在相同八分片执行器里提高预驻留份额。每次仍执行整个专家，GPU 汇总全部分片。' '单专家结果显示字节缩减的潜力。多专家等字节驻留必须在真实路由上复验。' 'L15 E3 · batch=1  |  每配置 7 次  |  O_DIRECT 请求与内核读取字节均已核对'
-        Panel $s 62 143 408 294 '剩余直读权重（MiB）'
-        $bytes=@(foreach($row in $data.partial){
-            @{Name=('常驻 '+$row.resident_tiles+' / 8 片'); Value=$row.disk_mib; Display=('{0:F0}' -f $row.disk_mib); Color=$blue}
-        })
-        Bars $s 78 199 324 360 $bytes ''
-        Panel $s 491 143 406 294 '完整输出 P50（ms）'
-        $latencies=@(foreach($row in $data.partial){
-            @{Name=('常驻 '+$row.resident_tiles+' / 8 片'); Value=$row.wall_p50_ms; Display=('{0:F1}' -f $row.wall_p50_ms); Color=$blue}
-        })
-        Bars $s 507 199 321 360 $latencies ''
-        Label $s 78 394 776 24 '本页驻留预算随片数变化，用于隔离少读字节的作用。' 13 $muted
+    $s=Page 'Research Problem' '单卡 MoE 的权重交付' 'MoE 每层选出少数专家。显存装不下全部权重时，缺失数据必须先到达，token 才能继续向前。研究问题是如何在等预算下选择交付粒度与时机。' 'micro 组会研究进展  /  2026.11.28  /  固定权重、路由、输入与 GPU 驻留字节' '比较同模型的整专家与分片。单独记录完整输出、首批计算、实际磁盘字节与分片暂存。路径尾部是跨层合计。'
+    Rect $s 61 154 511 289 (RGB 'F4F7F9')
+    Heading $s 75 165 480 '从专家路由到计算'
+    Segment $s 75 196 558 196 $line
+    Txt $s 80 213 126 24 '本层选中专家' 15 $navy $true
+    for($i=0;$i -lt 8;$i++){
+        $x=205+43*$i; $hit=$i -in @(2,6)
+        Rect $s $x 207 34 28 $(if($hit){$blue}else{$soft})
+        Txt $s $x 212 34 21 ('E'+($i+1)) 14 $(if($hit){$white}else{$navy}) $true 2
     }
-
-    if($data -and $data.dac_probe){
-        $s=Page '先调优 DAC 的真实缺页交付路径' '用同一原生 FP16 文件和同一 GPU 前向，对照 DAC 原生读入并 pin，与直接读入对齐的 pinned 存储。' '两条路径读取同样多的字节，输出逐元素一致。收益仍需在缓存混合命中时复验。' 'probe_dac_pinned_store.py  |  8 次每路径  |  等权重、等 I/O 有效载荷'
-        Panel $s 62 143 837 290 '从取权重到输出（ms）'
-        $items=@(foreach($row in $data.dac_probe){
-            @{Name=$row.label; Value=$row.ms; Display=('{0:F0}' -f $row.ms); Color=$(if($row.direct){$blue}else{$rule})}
-        })
-        Bars $s 77 204 628 1450 $items ' ms'
-        Label $s 77 371 777 38 '每次内核读量 336 MiB。此对照同时改变文件读取接口与暂存复制，需独立拆因。' 13 $muted
+    $tiers=@(@('GPU 显存','命中后直接执行'),@('CPU 主存','权重搬运到 GPU，或在 CPU 上执行'),@('存储','读取缺失权重，再交付给计算端'))
+    for($i=0;$i -lt 3;$i++){
+        $y=253+55*$i; $row=$tiers[$i]
+        Rect $s 76 $y 480 42 $white
+        Rect $s 76 $y 5 42 $(if($i -eq 2){$blue}else{$line})
+        Txt $s 88 ($y+10) 112 26 $row[0] 16 $navy $true
+        Txt $s 204 ($y+10) 343 26 $row[1] 15 $navy
     }
+    Heading $s 594 165 301 '等预算下的两个问题'
+    Segment $s 595 196 892 196 $line
+    Rect $s 596 207 295 87 $soft
+    Txt $s 609 217 275 28 '交付粒度' 17 $navy $true
+    Txt $s 609 249 270 38 '保留部分权重能否减少缺失读取？' 15 $ink
+    Rect $s 596 310 295 87 (RGB 'F2F5F7')
+    Txt $s 609 320 275 27 '交付时机' 17 $navy $true
+    Txt $s 609 353 270 37 '提前就绪能否减少输出等待？' 15 $ink
+    Band $s '同时测量平均延迟、P95、真实读取字节和暂存，守住原模型输出。'
 
-    if($data -and $data.dac_cache){
-        $s=Page '调优进入原生缓存后，缺失尾部仍下降' '两层各回放 168 个真实激活 token。使用原生 DAC HBM 与 CPU 缓存，只替换冷缺失的取权重接口。' '这是单层专家路径，原生缓存命中与数值结果一致。整模型收益另测。' 'native_dac_cache_replay.json  |  每层 1 个 HBM 槽与 2 个 CPU 槽  |  L0 反序运行'
-        Panel $s 62 143 412 292 '每 token 的专家路径 P50（ms）'
-        $med=@(foreach($row in $data.dac_cache){
-            @{Name=$row.label; Value=$row.p50; Display=('{0:F0}' -f $row.p50); Color=$(if($row.direct){$blue}else{$rule})}
-        })
-        Bars $s 78 204 326 1500 $med ''
-        Panel $s 491 143 406 292 '每 token 的专家路径 P95（ms）'
-        $tail=@(foreach($row in $data.dac_cache){
-            @{Name=$row.label; Value=$row.p95; Display=('{0:F0}' -f $row.p95); Color=$(if($row.direct){$blue}else{$rule})}
-        })
-        Bars $s 507 204 320 2900 $tail ''
-        Label $s 78 370 780 36 'L15 两条路径都约 54.5% 访问触发存储缺失。L0 为约 64.3%。' 13 $muted
+    $s=Page 'Importance' '容量缺口会成为逐 token 的等待' '一个常见的公开模型已经越过单卡容量。缺失代价跨解码层反复出现，并直接累加到请求尾部。' 'Mixtral-8×7B FP16 约 94 GB 参数  /  单卡 A100 PCIe 80 GB  /  DAC 原生专家文件' '94 GB 与 80 GB 是十进制的模型和设备标称容量，336 MiB 是本实验的精确单专家文件大小。还须给 KV cache 与运行时留空间。'
+    Highlight $s 57 205 '≈94 GB' 'Mixtral FP16 权重'
+    Highlight $s 351 205 '80 GB' '单张 A100 标称显存'
+    Highlight $s 645 205 '336 MiB' '一次整专家缺失的载荷'
+    Segment $s 57 360 902 360 $line
+    Txt $s 58 372 846 43 '如果频繁回到慢层，即使每层只缺一名专家，代价也会沿模型深度累积。' 17 $ink
+    Band $s '留给 KV cache、权重暂存和在途数据的空间也要纳入容量预算。'
+
+    $s=Page 'Related Work' '请求、计算与驻留' '这三条路径作为实现来源和机制对照，各自在已核对的原生环境下复现。' 'Hwang et al. · ISCA 2024   /   Chen et al. · SOSP 2025   /   DAC 2027 工作仓' 'Pre-Gated 的提早时间来自模型结构。KTransformers 在主存上用 CPU 计算专家。MECC 处理跨层缓存替换。在统一模型和权重时才做数值消融。'
+    $related=@(
+        @('Pre-Gated MoE','提早发出请求','改写门控依赖，提前拿到专家 ID，再异步搬运。'),
+        @('KTransformers','选择在哪儿计算','CPU 专家核与 GPU 主干协作，用主存带宽换显存。'),
+        @('MECC · DAC 2027','决定整专家驻留','在 HBM、CPU 和存储之间安排放置、替换及预取。')
+    )
+    for($i=0;$i -lt $related.Count;$i++){
+        $y=176+74*$i; $row=$related[$i]
+        Rect $s 54 $y 852 64 $(if($i%2 -eq 0){$soft}else{$white})
+        Txt $s 70 ($y+17) 241 31 $row[0] 19 $ink $true
+        Txt $s 320 ($y+18) 174 30 $row[1] 16 $blue $true
+        Txt $s 497 ($y+17) 394 39 $row[2] 15 $muted
     }
+    Band $s '相同 checkpoint 的机制消融，单独报告。'
 
-    if($data -and $data.e2e){
-        $s=Page '完整 Mixtral 32 层，数值一致的端到端先导' '同一 A100、同一 FP16 权重、同一原生 DAC 缓存。8 个输入 token，1 个首 token 加 4 次增量前向。' '这组强制落盘的单请求支持直接交付优化。更长输入和多请求仍需复验。' 'mixtral_native_vs_direct_e2e.json  |  TTFT 排除模型加载  |  增量值为 4 步中位数'
-        Panel $s 62 143 412 294 '首 token（秒）'
-        $ttft=@(foreach($row in $data.e2e){
-            @{Name=$row.label; Value=$row.ttft; Display=('{0:F1}' -f $row.ttft); Color=$(if($row.whole){$rule}else{$blue})}
-        })
-        Bars $s 78 210 326 250 $ttft ''
-        Panel $s 491 143 407 294 '增量解码（秒 / token）'
-        $decode=@(foreach($row in $data.e2e){
-            @{Name=$row.label; Value=$row.decode_p50; Display=('{0:F1}' -f $row.decode_p50); Color=$(if($row.whole){$rule}else{$blue})}
-        })
-        Bars $s 507 210 321 47 $decode ''
-        Label $s 79 331 778 62 '每一步 logits 的 SHA256、生成 token、逐层缓存访问统计、CUDA 分配峰值均一致。' 15 $ink
+    $s=Page 'Open Problems' '整专家交付受哪些约束？' '提前路由、异构执行和多级缓存各自有效。我们关心它们在同一条慢路径上还剩多少权重等待。' '原生 baseline 复现记录  /  SSD-LLaMA §4 已有对齐直读与 pinned 暂存' '右边是待测缺口。小 Switch 放得进 GPU。KTransformers 的主存热路径和当前强制物理读实验需分别看。'
+    Heading $s 57 183 395 '已有结果的适用条件'
+    Heading $s 518 183 382 '同预算下仍待回答'
+    Segment $s 475 180 475 411 $line
+    Txt $s 58 225 392 54 '提前给出 ID 后，所选权重仍要通过有限带宽。' 17 $ink
+    Txt $s 58 294 392 54 'CPU 专家核的收益依赖主存命中和硬件能力。' 17 $ink
+    Txt $s 58 362 392 54 '整专家替换只能保留或淘汰整份权重。' 17 $ink
+    Txt $s 519 225 378 54 '提前开算会拉低完整输出延迟吗？' 17 $blue $true
+    Txt $s 519 294 378 54 '少一份暂存能换来多少可用容量？' 17 $blue $true
+    Txt $s 519 362 378 54 '强整专家对照下，分片还能少读多少？' 17 $blue $true
+    Band $s '直读属于实现调优。研究主张需要同交付路径上的等预算增益。'
+
+    $s=Page 'Motivation' '83 ms 就能开算，输出仍等到 325 ms' '真实 Mixtral 专家。整读与四分片各读取 336 MiB，使用同一 A100 和对齐 pinned 直读。' 'expert_delivery_summary.json  /  三名专家两轮  /  条长按实测时间' '深色代表计算开始之前，浅色代表后续直到结果完成。四分片把 GPU 权重暂存从 336 MiB 降到 168 MiB。'
+    $scale=1.67
+    foreach($i in 0..1){
+        $first=if($i -eq 0){$data.mixtral.first_whole}else{$data.mixtral.first_pipeline}
+        $done=if($i -eq 0){$data.mixtral.whole}else{$data.mixtral.pipeline}
+        $label=if($i -eq 0){'整专家'}else{'四分片'}; $y=222+$i*78
+        Txt $s 58 ($y+6) 120 27 $label 17 $ink $true
+        Rect $s 190 $y ($done*$scale) 31 $line
+        Rect $s 190 $y ($first*$scale) 31 $blue
+        Txt $s (201+$done*$scale) ($y+1) 136 28 ('完成 {0:F0} ms' -f $done) 16 $ink $true
+        Txt $s ([Math]::Max(191,190+$first*$scale-51)) ($y+35) 177 23 ('首算 {0:F0} ms' -f $first) 13 $muted
     }
+    Band $s '首算等待降到约四分之一，完整输出只快约 1.5%。少读是另一条待证路径。'
 
-    if($data -and $data.staging){
-        $s=Page '冷存与热页的最优交付不同' '同一专家做暂存拆因。冷读方法全部读取 336 MiB；热页对照由内核确认零物理读。' '保留两种后端。热页常驻时直接读入 pinned 最快，强制冷缺失时选择 O_DIRECT。' 'dac_staging_ablation.json  |  固定 FP16 输出  |  每条件 8 次'
-        Panel $s 62 143 412 292 '冷缺失完成时间（ms）'
-        $cold=@(foreach($row in $data.staging.cold){
-            @{Name=$row.label; Value=$row.ms; Display=('{0:F0}' -f $row.ms); Color=$(if($row.whole){$rule}else{$blue})}
-        })
-        Bars $s 78 206 327 1450 $cold ''
-        Panel $s 491 143 407 292 '热页回放完成时间（ms）'
-        $warm=@(foreach($row in $data.staging.warm){
-            @{Name=$row.label; Value=$row.ms; Display=('{0:F0}' -f $row.ms); Color=$(if($row.label -eq 'pinned 直读'){$rule}else{$blue})}
-        })
-        Bars $s 506 206 328 410 $warm ''
-        Label $s 79 359 775 41 '同一 pinned 读缓冲在两个场景中都用来去除额外暂存复制。' 13 $muted
-    }
+    $s=Page 'Insight' '把请求的就绪与激活的依赖分开' '两阶段 FFN 的路由器读取同一层输入 x。两组所选块都能在阶段一开算前确定。' '固定 x 下两个路由器精确地给出 ID   /   激活顺序由模型结构决定' '上排是权重请求，下排是激活计算。两个请求可提前发。阶段二仍等阶段一与通道交换。覆盖上界受第一阶段计算时间与在途字节约束。'
+    Txt $s 58 205 125 26 '权重路径' 15 $blue $true
+    Txt $s 58 318 125 26 '激活路径' 15 $ink $true
+    Node $s 185 193 124 72 '输入 x' ''
+    Node $s 367 193 188 72 '阶段一选块' '路由器一读取 x' $true
+    Node $s 650 193 197 72 '阶段二选块' '路由器二读取 x' $true
+    Segment $s 309 231 359 231 $blue 2 $true
+    Segment $s 309 209 328 170 $blue 1.7
+    Segment $s 328 170 749 170 $blue 1.7
+    Segment $s 749 170 749 187 $blue 1.7 $true
+    Node $s 185 308 150 74 '共享投影' ''
+    Node $s 367 308 188 74 '第一阶段乘法' ''
+    Node $s 575 308 71 74 '交换' ''
+    Node $s 670 308 177 74 '第二阶段乘法' ''
+    Segment $s 336 345 359 345 $muted 2 $true
+    Segment $s 555 345 571 345 $muted 2 $true
+    Segment $s 646 345 666 345 $muted 2 $true
+    Segment $s 463 266 463 301 $blue 2 $true
+    Segment $s 751 266 751 301 $blue 2 $true
+    Band $s '同时知道两个请求后，还要测量前一阶段能覆盖多少交付等待。'
 
-    if($data -and $data.host){
-        $s=Page '真实内存限额下，读盘量与延迟可以分离' '相同 L15 专家请求，1、2、4 GiB 独立 cgroup 限额。比较内核页缓存与用户态直接读 LRU。' '容量仅容纳部分专家时，先同时报告物理读量与尾延迟。此处 2 GiB 是二者不一致的例子。' 'host_cache_cgroup.json  |  16 token 预热，80 token 测量  |  CPU 读取回放'
-        Panel $s 62 143 412 294 '内核计量的读取量（GiB）'
-        $reads=@(foreach($row in $data.host){
-            $method=if($row.explicit){'显式 LRU'}else{'页缓存'}
-            @{Name=('{0} GiB · {1}' -f $row.limit,$method); Value=$row.read_gib; Display=('{0:F2}' -f $row.read_gib); Color=$(if($row.explicit){$blue}else{$rule})}
-        })
-        Bars $s 78 195 311 43 $reads '' 33
-        Panel $s 491 143 407 294 '每 token 读取时间 P95（ms）'
-        $tails=@(foreach($row in $data.host){
-            $method=if($row.explicit){'显式 LRU'}else{'页缓存'}
-            @{Name=('{0} GiB · {1}' -f $row.limit,$method); Value=$row.p95; Display=$(if($row.p95 -lt 1){'<1'}else{'{0:F0}' -f $row.p95}); Color=$(if($row.explicit){$blue}else{$rule})}
-        })
-        Bars $s 506 195 307 1350 $tails '' 33
-    }
+    $s=Page '机制设计' '精确路由不变，按需交付可计算的权重' '在真实 Mixtral 上用 SwiGLU 的中间通道做分片。同一专家的各片输出求和，保留原路由和权重。' 'FP16 权重，分片和在 FP32 累加  /  数值按参考容差检查' '蓝块代表驻留，灰块代表要读。实际整专家策略会把另一个专家完整留下。图中一行只展示一个要用的专家。策略之间比较全局驻留字节与同一暂存上限。'
+    Heading $s 57 191 360 '按整专家放置'
+    Heading $s 503 191 360 '允许部分常驻'
+    TileRow $s 58 238 0 '这一专家缺失，读取四片'
+    TileRow $s 504 238 2 '两片已驻留，读取其余两片'
+    TileRow $s 58 326 4 '容量用来完整保留其他专家'
+    TileRow $s 504 326 2 '同样的容量分配给更多专家'
+    Band $s '同计算、同字节预算，改变的是把哪些字节留在快层。'
 
-    $s=Page '布局影响读取请求，缓存预算决定影响多大' '固定 16 KiB 物理段，按完整请求拆分校准与留出。先用同一批路由比较不同装箱，后加入等字节缓存。' '后续将物理读取、缓存驻留和计算分片分别选择。' 'DAC27_TO_MICRO.md  |  64 条固定输入  |  32 条留出  |  每层每 token'
-    Panel $s 62 144 412 292 '阶段一所需段数'
-    Bars $s 78 219 326 9 @(
-        @{Name='自然顺序'; Value=7.87; Display='7.87'; Color=$rule},
-        @{Name='阶段内共选'; Value=4.73; Display='4.73'; Color=$blue},
-        @{Name='跨阶段共选'; Value=5.92; Display='5.92'; Color=$accent}
-    ) ''
-    Panel $s 491 144 406 292 '两阶段联合所需段数'
-    Bars $s 507 219 322 17 @(
-        @{Name='自然顺序'; Value=15.87; Display='15.87'; Color=$rule},
-        @{Name='阶段内共选'; Value=10.24; Display='10.24'; Color=$blue},
-        @{Name='跨阶段共选'; Value=8.90; Display='8.90'; Color=$accent}
-    ) ''
-    Label $s 78 373 780 37 '读段数是离线账目。增大段可能减少请求，同时增加读入字节。' 13 $muted
-
-    if($data -and $data.residency){
-        $s=Page '真实路由下，逐层更稳不保证全路径更稳' 'Mixtral 的 16 层 FP16 前缀。20 个输入，按完整提示校准和留出。固定相同静态驻留字节。' '联合优化在本次拆分降低尾部，代价是平均读量增加约 2.8%。' 'mixtral_joint_residency.json  |  168 个留出 token  |  离线缺片数量'
-        Panel $s 62 142 410 297 '平均缺片数'
-        $meanItems=@(foreach($row in $data.residency){
-            @{Name=$row.label; Value=$row.mean; Display=('{0:F1}' -f $row.mean); Color=$(if($row.whole){$rule}else{$blue})}
-        })
-        Bars $s 78 209 327 110 $meanItems ''
-        Panel $s 491 142 406 297 '缺片数 P95'
-        $p95Items=@(foreach($row in $data.residency){
-            @{Name=$row.label; Value=$row.p95; Display=[string]$row.p95; Color=$(if($row.whole){$rule}else{$blue})}
-        })
-        Bars $s 506 209 318 110 $p95Items ''
-        Label $s 78 368 781 39 '每层保留两名专家等量的字节。打乱层间拟合对应关系的对照，P95 为 103 片。' 13 $muted
-    }
-
-    if($data -and $data.physical){
-        $s=Page '等字节物理回放：实际尾部改善有代价' 'L0 与 L15 的留出真实路由。三组驻留权重字节和暂存上限一致，使用同一四片交付器。' '在这组输入中，联合分片降低 P95，整专家策略的平均时间更低。' 'physical_tile_residency.json  |  每方向 64 token  |  正序和反序的指标取平均'
-        CompareMeanTail $s $data.physical '平均完成时间（ms）' '完成时间 P95（ms）' 1100 1400
-        Label $s 78 365 780 44 '两层共驻留 1344 MiB，另用 168 MiB GPU 暂存。输出逐元素一致。' 13 $muted
-    }
-
-    if($data -and $data.fineweb){
-        $s=Page '扩大到真实增量路径后，仍需强对照' 'FineWeb 验证数据抽样 48 段。每段先做 KV prefill，再重放 64 个增量 token。留出 1536 token。' '整专家 LRU 省平均读量，分片控制尾部。此负载的尾部改善无法单独归因于层间对齐。' 'fineweb_incremental_residency.json  |  每层两专家等量字节  |  16 层逻辑缺片数'
-        CompareMeanTail $s $data.fineweb '每 token 平均缺片数' '每 token 缺片数 P95' 105 125
-        Label $s 78 369 780 41 '打乱跨层拟合对齐与联合分片的 P95 在这组留出数据上均为 99。' 13 $muted
-    }
-
-    if($data -and $data.global_residency){
-        $s=Page '允许预算跨层调配，分片的额外尾部收益缩小' 'FineWeb 留出增量路径。固定全局字节数，同时允许整专家和分片在各层之间重新分配预算。' '跨层整专家比每层等额分配省 16 个 P95 缺片。对它再改成分片只省 2 片，并多读约 0.7%。' 'fineweb_global_residency.json  |  等于 32 名专家的全局驻留预算  |  离线逻辑账目'
-        CompareMeanTail $s $data.global_residency '每 token 平均缺片数' '每 token 缺片数 P95' 105 125
-        Label $s 78 368 780 42 '尾部用校准数据优化，均值最多放宽 5%。分片从跨层整专家解出发。' 13 $muted
-    }
-
-    $s=Page '决定下一轮投入的验证门槛' '先交付可复现的机制证据。每项对照同时保留获胜和失败的配置。' '阶段重叠只有在相同预算下改善完整输出，才进入原生推理集成。' '代码与证据入口见 micro 的 DAC 27 接入方案和研究日志。'
-    Panel $s 62 142 835 296 '优先顺序'
-    Row $s 78 195 802 '短期验收' '复核真实 Mixtral 的专家路由与输入。报告完整输出等待、暂存字节和数值误差。'
-    Row $s 78 255 802 '容量对照' '等字节比较整专家驻留与分片驻留，保留峰值工作集和留出路径下的尾部读量。'
-    Row $s 78 315 802 '投资边界' '明确压力区间和反例后再考虑接入原生内核或扩大训练。'
-
-    for($i=$original;$i -ge 1;$i--){$deck.Slides.Item($i).Delete()}
-    for($i=1;$i -le $deck.Slides.Count;$i++){
-        $slide=$deck.Slides.Item($i)
-        $slide.Shapes.Item($slide.Shapes.Count) | Out-Null
-        foreach($sh in $slide.Shapes){
-            if($sh.HasTextFrame -eq -1 -and $sh.Left -gt 900 -and $sh.Top -gt 510){
-                $sh.TextFrame.TextRange.Text=[string]$i
-            }
+    if($data.physical16){
+        $s=Page '证据  /  实际 I/O' '尾部更低，平均耗时更高' '真实 Mixtral 16 层专家路径回放。两种运行顺序，各测同一组 64 个留出 token。' 'physical_tile_residency_16.json  /  10.5 GiB 常驻 + 168 MiB GPU 暂存  /  输出逐元素一致' '三组走同样交付器和片上计算，原始记录中每组内核读量可核算。这里展示跨层专家路径回放的时间。完整端到端测试另有一页。'
+        Heading $s 57 192 390 '平均完成时间（秒）'
+        Heading $s 499 192 395 'P95 完成时间（秒）'
+        for($i=0;$i -lt $data.physical16.Count;$i++){
+            $r=$data.physical16[$i]; $c=if($r.whole){$line}else{$blue}; $y=239+$i*48
+            Bar $s 58 $y $r.label $r.mean 20 ('{0:F2}' -f $r.mean) $c
+            Bar $s 500 $y $r.label $r.p95 20 ('{0:F2}' -f $r.p95) $c
         }
+        Band $s '联合分片 P95 低约 5.6%，平均慢约 2.9%。均匀分片继续降尾部，代价更大。'
     }
+
+    $s=Page '证据  /  更强的对照' '允许跨层调预算，分片增益缩小' 'FineWeb 48 段真实增量路由，24 段校准、24 段留出。整专家和分片使用同一全局字节上限。' 'fineweb_global_residency.json 与 fineweb_placement_bounds.json  /  16 层、1536 个留出 token' '拟合优化最差 5% 的平均缺片。经 MIP 求解器对四种数据切分求近优解，分片 P95 差分别为 −3、+1、+1、−2，支持谨慎解释。'
+    $rows=@($data.global_residency | Select-Object -First 3)
+    Heading $s 58 189 450 '每 token 的 P95 缺片数'
+    for($i=0;$i -lt $rows.Count;$i++){
+        $r=$rows[$i]; Bar $s 58 (237+$i*48) $r.label $r.p95 2.55 ([string]$r.p95) $(if($r.whole){$line}else{$blue})
+    }
+    Rect $s 562 190 340 207 $soft
+    Txt $s 580 205 305 48 '四种拆分，P95 差值' 20 $ink $true
+    Txt $s 580 263 301 53 '−3  /  +1  /  +1  /  −2' 26 $blue $true
+    Txt $s 580 327 305 54 '分片减整专家。尾部改善方向随留出样本改变。' 15 $muted
+    Band $s '跨层整专家解释大部分 P95 降幅，分片还必须证明真实的尾部收益。'
+
+    if($data.e2e){
+        $s=Page '证据  /  DAC 实现调优' '改掉冷缺失的中间拷贝，端到端更快' '完整 Mixtral 32 层、同一 DAC 缓存策略、同一 FP16 权重。8-token 提示，随后做 4 步增量解码。' 'mixtral_native_vs_direct_e2e.json  /  单请求先导  /  TTFT 排除模型装载' '保留原生缓存但此版本未接上原生 prefill Future。强制经过磁盘的冷读实验。五个 token 和逐次 logits 的哈希一致。'
+        Heading $s 57 193 381 '首 token 时间（秒）'
+        Heading $s 503 193 400 '增量解码中位数（秒）'
+        for($i=0;$i -lt $data.e2e.Count;$i++){
+            $r=$data.e2e[$i]; $c=if($r.whole){$line}else{$blue}; $y=241+$i*56
+            $label=if($r.whole){'DAC 原生'}else{'对齐直读'}
+            Bar $s 58 $y $label $r.ttft .91 ('{0:F1}' -f $r.ttft) $c
+            Bar $s 504 $y $label $r.decode_p50 4.9 ('{0:F1}' -f $r.decode_p50) $c
+        }
+        Txt $s 59 365 836 30 '生成 token、逐步 logits 指纹、逐层缓存访问统计均相同。' 16 $ink
+        Band $s '这个结果支持部署调优，投稿主张还需独立于直接读优化。'
+    }
+
+    if($data.partial_pages){
+        $s=Page '证据  /  主机缓存' '半热文件适合混合交付' '以 8 MiB 为窗检查页驻留，热窗走缓冲读，冷窗走直接读。三条路径写入同一对齐 pinned 缓冲。' 'dac_partial_page_cache.json  /  单专家、前缀热页、每点 4 次  /  输出逐元素一致' '每个点在私有文件副本上单独重建热页状态。50% 条纹热页的适应性结果为 303 ms。全热和全冷用固定模式省去缓存探测。'
+        $series=@(@('direct','固定直读',$muted),@('buffered','固定缓冲',$amberText),@('adaptive','按窗口选择',$blue))
+        for($tick=100;$tick -le 700;$tick+=200){
+            $y=398-$tick*.28
+            Segment $s 99 $y 587 $y $line
+            Txt $s 54 ($y-8) 38 22 ([string]$tick) 12 $muted $false 3
+        }
+        Txt $s 55 179 160 22 '交付完成（ms）' 13 $ink $true
+        for($i=0;$i -lt $series.Count;$i++){
+            $spec=$series[$i]; $key=$spec[0]; $last=$null
+            foreach($point in $data.partial_pages.$key){
+                $current=@((101+480*$point.fraction),(398-.28*$point.ms))
+                if($null -ne $last){Segment $s $last[0] $last[1] $current[0] $current[1] $spec[2] 2.4}
+                Rect $s ($current[0]-2.6) ($current[1]-2.6) 5.2 5.2 $spec[2]
+                $last=$current
+            }
+            $y=227+35*$i
+            Segment $s 632 $y 656 $y $spec[2] 3
+            Txt $s 667 ($y-11) 210 27 $spec[1] 15 $ink
+        }
+        foreach($percent in @(0,25,50,75,100)){
+            Txt $s (79+$percent*4.8) 393 45 25 "$percent%" 12 $muted $false 2
+        }
+        Txt $s 633 334 260 63 '在 50% 前缀热页的文件上，混合读为 257 ms。' 16 $ink $true
+        Band $s '缓存检查也有开销。全冷与全热的文件适合固定交付路径。'
+    }
+
+    $s=Page '证据  /  模型质量' '交换帮助了质量，执行成本单独核算' '对三组配对种子保持训练预算和初始化，唯一差异是跨组交换或恒等索引。' 'REPORT_SWAP_FOLLOWUP.md  /  50M tokens  /  恒等组 NLL − 交换组 NLL' '三个方向一致，但量值差距大。单阶段 50M 旧结果参数不相等，100M 增加同参数的单阶段对照。小模型结论不外推到 Mixtral。'
+    Heading $s 57 191 445 '三个配对种子的 NLL 改善'
+    $gain=@(.0258,.0128,.0056); $seeds=@('20261123','20261124','20261125')
+    for($i=0;$i -lt 3;$i++){Bar $s 58 (240+$i*47) $seeds[$i] $gain[$i] 8950 ('{0:F4}' -f $gain[$i]) $blue}
+    Rect $s 535 194 366 196 $soft
+    Txt $s 555 209 319 49 '+0.0147 NLL' 29 $blue $true
+    Txt $s 556 258 314 36 '50M tokens 三组平均改善。' 16 $ink
+    if($data.matched_training){
+        Txt $s 555 305 320 45 ('{0:+0.0000;-0.0000;0} NLL' -f $data.matched_training.swap_gain) 27 $blue $true
+        Txt $s 556 350 319 32 '100M tokens 的单种子配对改善。' 15 $ink
+    } else {
+        Txt $s 556 305 310 58 '双阶段多一次选块和乘法，原始解码仍比单阶段慢。' 16 $ink
+    }
+    Band $s '质量对照支持保留交换。融合路径通过整模型数值门槛后才纳入性能表。'
+
+    $s=Page '研究判断' '让更强的对照决定下一步' '目前证据支持优化快慢层之间的交付，是否值得为分片与同时发请求改变模型，仍取决于两条验收线。' '所有原始结果与复现脚本见 micro/reports/2026-11-28' '结束时说清三件事。能复现的：整专家冷读调优。适用范围：限预算的真实读取回放。待证：跨分布的尾部收益与候选组合的质量/速度共同改善。'
+    Rect $s 55 190 847 84 $soft
+    Heading $s 72 208 189 '系统验收'
+    Txt $s 263 207 617 52 '统一读取后端与缓存预算。观察 P95、最差 5% 均值、平均读量及输出一致性。' 17 $ink
+    Rect $s 55 292 847 84 $white
+    Heading $s 72 310 189 '模型验收'
+    Txt $s 263 309 617 52 '补上同参数单阶段和更长训练。核对 NLL、路由变化和增量解码延迟。' 17 $ink
+    Band $s '现阶段可展示机制与反例，投稿主张以通过上述验收为准。'
+
+    $s=Page '参考与复现' '从论文到原始数据' '论文提供机制定义，工作仓保留复现实验和每次运行的证据。' 'micro  /  research/micro-20261128  /  2026.11.28' '可以按这张附录找原论文、baseline 与当日数据。'
+    Txt $s 57 181 848 52 'Pre-Gated MoE · ISCA 2024  /  arXiv:2308.12066' 20 $ink $true
+    Txt $s 57 235 848 52 'KTransformers · SOSP 2025  /  清华大学 MADSys 论文页' 20 $ink $true
+    Txt $s 57 289 848 52 'SSD-LLaMA · 专家直读与暂存对照  /  arXiv:2609.18110' 20 $ink $true
+    Txt $s 57 343 848 52 'DAC 接入说明与实验记录  /  DAC27_TO_MICRO.md · RESEARCH_LOG.md' 20 $ink $true
+
+    for($i=$script:original;$i -ge 1;$i--){$deck.Slides.Item($i).Delete()}
     $deck.Save()
-} finally {
-    $deck.Close()
-}
+} finally {$deck.Close()}
 Move-Item -LiteralPath $temp -Destination $outputPath -Force
 Write-Output $outputPath

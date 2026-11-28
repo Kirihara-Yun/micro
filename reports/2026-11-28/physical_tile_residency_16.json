@@ -1,0 +1,2416 @@
+{
+  "forward": {
+    "schema": "micro-mixtral-tile-residency-v1",
+    "device": "NVIDIA A100 80GB PCIe",
+    "scope": "selected layers and captured expert inputs; identical GPU tile order",
+    "layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "tokens": 64,
+    "resident_tiles_per_layer": 8,
+    "tile_bytes": 88080384,
+    "bitwise_same_output": true,
+    "capture_sha256": "35ddb02cb5808ce578a71a6e2e08d51b24313471377b47d95ffd66e6e389eeb8",
+    "plan_sha256": "a5c5807ca656f8659868034f122b2b0efd63566f51c5642c2062be0405213557",
+    "trials": {
+      "whole_mean": {
+        "resident_bytes": 11274289152,
+        "gpu_staging_bytes": 176160768,
+        "host_staging_bytes": 176168958,
+        "cuda_peak_allocated_bytes": 11500937216,
+        "trials": [
+          {
+            "token": 0,
+            "ms": 7558.291323017329,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 1,
+            "ms": 8275.074278004467,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 2,
+            "ms": 4971.7540150741115,
+            "missing_tiles": 60,
+            "kernel_read_bytes": 5284823040
+          },
+          {
+            "token": 3,
+            "ms": 5652.133199968375,
+            "missing_tiles": 68,
+            "kernel_read_bytes": 5989466112
+          },
+          {
+            "token": 4,
+            "ms": 7353.336998960003,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 5,
+            "ms": 8084.807389997877,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 6,
+            "ms": 8002.774562919512,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 7,
+            "ms": 7306.5828119870275,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 8,
+            "ms": 6626.366578042507,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 9,
+            "ms": 7300.244726007804,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 10,
+            "ms": 7953.2658259849995,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 11,
+            "ms": 8266.30090503022,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 12,
+            "ms": 7290.425623999909,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 13,
+            "ms": 8589.745266013779,
+            "missing_tiles": 104,
+            "kernel_read_bytes": 9160359936
+          },
+          {
+            "token": 14,
+            "ms": 7647.863116930239,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 15,
+            "ms": 6641.979495994747,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 16,
+            "ms": 7279.764014063403,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 17,
+            "ms": 7295.879618963227,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 18,
+            "ms": 7610.400376026519,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 19,
+            "ms": 7290.974945994094,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 20,
+            "ms": 8943.634479073808,
+            "missing_tiles": 108,
+            "kernel_read_bytes": 9512681472
+          },
+          {
+            "token": 21,
+            "ms": 8281.497163930908,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 22,
+            "ms": 6313.428482040763,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 23,
+            "ms": 5964.403443038464,
+            "missing_tiles": 72,
+            "kernel_read_bytes": 6341787648
+          },
+          {
+            "token": 24,
+            "ms": 5307.116627926007,
+            "missing_tiles": 64,
+            "kernel_read_bytes": 5637144576
+          },
+          {
+            "token": 25,
+            "ms": 6296.869645011611,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 26,
+            "ms": 6953.6481879185885,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 27,
+            "ms": 7282.996119000018,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 28,
+            "ms": 7298.829284030944,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 29,
+            "ms": 6631.974007003009,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 30,
+            "ms": 6958.111886982806,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 31,
+            "ms": 6965.28943895828,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 32,
+            "ms": 8608.100594952703,
+            "missing_tiles": 104,
+            "kernel_read_bytes": 9160359936
+          },
+          {
+            "token": 33,
+            "ms": 7932.7587679727,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 34,
+            "ms": 7631.238662987016,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 35,
+            "ms": 7289.233547984622,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 36,
+            "ms": 7617.507311049849,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 37,
+            "ms": 6629.447343060747,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 38,
+            "ms": 6980.6377260247245,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 39,
+            "ms": 7617.927956976928,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 40,
+            "ms": 7955.8009708998725,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 41,
+            "ms": 7303.88875794597,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 42,
+            "ms": 7291.786323999986,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 43,
+            "ms": 6944.225165061653,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 44,
+            "ms": 6292.70008194726,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 45,
+            "ms": 5640.507713891566,
+            "missing_tiles": 68,
+            "kernel_read_bytes": 5989466112
+          },
+          {
+            "token": 46,
+            "ms": 5632.223384920508,
+            "missing_tiles": 68,
+            "kernel_read_bytes": 5989466112
+          },
+          {
+            "token": 47,
+            "ms": 6960.205256938934,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 48,
+            "ms": 6962.221277994104,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 49,
+            "ms": 8304.873345070519,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 50,
+            "ms": 7307.896373094991,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 51,
+            "ms": 7292.313599027693,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 52,
+            "ms": 7644.996828050353,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 53,
+            "ms": 8297.729115001857,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 54,
+            "ms": 7967.392605962232,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 55,
+            "ms": 7305.346389999613,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 56,
+            "ms": 7653.35756901186,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 57,
+            "ms": 8619.19608595781,
+            "missing_tiles": 104,
+            "kernel_read_bytes": 9160359936
+          },
+          {
+            "token": 58,
+            "ms": 7310.432155034505,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 59,
+            "ms": 8296.518648043275,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 60,
+            "ms": 4989.6033719414845,
+            "missing_tiles": 60,
+            "kernel_read_bytes": 5284823040
+          },
+          {
+            "token": 61,
+            "ms": 6319.213186972775,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 62,
+            "ms": 7972.292728954926,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 63,
+            "ms": 6971.7038800008595,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          }
+        ]
+      },
+      "joint_tiled_tail": {
+        "resident_bytes": 11274289152,
+        "gpu_staging_bytes": 176160768,
+        "host_staging_bytes": 176168958,
+        "cuda_peak_allocated_bytes": 11534491648,
+        "trials": [
+          {
+            "token": 0,
+            "ms": 7064.250661060214,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 1,
+            "ms": 7641.8051570653915,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 2,
+            "ms": 6901.035423041321,
+            "missing_tiles": 83,
+            "kernel_read_bytes": 7310671872
+          },
+          {
+            "token": 3,
+            "ms": 6830.078042927198,
+            "missing_tiles": 82,
+            "kernel_read_bytes": 7222591488
+          },
+          {
+            "token": 4,
+            "ms": 7321.553644025698,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 5,
+            "ms": 7969.669263111427,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 6,
+            "ms": 7549.748596036807,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 7,
+            "ms": 7969.385499949567,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 8,
+            "ms": 7304.520115023479,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 9,
+            "ms": 7219.098879955709,
+            "missing_tiles": 87,
+            "kernel_read_bytes": 7662993408
+          },
+          {
+            "token": 10,
+            "ms": 7623.331559007056,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 11,
+            "ms": 8111.824577092193,
+            "missing_tiles": 98,
+            "kernel_read_bytes": 8631877632
+          },
+          {
+            "token": 12,
+            "ms": 7140.996490023099,
+            "missing_tiles": 86,
+            "kernel_read_bytes": 7574913024
+          },
+          {
+            "token": 13,
+            "ms": 7965.260558063164,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 14,
+            "ms": 7381.207598024048,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 15,
+            "ms": 6546.9466029899195,
+            "missing_tiles": 79,
+            "kernel_read_bytes": 6958350336
+          },
+          {
+            "token": 16,
+            "ms": 7552.659883978777,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 17,
+            "ms": 7814.405499957502,
+            "missing_tiles": 94,
+            "kernel_read_bytes": 8279556096
+          },
+          {
+            "token": 18,
+            "ms": 7475.022210041061,
+            "missing_tiles": 90,
+            "kernel_read_bytes": 7927234560
+          },
+          {
+            "token": 19,
+            "ms": 7059.5464640064165,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 20,
+            "ms": 8369.417728972621,
+            "missing_tiles": 101,
+            "kernel_read_bytes": 8896118784
+          },
+          {
+            "token": 21,
+            "ms": 8206.75986702554,
+            "missing_tiles": 99,
+            "kernel_read_bytes": 8719958016
+          },
+          {
+            "token": 22,
+            "ms": 6660.006375052035,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 23,
+            "ms": 7369.842599029653,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 24,
+            "ms": 6566.9201670680195,
+            "missing_tiles": 79,
+            "kernel_read_bytes": 6958350336
+          },
+          {
+            "token": 25,
+            "ms": 7397.549125016667,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 26,
+            "ms": 7534.079062985256,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 27,
+            "ms": 7373.913862975314,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 28,
+            "ms": 7395.608579972759,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 29,
+            "ms": 7877.308238996193,
+            "missing_tiles": 95,
+            "kernel_read_bytes": 8367636480
+          },
+          {
+            "token": 30,
+            "ms": 6881.7623750073835,
+            "missing_tiles": 83,
+            "kernel_read_bytes": 7310671872
+          },
+          {
+            "token": 31,
+            "ms": 6718.059770995751,
+            "missing_tiles": 81,
+            "kernel_read_bytes": 7134511104
+          },
+          {
+            "token": 32,
+            "ms": 7694.183349027298,
+            "missing_tiles": 93,
+            "kernel_read_bytes": 8191475712
+          },
+          {
+            "token": 33,
+            "ms": 7048.656066996045,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 34,
+            "ms": 7896.955740056001,
+            "missing_tiles": 95,
+            "kernel_read_bytes": 8367636480
+          },
+          {
+            "token": 35,
+            "ms": 7536.464671953581,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 36,
+            "ms": 7796.216326998547,
+            "missing_tiles": 94,
+            "kernel_read_bytes": 8279556096
+          },
+          {
+            "token": 37,
+            "ms": 6964.761142036878,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 38,
+            "ms": 7879.031250020489,
+            "missing_tiles": 95,
+            "kernel_read_bytes": 8367636480
+          },
+          {
+            "token": 39,
+            "ms": 7549.127734033391,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 40,
+            "ms": 7373.740354087204,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 41,
+            "ms": 7065.86117297411,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 42,
+            "ms": 7789.504203945398,
+            "missing_tiles": 94,
+            "kernel_read_bytes": 8279556096
+          },
+          {
+            "token": 43,
+            "ms": 7631.388004054315,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 44,
+            "ms": 7720.39200598374,
+            "missing_tiles": 93,
+            "kernel_read_bytes": 8191475712
+          },
+          {
+            "token": 45,
+            "ms": 6840.025615063496,
+            "missing_tiles": 82,
+            "kernel_read_bytes": 7222591488
+          },
+          {
+            "token": 46,
+            "ms": 6328.117713914253,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 47,
+            "ms": 7237.627052003518,
+            "missing_tiles": 87,
+            "kernel_read_bytes": 7662993408
+          },
+          {
+            "token": 48,
+            "ms": 7373.615964083001,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 49,
+            "ms": 8361.361121060327,
+            "missing_tiles": 101,
+            "kernel_read_bytes": 8896118784
+          },
+          {
+            "token": 50,
+            "ms": 7619.588001980446,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 51,
+            "ms": 7288.417021976784,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 52,
+            "ms": 7534.46577093564,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 53,
+            "ms": 7699.769639992155,
+            "missing_tiles": 93,
+            "kernel_read_bytes": 8191475712
+          },
+          {
+            "token": 54,
+            "ms": 7686.557042063214,
+            "missing_tiles": 93,
+            "kernel_read_bytes": 8191475712
+          },
+          {
+            "token": 55,
+            "ms": 7544.221853022464,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 56,
+            "ms": 7881.412855931558,
+            "missing_tiles": 95,
+            "kernel_read_bytes": 8367636480
+          },
+          {
+            "token": 57,
+            "ms": 7952.566385036334,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 58,
+            "ms": 7055.442459066398,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 59,
+            "ms": 7628.561689052731,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 60,
+            "ms": 6889.06908989884,
+            "missing_tiles": 83,
+            "kernel_read_bytes": 7310671872
+          },
+          {
+            "token": 61,
+            "ms": 7236.574418959208,
+            "missing_tiles": 87,
+            "kernel_read_bytes": 7662993408
+          },
+          {
+            "token": 62,
+            "ms": 8028.48981495481,
+            "missing_tiles": 97,
+            "kernel_read_bytes": 8543797248
+          },
+          {
+            "token": 63,
+            "ms": 7630.170593969524,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          }
+        ]
+      },
+      "uniform": {
+        "resident_bytes": 11274289152,
+        "gpu_staging_bytes": 176160768,
+        "host_staging_bytes": 176168958,
+        "cuda_peak_allocated_bytes": 11568046080,
+        "trials": [
+          {
+            "token": 0,
+            "ms": 7917.007056996226,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 1,
+            "ms": 7928.195254993625,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 2,
+            "ms": 7961.598241934553,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 3,
+            "ms": 7912.643771967851,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 4,
+            "ms": 7917.527489014901,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 5,
+            "ms": 7927.35074297525,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 6,
+            "ms": 7933.409437071532,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 7,
+            "ms": 7926.929836976342,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 8,
+            "ms": 7944.069354096428,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 9,
+            "ms": 7928.1782790785655,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 10,
+            "ms": 7930.090827983804,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 11,
+            "ms": 7929.148705909029,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 12,
+            "ms": 7929.366944939829,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 13,
+            "ms": 7936.951469979249,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 14,
+            "ms": 7931.454726029187,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 15,
+            "ms": 7916.579356067814,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 16,
+            "ms": 7920.571733964607,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 17,
+            "ms": 7930.920723010786,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 18,
+            "ms": 7945.362713071518,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 19,
+            "ms": 7941.186361946166,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 20,
+            "ms": 7918.45340305008,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 21,
+            "ms": 7935.352426953614,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 22,
+            "ms": 7925.840942072682,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 23,
+            "ms": 7912.298924988136,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 24,
+            "ms": 7916.339806979522,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 25,
+            "ms": 7954.6187389642,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 26,
+            "ms": 7933.24800406117,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 27,
+            "ms": 7945.886700996198,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 28,
+            "ms": 7940.607700962573,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 29,
+            "ms": 7923.227066989057,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 30,
+            "ms": 7942.9360560607165,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 31,
+            "ms": 7924.158227047883,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 32,
+            "ms": 7933.281671954319,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 33,
+            "ms": 7945.729532046244,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 34,
+            "ms": 7940.346290008165,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 35,
+            "ms": 7951.503369957209,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 36,
+            "ms": 7986.537436954677,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 37,
+            "ms": 7948.916026041843,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 38,
+            "ms": 7957.322604954243,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 39,
+            "ms": 7935.166131937876,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 40,
+            "ms": 7954.250502050854,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 41,
+            "ms": 7937.1997059788555,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 42,
+            "ms": 7926.338225021027,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 43,
+            "ms": 7926.868071896024,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 44,
+            "ms": 7922.239328967407,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 45,
+            "ms": 7932.293522986583,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 46,
+            "ms": 7940.85237395484,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 47,
+            "ms": 7935.5639109853655,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 48,
+            "ms": 7944.325702963397,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 49,
+            "ms": 7934.874673956074,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 50,
+            "ms": 7944.159190985374,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 51,
+            "ms": 7935.1620899979025,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 52,
+            "ms": 7946.806865977123,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 53,
+            "ms": 7941.418855916709,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 54,
+            "ms": 7939.6203339565545,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 55,
+            "ms": 7933.657023939304,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 56,
+            "ms": 7937.549770926125,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 57,
+            "ms": 7928.976997034624,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 58,
+            "ms": 7933.759497012943,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 59,
+            "ms": 7930.33328698948,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 60,
+            "ms": 7937.880613026209,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 61,
+            "ms": 7938.193032052368,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 62,
+            "ms": 7919.975416967645,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 63,
+            "ms": 7932.884030975401,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          }
+        ]
+      }
+    }
+  },
+  "reverse": {
+    "schema": "micro-mixtral-tile-residency-v1",
+    "device": "NVIDIA A100 80GB PCIe",
+    "scope": "selected layers and captured expert inputs; identical GPU tile order",
+    "layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "tokens": 64,
+    "resident_tiles_per_layer": 8,
+    "tile_bytes": 88080384,
+    "bitwise_same_output": true,
+    "capture_sha256": "35ddb02cb5808ce578a71a6e2e08d51b24313471377b47d95ffd66e6e389eeb8",
+    "plan_sha256": "a5c5807ca656f8659868034f122b2b0efd63566f51c5642c2062be0405213557",
+    "trials": {
+      "uniform": {
+        "resident_bytes": 11274289152,
+        "gpu_staging_bytes": 176160768,
+        "host_staging_bytes": 176168958,
+        "cuda_peak_allocated_bytes": 11500937216,
+        "trials": [
+          {
+            "token": 0,
+            "ms": 8232.365316012874,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 1,
+            "ms": 7985.380139085464,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 2,
+            "ms": 8019.495747983456,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 3,
+            "ms": 7998.491280945018,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 4,
+            "ms": 7972.9106079321355,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 5,
+            "ms": 7992.6402129931375,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 6,
+            "ms": 7990.331986919045,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 7,
+            "ms": 7976.803220924921,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 8,
+            "ms": 7990.361360949464,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 9,
+            "ms": 7982.182473060675,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 10,
+            "ms": 7984.320167917758,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 11,
+            "ms": 7987.78757895343,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 12,
+            "ms": 7987.974153016694,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 13,
+            "ms": 7960.231870994903,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 14,
+            "ms": 7990.234142052941,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 15,
+            "ms": 7986.44228593912,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 16,
+            "ms": 7983.841593028046,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 17,
+            "ms": 7976.594362989999,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 18,
+            "ms": 7983.213005936705,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 19,
+            "ms": 7983.832889003679,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 20,
+            "ms": 7980.643071001396,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 21,
+            "ms": 7992.8812290309,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 22,
+            "ms": 7983.542005065829,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 23,
+            "ms": 7974.55117397476,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 24,
+            "ms": 7988.4799370775,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 25,
+            "ms": 8001.386229996569,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 26,
+            "ms": 7979.632757022046,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 27,
+            "ms": 7997.417949023657,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 28,
+            "ms": 7995.882665971294,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 29,
+            "ms": 7988.538254983723,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 30,
+            "ms": 7983.8350949576125,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 31,
+            "ms": 7982.042195042595,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 32,
+            "ms": 7988.802882027812,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 33,
+            "ms": 7987.751567037776,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 34,
+            "ms": 7991.855064989068,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 35,
+            "ms": 7968.4595870785415,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 36,
+            "ms": 8001.049166079611,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 37,
+            "ms": 8000.177924986929,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 38,
+            "ms": 7995.235814945772,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 39,
+            "ms": 7982.76421695482,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 40,
+            "ms": 7976.30489198491,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 41,
+            "ms": 7992.194749996997,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 42,
+            "ms": 7983.373641036451,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 43,
+            "ms": 7984.7065169597045,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 44,
+            "ms": 7986.965654999949,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 45,
+            "ms": 8002.32429697644,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 46,
+            "ms": 7983.116813935339,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 47,
+            "ms": 7970.691471011378,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 48,
+            "ms": 7965.835051028989,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 49,
+            "ms": 7986.614085966721,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 50,
+            "ms": 7982.801537960768,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 51,
+            "ms": 7981.496143969707,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 52,
+            "ms": 7989.092831965536,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 53,
+            "ms": 7992.443033028394,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 54,
+            "ms": 7969.96409597341,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 55,
+            "ms": 7983.809565077536,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 56,
+            "ms": 7993.393357028253,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 57,
+            "ms": 7986.840444966219,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 58,
+            "ms": 7980.53452197928,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 59,
+            "ms": 7986.04767897632,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 60,
+            "ms": 7997.029296006076,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 61,
+            "ms": 7977.087970939465,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 62,
+            "ms": 7968.1888279737905,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 63,
+            "ms": 7971.477093989961,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          }
+        ]
+      },
+      "joint_tiled_tail": {
+        "resident_bytes": 11274289152,
+        "gpu_staging_bytes": 176160768,
+        "host_staging_bytes": 176168958,
+        "cuda_peak_allocated_bytes": 11534491648,
+        "trials": [
+          {
+            "token": 0,
+            "ms": 7096.253769937903,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 1,
+            "ms": 7667.86476096604,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 2,
+            "ms": 6919.341651955619,
+            "missing_tiles": 83,
+            "kernel_read_bytes": 7310671872
+          },
+          {
+            "token": 3,
+            "ms": 6859.54913799651,
+            "missing_tiles": 82,
+            "kernel_read_bytes": 7222591488
+          },
+          {
+            "token": 4,
+            "ms": 7339.114764938131,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 5,
+            "ms": 8000.13495690655,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 6,
+            "ms": 7590.906294994056,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 7,
+            "ms": 8010.322181973606,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 8,
+            "ms": 7354.031819966622,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 9,
+            "ms": 7259.337065042928,
+            "missing_tiles": 87,
+            "kernel_read_bytes": 7662993408
+          },
+          {
+            "token": 10,
+            "ms": 7658.389398013242,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 11,
+            "ms": 8156.863560085185,
+            "missing_tiles": 98,
+            "kernel_read_bytes": 8631877632
+          },
+          {
+            "token": 12,
+            "ms": 7181.186586967669,
+            "missing_tiles": 86,
+            "kernel_read_bytes": 7574913024
+          },
+          {
+            "token": 13,
+            "ms": 7988.061337033287,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 14,
+            "ms": 7410.51542700734,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 15,
+            "ms": 6578.326828894205,
+            "missing_tiles": 79,
+            "kernel_read_bytes": 6958350336
+          },
+          {
+            "token": 16,
+            "ms": 7571.398817934096,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 17,
+            "ms": 7832.18849694822,
+            "missing_tiles": 94,
+            "kernel_read_bytes": 8279556096
+          },
+          {
+            "token": 18,
+            "ms": 7508.602925110608,
+            "missing_tiles": 90,
+            "kernel_read_bytes": 7927234560
+          },
+          {
+            "token": 19,
+            "ms": 7086.588780046441,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 20,
+            "ms": 8428.56839695014,
+            "missing_tiles": 101,
+            "kernel_read_bytes": 8896118784
+          },
+          {
+            "token": 21,
+            "ms": 8236.14706902299,
+            "missing_tiles": 99,
+            "kernel_read_bytes": 8719958016
+          },
+          {
+            "token": 22,
+            "ms": 6696.413165074773,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 23,
+            "ms": 7406.6138790221885,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 24,
+            "ms": 6603.824811987579,
+            "missing_tiles": 79,
+            "kernel_read_bytes": 6958350336
+          },
+          {
+            "token": 25,
+            "ms": 7427.423430955969,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 26,
+            "ms": 7591.703422018327,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 27,
+            "ms": 7416.14256601315,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 28,
+            "ms": 7422.978881979361,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 29,
+            "ms": 7906.327595002949,
+            "missing_tiles": 95,
+            "kernel_read_bytes": 8367636480
+          },
+          {
+            "token": 30,
+            "ms": 6924.05433091335,
+            "missing_tiles": 83,
+            "kernel_read_bytes": 7310671872
+          },
+          {
+            "token": 31,
+            "ms": 6746.182280010544,
+            "missing_tiles": 81,
+            "kernel_read_bytes": 7134511104
+          },
+          {
+            "token": 32,
+            "ms": 7730.963433044963,
+            "missing_tiles": 93,
+            "kernel_read_bytes": 8191475712
+          },
+          {
+            "token": 33,
+            "ms": 7059.454164002091,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 34,
+            "ms": 7914.285673061386,
+            "missing_tiles": 95,
+            "kernel_read_bytes": 8367636480
+          },
+          {
+            "token": 35,
+            "ms": 7568.273449898697,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 36,
+            "ms": 7834.078088053502,
+            "missing_tiles": 94,
+            "kernel_read_bytes": 8279556096
+          },
+          {
+            "token": 37,
+            "ms": 6999.846425023861,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 38,
+            "ms": 7924.483945011161,
+            "missing_tiles": 95,
+            "kernel_read_bytes": 8367636480
+          },
+          {
+            "token": 39,
+            "ms": 7587.312854942866,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 40,
+            "ms": 7415.243086987175,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 41,
+            "ms": 7111.354138003662,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 42,
+            "ms": 7812.38358002156,
+            "missing_tiles": 94,
+            "kernel_read_bytes": 8279556096
+          },
+          {
+            "token": 43,
+            "ms": 7675.237189047039,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 44,
+            "ms": 7735.368479974568,
+            "missing_tiles": 93,
+            "kernel_read_bytes": 8191475712
+          },
+          {
+            "token": 45,
+            "ms": 6853.465860011056,
+            "missing_tiles": 82,
+            "kernel_read_bytes": 7222591488
+          },
+          {
+            "token": 46,
+            "ms": 6352.197456988506,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 47,
+            "ms": 7265.644912957214,
+            "missing_tiles": 87,
+            "kernel_read_bytes": 7662993408
+          },
+          {
+            "token": 48,
+            "ms": 7428.379617980681,
+            "missing_tiles": 89,
+            "kernel_read_bytes": 7839154176
+          },
+          {
+            "token": 49,
+            "ms": 8414.1109919874,
+            "missing_tiles": 101,
+            "kernel_read_bytes": 8896118784
+          },
+          {
+            "token": 50,
+            "ms": 7673.514115042053,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 51,
+            "ms": 7333.225488080643,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 52,
+            "ms": 7573.129256954417,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 53,
+            "ms": 7758.765042992309,
+            "missing_tiles": 93,
+            "kernel_read_bytes": 8191475712
+          },
+          {
+            "token": 54,
+            "ms": 7763.203566893935,
+            "missing_tiles": 93,
+            "kernel_read_bytes": 8191475712
+          },
+          {
+            "token": 55,
+            "ms": 7594.524469925091,
+            "missing_tiles": 91,
+            "kernel_read_bytes": 8015314944
+          },
+          {
+            "token": 56,
+            "ms": 7922.871052986011,
+            "missing_tiles": 95,
+            "kernel_read_bytes": 8367636480
+          },
+          {
+            "token": 57,
+            "ms": 7992.923582904041,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 58,
+            "ms": 7096.562074031681,
+            "missing_tiles": 85,
+            "kernel_read_bytes": 7486832640
+          },
+          {
+            "token": 59,
+            "ms": 7682.123664999381,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 60,
+            "ms": 6963.898125919513,
+            "missing_tiles": 83,
+            "kernel_read_bytes": 7310671872
+          },
+          {
+            "token": 61,
+            "ms": 7277.8574279509485,
+            "missing_tiles": 87,
+            "kernel_read_bytes": 7662993408
+          },
+          {
+            "token": 62,
+            "ms": 8063.664608052932,
+            "missing_tiles": 97,
+            "kernel_read_bytes": 8543797248
+          },
+          {
+            "token": 63,
+            "ms": 7662.505365093239,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          }
+        ]
+      },
+      "whole_mean": {
+        "resident_bytes": 11274289152,
+        "gpu_staging_bytes": 176160768,
+        "host_staging_bytes": 176168958,
+        "cuda_peak_allocated_bytes": 11568046080,
+        "trials": [
+          {
+            "token": 0,
+            "ms": 7325.703397975303,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 1,
+            "ms": 8327.085195924155,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 2,
+            "ms": 4999.322899035178,
+            "missing_tiles": 60,
+            "kernel_read_bytes": 5284823040
+          },
+          {
+            "token": 3,
+            "ms": 5679.527333937585,
+            "missing_tiles": 68,
+            "kernel_read_bytes": 5989466112
+          },
+          {
+            "token": 4,
+            "ms": 7335.393026005477,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 5,
+            "ms": 8000.371315982193,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 6,
+            "ms": 7985.373871051706,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 7,
+            "ms": 7332.339474931359,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 8,
+            "ms": 6660.059222020209,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 9,
+            "ms": 7310.8536950312555,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 10,
+            "ms": 7981.885383022018,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 11,
+            "ms": 8299.708127975464,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 12,
+            "ms": 7336.384620983154,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 13,
+            "ms": 8653.633210924454,
+            "missing_tiles": 104,
+            "kernel_read_bytes": 9160359936
+          },
+          {
+            "token": 14,
+            "ms": 7660.351895028725,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 15,
+            "ms": 6668.492909986526,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 16,
+            "ms": 7313.257828936912,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 17,
+            "ms": 7332.334879087284,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 18,
+            "ms": 7656.917040003464,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 19,
+            "ms": 7332.555012078956,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 20,
+            "ms": 8992.431733990088,
+            "missing_tiles": 108,
+            "kernel_read_bytes": 9512681472
+          },
+          {
+            "token": 21,
+            "ms": 8314.786973060109,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 22,
+            "ms": 6348.321008961648,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 23,
+            "ms": 5981.18563904427,
+            "missing_tiles": 72,
+            "kernel_read_bytes": 6341787648
+          },
+          {
+            "token": 24,
+            "ms": 5339.690507040359,
+            "missing_tiles": 64,
+            "kernel_read_bytes": 5637144576
+          },
+          {
+            "token": 25,
+            "ms": 6337.344937957823,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 26,
+            "ms": 6995.720954029821,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 27,
+            "ms": 7320.604273001663,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 28,
+            "ms": 7320.97097299993,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 29,
+            "ms": 6658.035587985069,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 30,
+            "ms": 6985.972956055775,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 31,
+            "ms": 6996.881977072917,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 32,
+            "ms": 8656.60652704537,
+            "missing_tiles": 104,
+            "kernel_read_bytes": 9160359936
+          },
+          {
+            "token": 33,
+            "ms": 7964.031751966104,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 34,
+            "ms": 7656.518216943368,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 35,
+            "ms": 7313.084903988056,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 36,
+            "ms": 7651.473975041881,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 37,
+            "ms": 6650.795000023209,
+            "missing_tiles": 80,
+            "kernel_read_bytes": 7046430720
+          },
+          {
+            "token": 38,
+            "ms": 7018.000919022597,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 39,
+            "ms": 7660.193456104025,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 40,
+            "ms": 7992.551219998859,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 41,
+            "ms": 7330.11199394241,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 42,
+            "ms": 7323.927010060288,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 43,
+            "ms": 6994.158582994714,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 44,
+            "ms": 6309.165527927689,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 45,
+            "ms": 5668.1534049566835,
+            "missing_tiles": 68,
+            "kernel_read_bytes": 5989466112
+          },
+          {
+            "token": 46,
+            "ms": 5662.409021984786,
+            "missing_tiles": 68,
+            "kernel_read_bytes": 5989466112
+          },
+          {
+            "token": 47,
+            "ms": 7008.397099911235,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 48,
+            "ms": 7001.456507015973,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          },
+          {
+            "token": 49,
+            "ms": 8319.110185024329,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 50,
+            "ms": 7327.316515031271,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 51,
+            "ms": 7317.408240982331,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 52,
+            "ms": 7656.9608229910955,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 53,
+            "ms": 8327.613582951017,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 54,
+            "ms": 7980.001081945375,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 55,
+            "ms": 7329.827929963358,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 56,
+            "ms": 7653.182246023789,
+            "missing_tiles": 92,
+            "kernel_read_bytes": 8103395328
+          },
+          {
+            "token": 57,
+            "ms": 8641.93583803717,
+            "missing_tiles": 104,
+            "kernel_read_bytes": 9160359936
+          },
+          {
+            "token": 58,
+            "ms": 7315.713017946109,
+            "missing_tiles": 88,
+            "kernel_read_bytes": 7751073792
+          },
+          {
+            "token": 59,
+            "ms": 8334.968185983598,
+            "missing_tiles": 100,
+            "kernel_read_bytes": 8808038400
+          },
+          {
+            "token": 60,
+            "ms": 5009.371572057717,
+            "missing_tiles": 60,
+            "kernel_read_bytes": 5284823040
+          },
+          {
+            "token": 61,
+            "ms": 6350.987002020702,
+            "missing_tiles": 76,
+            "kernel_read_bytes": 6694109184
+          },
+          {
+            "token": 62,
+            "ms": 7963.284356053919,
+            "missing_tiles": 96,
+            "kernel_read_bytes": 8455716864
+          },
+          {
+            "token": 63,
+            "ms": 7015.165604068898,
+            "missing_tiles": 84,
+            "kernel_read_bytes": 7398752256
+          }
+        ]
+      }
+    }
+  }
+}

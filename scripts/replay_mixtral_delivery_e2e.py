@@ -21,17 +21,20 @@ from probe_expert_delivery import kernel_read_bytes, sha256
 
 
 class CachedMoE(torch.nn.Module):
-    def __init__(self, layer, gate, cache):
+    def __init__(self, layer, gate, cache, *, prefetch):
         super().__init__()
         self.layer = layer
         self.gate = gate
         self.cache = cache
+        self.prefetch = prefetch
 
     def forward(self, hidden):
         original = hidden.shape
         x = hidden.view(-1, original[-1])
         _, probabilities, ids = self.gate(x)
         keys = [(self.layer, expert) for expert in sorted(set(ids.flatten().tolist()))]
+        if self.prefetch and original[-2] > 1:
+            self.cache.prefetch_ssd_batch(keys, is_prefill=True)
         y = torch.zeros_like(x, dtype=torch.float32)
         for (_, expert_id), expert in self.cache.load_experts(*keys, unordered=False):
             row, slot = (ids == expert_id).nonzero(as_tuple=True)
@@ -48,8 +51,8 @@ def build_model(args):
     from tiered_engine import ExpertWeights, LayerExpertCache, SSDExpertStore
 
     store_type = SSDExpertStore
-    if args.method == "pinned_direct":
-        store_type = pinned_store_type(store_type, ExpertWeights)
+    if args.method != "dac_native":
+        store_type = pinned_store_type(store_type, ExpertWeights, delivery=args.method)
     config = AutoConfig.from_pretrained(args.snapshot, local_files_only=True)
     if config.model_type != "mixtral" or not 1 <= args.depth <= config.num_hidden_layers:
         raise ValueError("Expected a Mixtral snapshot and a valid model depth")
@@ -91,7 +94,7 @@ def build_model(args):
             raise ValueError(f"Existing DAC store is incomplete at layer {index}")
         cache = LayerExpertCache(index, store, ranked, args.hbm_slots, args.host_slots, device,
                                  policy="ours", cold_ssd=True)
-        setattr(layer, module, CachedMoE(index, existing.gate, cache))
+        setattr(layer, module, CachedMoE(index, existing.gate, cache, prefetch=args.ssd_prefetch))
         caches.append(cache)
     model = model.to(device).eval()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
@@ -104,17 +107,19 @@ def step(model, ids, cache):
     start = time.perf_counter()
     result = model(input_ids=ids, past_key_values=cache, use_cache=True)
     logits = result.logits[:, -1]
-    token = logits.argmax(dim=-1).view(1, 1)
+    token = logits.argmax(dim=-1).unsqueeze(-1)
     torch.cuda.synchronize()
     sample = dict(ms=(time.perf_counter() - start) * 1000,
                   kernel_read_bytes=kernel_read_bytes() - before,
-                  token=int(token.item()),
+                  token=int(token.item()) if len(token) == 1 else token.squeeze(-1).tolist(),
                   logit_sha256=hashlib.sha256(logits.float().cpu().numpy().tobytes()).hexdigest())
     return token, result.past_key_values, sample
 
 
 @torch.inference_mode()
 def run(args):
+    import resource
+
     prepared = time.perf_counter()
     model, caches, full_depth, revision = build_model(args)
     torch.cuda.synchronize()
@@ -123,23 +128,32 @@ def run(args):
     prompts = json.loads(args.prompts.read_text(encoding="utf-8"))
     trials = []
     torch.cuda.reset_peak_memory_stats()
-    for prompt_id in args.prompt_ids:
-        token = tokenizer(prompts[prompt_id], truncation=True, max_length=args.max_prompt_tokens,
-                          return_tensors="pt")["input_ids"].to("cuda")
+    for start in range(0, len(args.prompt_ids), args.batch_size):
+        prompt_ids = args.prompt_ids[start:start + args.batch_size]
+        inputs = tokenizer([prompts[i] for i in prompt_ids], truncation=True,
+                           max_length=args.max_prompt_tokens)["input_ids"]
+        lengths = {len(ids) for ids in inputs}
+        if len(lengths) != 1:
+            raise ValueError("Choose prompts of equal tokenized length for unpadded batches")
+        token = torch.tensor(inputs, device="cuda")
         context = token.shape[1]
         cache = None
         samples = []
         for _ in range(args.decode_steps + 1):
             token, cache, sample = step(model, token, cache)
             samples.append(sample)
-        trials.append(dict(prompt_id=prompt_id, prompt_tokens=context,
-                           prefill=samples[0], decode=samples[1:]))
+        trial = dict(prompt_ids=prompt_ids, prompt_tokens=context, prefill=samples[0], decode=samples[1:])
+        if args.batch_size == 1:
+            trial["prompt_id"] = prompt_ids[0]
+        trials.append(trial)
     return dict(
         schema="micro-dac-delivery-e2e-v1", method=args.method, dtype="float16",
         scope="full-model" if args.depth == full_depth else "truncated-prefix smoke",
         dac_revision=revision, depth=args.depth, hbm_slots=args.hbm_slots, host_slots=args.host_slots,
         prompt_sha256=sha256(args.prompts), fit_capture_sha256=sha256(args.profile),
         setup_ms=setup_ms, cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+        host_peak_rss_bytes=1024 * resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        batch_size=args.batch_size, ssd_prefetch=args.ssd_prefetch,
         cache_by_layer=[cache.hit_summary() for cache in caches], trials=trials,
     )
 
@@ -150,7 +164,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for source in ("snapshot", "mecc-root", "store-root", "profile", "prompts"):
         parser.add_argument("--" + source, type=Path, required=True)
-    parser.add_argument("--method", choices=("dac_native", "pinned_direct"), required=True)
+    parser.add_argument("--method", choices=("dac_native", "pinned_direct", "pinned_buffered", "pinned_adaptive"),
+                        required=True)
     parser.add_argument("--depth", type=int, default=32)
     parser.add_argument("--hbm-slots", type=int, default=1)
     parser.add_argument("--host-slots", type=int, default=2)
@@ -158,9 +173,13 @@ def main():
     parser.add_argument("--prompt-ids", type=int, nargs="+", default=[10])
     parser.add_argument("--max-prompt-tokens", type=int, default=8)
     parser.add_argument("--decode-steps", type=int, default=4)
+    parser.add_argument("--batch-size", type=int, default=1)
+    parser.add_argument("--ssd-prefetch", action="store_true", help="Use DAC's selected-expert prefill futures")
     args = parser.parse_args()
-    if min(args.depth, args.hbm_slots, args.host_slots, args.max_prompt_tokens, args.decode_steps) < 1:
+    if min(args.depth, args.hbm_slots, args.host_slots, args.max_prompt_tokens, args.decode_steps, args.batch_size) < 1:
         parser.error("Positive model and invocation dimensions are required")
+    if len(args.prompt_ids) % args.batch_size:
+        parser.error("Provide a whole number of equal-sized prompt batches")
     with redirect_stdout(sys.stderr):
         result = run(args)
     print(json.dumps(result, indent=2))

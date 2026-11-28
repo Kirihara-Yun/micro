@@ -1,0 +1,274 @@
+{
+  "operator": [
+    {
+      "dtype": "torch.float32",
+      "width": 8,
+      "permutation": "random",
+      "max_abs": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "width": 8,
+      "permutation": "identity",
+      "max_abs": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "width": 48,
+      "permutation": "random",
+      "max_abs": 2.384185791015625e-07
+    },
+    {
+      "dtype": "torch.float32",
+      "width": 48,
+      "permutation": "identity",
+      "max_abs": 2.384185791015625e-07
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "width": 8,
+      "permutation": "random",
+      "max_abs": 0.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "width": 8,
+      "permutation": "identity",
+      "max_abs": 0.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "width": 48,
+      "permutation": "random",
+      "max_abs": 0.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "width": 48,
+      "permutation": "identity",
+      "max_abs": 0.0
+    },
+    {
+      "dtype": "torch.float16",
+      "width": 8,
+      "permutation": "random",
+      "max_abs": 2.384185791015625e-07
+    },
+    {
+      "dtype": "torch.float16",
+      "width": 8,
+      "permutation": "identity",
+      "max_abs": 0.0
+    },
+    {
+      "dtype": "torch.float16",
+      "width": 48,
+      "permutation": "random",
+      "max_abs": 1.52587890625e-05
+    },
+    {
+      "dtype": "torch.float16",
+      "width": 48,
+      "permutation": "identity",
+      "max_abs": 9.5367431640625e-07
+    }
+  ],
+  "passed_rows": {
+    "fused_exchange_20261123.jsonl": [
+      {
+        "kind": "two",
+        "policy": "reference",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.796848457772285,
+          4.7940940130501986,
+          4.79321600869298
+        ],
+        "p95_ms_by_round": [
+          4.8973922384902835,
+          4.892344184918329,
+          4.898317385232076
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83900416,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "resident",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.724723054096103,
+          4.729675536509603,
+          4.727911960799247
+        ],
+        "p95_ms_by_round": [
+          4.7609070024918765,
+          4.770448780618608,
+          4.762855108128861
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83972096,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "resident-fused-router",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.249781952239573,
+          4.257141437847167,
+          4.252083017490804
+        ],
+        "p95_ms_by_round": [
+          4.341434565139934,
+          4.348391306120902,
+          4.346596240065992
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83972096,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      }
+    ],
+    "fused_exchange_20261124.jsonl": [
+      {
+        "kind": "two",
+        "policy": "reference",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.777996044140309,
+          4.780654970090836,
+          4.776010464411229
+        ],
+        "p95_ms_by_round": [
+          4.87058762810193,
+          4.879260901361704,
+          4.880500043509528
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83900416,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      }
+    ],
+    "fused_exchange_20261125.jsonl": [
+      {
+        "kind": "two",
+        "policy": "reference",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.727064515464008,
+          4.731420485768467,
+          4.728884028736502
+        ],
+        "p95_ms_by_round": [
+          4.822980414610356,
+          4.831367026781663,
+          4.82581527903676
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83900416,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "resident",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.668642475735396,
+          4.674943978898227,
+          4.670556460041553
+        ],
+        "p95_ms_by_round": [
+          4.762471694266424,
+          4.774012876441702,
+          4.765174142085016
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83972096,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "resident-fused-router",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.19883499853313,
+          4.197339992970228,
+          4.2076020035892725
+        ],
+        "p95_ms_by_round": [
+          4.233338998164982,
+          4.246997233713046,
+          4.291674407431856
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83972096,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      }
+    ]
+  },
+  "failed_log": "Traceback (most recent call last):\n  File \"/data/qinzy/micro-tiles.K7DSKT/compare_execution.py\", line 96, in <module>\n    main()\n  File \"/data/qinzy/micro-tiles.K7DSKT/compare_execution.py\", line 70, in main\n    torch.testing.assert_close(\n  File \"/home/qinzy/.conda/envs/rm-r1-1/lib/python3.11/site-packages/torch/testing/_comparison.py\", line 1530, in assert_close\n    raise error_metas[0].to_error(msg)\nAssertionError: Tensor-likes are not close!\n\nMismatched elements: 10086 / 25329528 (0.0%)\nGreatest absolute difference: 0.21875 at index (225, 0, 14592) (up to 0.03 allowed)\nGreatest relative difference: 114687.0 at index (17, 0, 11068) (up to 0.03 allowed)\nTraceback (most recent call last):\n  File \"/data/qinzy/micro-tiles.K7DSKT/compare_execution.py\", line 96, in <module>\n    main()\n  File \"/data/qinzy/micro-tiles.K7DSKT/compare_execution.py\", line 70, in main\n    torch.testing.assert_close(\n  File \"/home/qinzy/.conda/envs/rm-r1-1/lib/python3.11/site-packages/torch/testing/_comparison.py\", line 1530, in assert_close\n    raise error_metas[0].to_error(msg)\nAssertionError: Tensor-likes are not close!\n\nMismatched elements: 60889 / 25329528 (0.2%)\nGreatest absolute difference: 0.2578125 at index (267, 0, 12) (up to 0.03 allowed)\nGreatest relative difference: 8557.8056640625 at index (461, 0, 21664) (up to 0.03 allowed)\nTraceback (most recent call last):\n  File \"/data/qinzy/micro-tiles.K7DSKT/compare_execution.py\", line 96, in <module>\n    main()\n  File \"/data/qinzy/micro-tiles.K7DSKT/compare_execution.py\", line 70, in main\n    torch.testing.assert_close(\n  File \"/home/qinzy/.conda/envs/rm-r1-1/lib/python3.11/site-packages/torch/testing/_comparison.py\", line 1530, in assert_close\n    raise error_metas[0].to_error(msg)\nAssertionError: Tensor-likes are not close!\n\nMismatched elements: 23705 / 25329528 (0.1%)\nGreatest absolute difference: 0.1376953125 at index (8, 0, 2911) (up to 0.03 allowed)\nGreatest relative difference: 3692.78955078125 at index (54, 0, 341) (up to 0.03 allowed)\n"
+}

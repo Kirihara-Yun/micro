@@ -1,7 +1,7 @@
 """Train a causal model with restartable optimizer and data state."""
 
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import json
 import math
 from pathlib import Path
@@ -37,7 +37,7 @@ def lr_at(step, total, warmup, lr):
     return lr * (0.1 + 0.45 * (1 + math.cos(math.pi * progress)))
 
 
-def run(args):
+def run(args, *, candidates=None):
     device = torch.device(args.device)
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
@@ -52,6 +52,8 @@ def run(args):
         cfg = ModelConfig(vocab_size=64, d_model=32, n_layers=2, n_heads=4,
                           context=train.shape[1], n_groups=4, group_dim=8,
                           n_candidates=4, n_experts=4, moe_intermediate=32, seed=args.seed)
+    if candidates is not None:
+        cfg = replace(cfg, n_candidates=candidates)
     model = CausalTransformer(cfg, args.kind).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=0.1)
     precision = torch.bfloat16 if args.bf16 else torch.float32
@@ -137,10 +139,13 @@ def main():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--bf16", action="store_true")
     parser.add_argument("--tiny", action="store_true", help="Use 64-token vocabulary for smoke checks")
+    parser.add_argument("--candidates", type=int, help="Override the number of candidates per conditional group")
     args = parser.parse_args()
     if min(args.steps, args.batch, args.accum, args.eval_every, args.eval_batches) < 1 or args.warmup < 0:
         parser.error("Steps, batch, accumulation and evaluation sizes must be positive")
-    run(args)
+    if args.candidates is not None and (args.candidates < 1 or args.kind == "moe"):
+        parser.error("Candidate overrides require a composed variant and a positive count")
+    run(args, candidates=args.candidates)
 
 
 if __name__ == "__main__":

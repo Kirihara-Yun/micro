@@ -1,0 +1,54 @@
+{
+  "forward": {
+    "whole_mean": {
+      "avg_tiles": 87.3125,
+      "p95_tiles": 104,
+      "slope_ms_per_tile": 82.8687314623805,
+      "intercept_ms": 10.446393013235138,
+      "r_squared": 0.9980518678486439,
+      "effective_gib_per_s": 0.9884667558760694
+    },
+    "joint_tiled_tail": {
+      "avg_tiles": 89.75,
+      "p95_tiles": 98,
+      "slope_ms_per_tile": 81.7256437843852,
+      "intercept_ms": 111.30957353281792,
+      "r_squared": 0.9993709576740355,
+      "effective_gib_per_s": 0.988734982644934
+    },
+    "uniform": {
+      "avg_tiles": 96,
+      "p95_tiles": 96,
+      "slope_ms_per_tile": null,
+      "intercept_ms": null,
+      "r_squared": null,
+      "effective_gib_per_s": 0.9924473630983037
+    }
+  },
+  "reverse": {
+    "uniform": {
+      "avg_tiles": 96,
+      "p95_tiles": 96,
+      "slope_ms_per_tile": null,
+      "intercept_ms": null,
+      "r_squared": null,
+      "effective_gib_per_s": 0.9856789131324432
+    },
+    "joint_tiled_tail": {
+      "avg_tiles": 89.75,
+      "p95_tiles": 98,
+      "slope_ms_per_tile": 82.16776276250192,
+      "intercept_ms": 108.50906676065824,
+      "r_squared": 0.9992779617663383,
+      "effective_gib_per_s": 0.983862083959816
+    },
+    "whole_mean": {
+      "avg_tiles": 87.3125,
+      "p95_tiles": 104,
+      "slope_ms_per_tile": 82.8016613674784,
+      "intercept_ms": 38.932741244679164,
+      "r_squared": 0.9998567043657888,
+      "effective_gib_per_s": 0.9853892120345454
+    }
+  }
+}

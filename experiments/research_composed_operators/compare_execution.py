@@ -10,7 +10,8 @@ import torch
 
 from decode_v2 import add_decode_arguments, load_decode_inputs
 from execution_runtime import (
-    CUDA_POLICIES, POLICIES, host_weight_bytes, install_policy, logical_transfer_bytes,
+    CUDA_POLICIES, EXCHANGE_POLICY, FUSED_POLICIES, POLICIES,
+    host_weight_bytes, install_policy, logical_transfer_bytes,
 )
 from model_v2 import KVCache
 
@@ -36,9 +37,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_decode_arguments(parser)
     parser.add_argument("--rounds", type=int, default=3)
-    parser.add_argument("--policies", nargs="+", choices=(*POLICIES, *CUDA_POLICIES))
+    parser.add_argument("--policies", nargs="+", choices=(*POLICIES, *CUDA_POLICIES, *FUSED_POLICIES))
     parser.add_argument("--atol", type=float)
     parser.add_argument("--rtol", type=float)
+    parser.add_argument("--audit-failures", action="store_true",
+                        help="Record incompatible logits and continue with the remaining policies")
     args = parser.parse_args()
     device = torch.device(args.device)
     cuda = device.type == "cuda"
@@ -46,8 +49,8 @@ def main():
         args.policies = ("resident", "stage-copy", "joint-copy") if cuda else POLICIES
     if args.rounds < 1 or len(set(args.policies)) != len(args.policies):
         parser.error("Use positive rounds and distinct policies")
-    if not cuda and set(args.policies).intersection(CUDA_POLICIES):
-        parser.error("Pinned policy comparisons require CUDA")
+    if not cuda and set(args.policies).intersection((*CUDA_POLICIES, EXCHANGE_POLICY)):
+        parser.error("Pinned and fused exchange comparisons require CUDA")
 
     def synchronize():
         if cuda:
@@ -66,11 +69,22 @@ def main():
             base_logits = logits
         dtype = next(model.parameters()).dtype
         default_tol = 0.03 if args.bf16 else 1e-4
-        torch.testing.assert_close(
-            logits, base_logits,
-            atol=default_tol if args.atol is None else args.atol,
-            rtol=default_tol if args.rtol is None else args.rtol,
-        )
+        agreement = (logits.argmax(-1) == base_logits.argmax(-1)).float().mean().item()
+        peak_error = (logits - base_logits).abs().max().item()
+        try:
+            torch.testing.assert_close(
+                logits, base_logits,
+                atol=default_tol if args.atol is None else args.atol,
+                rtol=default_tol if args.rtol is None else args.rtol,
+            )
+        except AssertionError as error:
+            if not args.audit_failures:
+                raise
+            print(json.dumps(dict(kind=kind, policy=policy, device=str(device), dtype=str(dtype),
+                                  passed=False, max_abs_logit_delta=peak_error,
+                                  argmax_agreement=agreement, error=str(error))), flush=True)
+            del model
+            continue
         if cuda:
             torch.cuda.reset_peak_memory_stats(device)
         rounds = [replay(model, rows, args.prompt_len, synchronize)[0] for _ in range(args.rounds)]
@@ -80,8 +94,7 @@ def main():
             prompt_tokens=args.prompt_len, decode_tokens_per_request=args.new_tokens - 1,
             p50_ms_by_round=np.median(measured, axis=1).tolist(),
             p95_ms_by_round=np.percentile(measured, 95, axis=1).tolist(),
-            max_abs_logit_delta=(logits - base_logits).abs().max().item(),
-            argmax_agreement=(logits.argmax(-1) == base_logits.argmax(-1)).float().mean().item(),
+            passed=True, max_abs_logit_delta=peak_error, argmax_agreement=agreement,
             host_candidate_bytes=host_weight_bytes(model) if cuda else None,
         )
         if cuda:
