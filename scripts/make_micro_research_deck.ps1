@@ -61,6 +61,17 @@ function Bar($s,$x,$y,$label,$value,$scale,$display,$color) {
     if($w -gt 0){Rect $s ($x+116) $y $w 20 $color}
     Txt $s ($x+125+$w) ($y-2) 82 25 $display 15 $ink $true
 }
+function PairedBars($s,$rows,$leftTitle,$rightTitle,$leftField,$rightField,$format) {
+    PanelHeading $s 60 160 387 $leftTitle
+    PanelHeading $s 505 160 393 $rightTitle
+    $ls=207/($rows.$leftField | Measure-Object -Maximum).Maximum
+    $rs=207/($rows.$rightField | Measure-Object -Maximum).Maximum
+    for($i=0;$i -lt $rows.Count;$i++){
+        $r=$rows[$i]; $c=if($r.whole){$line}else{$blue}; $y=215+$i*51
+        Bar $s 61 $y $r.label $r.$leftField $ls ($format -f $r.$leftField) $c
+        Bar $s 506 $y $r.label $r.$rightField $rs ($format -f $r.$rightField) $c
+    }
+}
 function Chip($s,$x,$y,$w,$h,$name,$fill=$soft,$color=$navy,[int]$size=14) {
     Rect $s $x $y $w $h $fill
     Txt $s ($x+2) ($y+[Math]::Max(1,($h-$size-3)/2)) ($w-4) ($size+8) $name $size $color $true 2
@@ -414,6 +425,81 @@ try {
     }
     Band $s '跨层整专家解释大部分 P95 降幅，分片还必须证明真实的尾部收益。'
 
+    if($data.physical_global){
+        $record=$data.physical_global
+        $s=Page '强对照实测' '跨层预算下的分片收益检验' ('用 FineWeb 真激活回放 16 层，保持全局驻留和两槽暂存。每次 {0} token，已完成 {1} 个运行顺序。' -f $record.tokens,$record.runs) 'physical_global_residency.json  /  实读字节与缺片逐项核对  /  输出逐元素一致' '与前面的固定逐层容量不同，这里整专家与分片都能在层间调整驻留。每次运行顺序各自计算 P95，有双向时取平均。'
+        PairedBars $s $record.rows '平均完成（秒）' 'P95 完成（秒）' 'mean' 'p95' '{0:F2}'
+        $meanDiff=$record.rows[1].mean-$record.rows[0].mean; $tailDiff=$record.rows[1].p95-$record.rows[0].p95
+        Txt $s 66 398 824 28 ('分片减整专家  平均 {0:+0.00;-0.00;0.00} 秒  /  P95 {1:+0.00;-0.00;0.00} 秒' -f $meanDiff,$tailDiff) 17 $navy $true 2
+        Band $s '这是固定权重与等预算的物理回放，延迟差可与实际读盘量对照。'
+    }
+
+    if($data.dac_order){
+        $s=Page 'DAC 调优' '批内先消费两级命中，避免同批重复搬运' '一批请求同时触发 E1、E2、E3、E5、E7。显存一槽、主存两槽。按初始位置把请求分成三组。' '两级 LRU 示例  /  相同状态下的逻辑最小读量  /  scripts/dac_cache_order.py' '批开始时，E3 在显存，E5 和 E7 在主存，E1 和 E2 不在两级。左侧先补 E1 和 E2 导致两次主存逐出。右侧先用 E3，再用 E5/E7，每次主存命中晋升都先释放主存槽，之后才读 E1/E2。每批达到当前初始状态的下界。'
+        Txt $s 63 143 111 26 '批开始时' 15 $navy $true
+        Chip $s 167 138 93 31 '显存 E3' $blue $white
+        Chip $s 279 138 158 31 '主存 E5、E7' $soft $navy
+        Chip $s 456 138 167 31 '两级缺失 E1、E2' $amberPale $amberText
+        PanelHeading $s 61 189 400 '(a) 原生次序先补 E1、E2'
+        PanelHeading $s 499 189 399 '(b) 显存 → 主存 → 落盘'
+        Chip $s 67 241 111 30 '先装 E1、E2' $amberPale $amberText 14
+        Segment $s 179 256 222 256 $amberText 1.4 $true
+        Chip $s 227 241 218 30 '主存依次逐出 E5、E7' $amberPale $amberText 14
+        Segment $s 336 272 336 290 $amberText 1.4 $true
+        Chip $s 67 299 378 34 'E3 从主存补搬，E5 和 E7 重新读盘' $paper $navy 15
+        Chip $s 516 241 90 30 '用 E3' $blue $white 14
+        Segment $s 608 256 630 256 $blue 1.4 $true
+        Chip $s 636 241 123 30 '搬 E5、E7' $soft $navy 14
+        Segment $s 761 256 781 256 $blue 1.4 $true
+        Chip $s 787 241 104 30 '读 E1、E2' $amberPale $amberText 14
+        Segment $s 701 272 701 291 $blue 1.4 $true
+        Chip $s 516 299 375 34 '主存命中先释放自己的槽，再接收显存降级' $paper $navy 14
+        Chip $s 67 370 378 43 '读盘 4 次 · 向显存搬运 5 次' $amberPale $amberText 16
+        Chip $s 516 370 375 43 '读盘 2 次 · 向显存搬运 4 次' $soft $navy 16
+        Band $s '按批开始的状态计账，可以把必要搬运与顺序引起的重复搬运分开。'
+
+        $s=Page '轨迹回放' '批大小决定先用命中的收益落在哪一层' 'FineWeb 留出请求按增量步交错组成 batch=4，16 层共 384 批，每层 1 个显存槽和 2 个主存槽。' 'dac_order_sweep.json  /  DAC 状态机回放  /  读量以 336 MiB 的完整专家计' '本页复现 DAC 两级 LRU 和其小批 CPU 预晋升行为。状态机在 3,750 个合成批次上与原生引擎的槽位、读取和搬运一致。逻辑回放没有读取耗时，真实 A100 实验独立报告。'
+        PanelHeading $s 61 146 389 '整专家存储读取（千次）'
+        PanelHeading $s 505 146 391 'CPU → GPU 搬运（千次）'
+        $batch4=$data.dac_order.'4'; $batch1=$data.dac_order.'1'
+        for($i=0;$i -lt $batch4.Count;$i++){
+            $r=$batch4[$i]; $y=200+$i*49
+            $c=@($line,$midBlue,$blue)[$i]
+            Bar $s 62 $y $r.label ($r.disk/1000) 6.8 ('{0:F1}' -f ($r.disk/1000)) $c
+            Bar $s 506 $y $r.label ($r.copies/1000) 5.75 ('{0:F1}' -f ($r.copies/1000)) $c
+        }
+        $deltaDisk=100*(1-$batch4[2].disk/$batch4[0].disk)
+        $deltaB1=100*(1-$batch1[2].copies/$batch1[0].copies)
+        Chip $s 63 366 393 42 ('batch=4  整专家读盘减少 {0:F1}%' -f $deltaDisk) $soft $navy 16
+        Chip $s 505 366 392 42 ('batch=1  向显存搬运减少 {0:F1}%' -f $deltaB1) $soft $navy 16
+        Band $s 'batch=1 的磁盘读取量几乎不变，节省主要发生在 PCIe。'
+    }
+
+    if($data.dac_tier_budget){
+        $s=Page '容量对照' '调配容量和消除重复搬运，是两套动作' '相同全局预算，显存、主存各 32 槽。分别在原生次序和命中优先次序下拟合跨层槽位。' 'dac_tier_budget.json  /  FineWeb batch=4  /  拟合按读盘次数 + 0.045 × H2D 次数' '动态规划在双容量约束下精确最小化校准工作量。图中为留出原序拆分，另外两次按请求打乱的趋势相同。只计逻辑存储缺失。'
+        PanelHeading $s 61 148 826 '每批平均读取的完整专家数'
+        Txt $s 275 198 199 28 '逐层等额分配' 16 $navy $true 2
+        Txt $s 615 198 199 28 '跨层调配' 16 $navy $true 2
+        $methods=@('native','resident-first'); $names=@('DAC 原生','先用两级命中')
+        for($i=0;$i -lt 2;$i++){
+            $y=240+$i*87; $row=$data.dac_tier_budget.($methods[$i]); $c=if($i -eq 0){$line}else{$blue}
+            Txt $s 70 ($y+11) 180 25 $names[$i] 16 $navy $true
+            Chip $s 280 $y 188 45 ('{0:F1}' -f $row.uniform.mean) $(if($i -eq 0){$paper}else{$soft}) $navy 21
+            Segment $s 480 ($y+22) 599 ($y+22) $c 2 $true
+            Chip $s 620 $y 188 45 ('{0:F1}' -f $row.optimized.mean) $(if($i -eq 0){$paper}else{$soft}) $navy 21
+        }
+        Txt $s 74 410 800 27 '另外两个请求拆分方向一致。' 15 $muted $false 2
+        Band $s '加强容量对照后，两级命中优先仍然降低读量。'
+    }
+
+    if($data.dac_order_a100){
+        $d=$data.dac_order_a100
+        $s=Page '次序实测' '同一交付器下核对批内重复搬运' ('L15 真实激活按 4 个请求交错合批。3 种顺序都用对齐直读，记录 {0} 个运行顺序。' -f $d.runs) 'dac_cache_order_a100.json  /  固定 HBM 1 槽 + CPU 2 槽  /  输出逐元素一致' '原生的方法保留 CPU 批量预晋升。右侧 P95 对已完成运行顺序各自求值再平均。H2D 提交点计数与独立状态机逐批核对。'
+        PairedBars $s $d.rows '实读量（GiB）' '每批 P95 完成（秒）' 'disk' 'p95' '{0:F2}'
+        Txt $s 65 401 824 27 ('向显存搬运原生 {0:F0} 次，先用两级命中 {1:F0} 次。' -f $d.rows[0].copies,$d.rows[2].copies) 16 $navy $true 2
+        Band $s '相同权重、输入与读路径，变化来自已有权重的消费次序。'
+    }
+
     if($data.e2e){
         $s=Page 'DAC 调优' '对齐直读缩短冷缺失等待' '完整 Mixtral 32 层、同一 DAC 缓存策略、同一 FP16 权重。8-token 提示，随后做 4 步增量解码。' 'mixtral_native_vs_direct_e2e.json  /  单请求先导  /  TTFT 排除模型装载' '两组保留原生缓存策略，均同步发起缺失读取。强制经过磁盘。五个 token 和逐次 logits 的哈希一致。'
         $cols=@(161,289,426,585,745)
@@ -441,6 +527,12 @@ try {
         }
         Txt $s 59 414 836 30 '生成 token、逐步 logits 指纹、逐层缓存访问统计均相同。' 15 $ink
         Band $s '这个结果支持部署调优，投稿主张还需独立于直接读优化。'
+    }
+
+    if($data.batched_full -and $data.batched_full.Count -ge 2){
+        $s=Page '端到端复验' '两请求合批与原生预取' '完整 Mixtral 32 层，batch=2，启用 DAC 预填充缺失预取。每条提示 8 token，随后 4 次增量。' 'mixtral_batched_delivery.json  /  固定同一模型和请求  /  所示路径 logits 与生成 token 一致' '这些是单次短请求的配对复验。启动时间和专家驻留预热不计入。原始数据保留磁盘字节、H2D 提交与输出指纹。'
+        PairedBars $s $data.batched_full '首 token（秒）' '增量中位数（秒）' 'first' 'decode' '{0:F1}'
+        Band $s '批量预取和读取后端可以组合，继续用相同请求核对真实读量与延迟。'
     }
 
     if($data.partial_pages){
@@ -489,15 +581,37 @@ try {
     $gain=@(.0258,.0128,.0056); $seeds=@('20261123','20261124','20261125')
     for($i=0;$i -lt 3;$i++){Bar $s 58 (240+$i*47) $seeds[$i] $gain[$i] 8950 ('{0:F4}' -f $gain[$i]) $blue}
     Rect $s 535 194 366 196 $soft
-    Txt $s 555 209 319 49 '+0.0147 NLL' 29 $blue $true
-    Txt $s 556 258 314 36 '50M tokens 三组平均改善。' 16 $ink
-    if($data.matched_training){
+    if($data.matched_training.single){
+        Txt $s 547 204 339 26 '100M tokens 同参数对照' 17 $navy $true 2
+        Txt $s 701 241 83 23 '验证 NLL' 13 $navy $true 2
+        Txt $s 793 241 98 23 '解码 P50（ms）' 13 $navy $true 2
+        $kinds=@('single','two_no_swap','two'); $names=@('单阶段','双阶段恒等','双阶段交换')
+        for($i=0;$i -lt 3;$i++){
+            $row=$data.matched_training.($kinds[$i]); $y=266+$i*33
+            Chip $s 551 $y 144 27 $names[$i] $(if($i -eq 2){$blue}else{$paper}) $(if($i -eq 2){$white}else{$navy}) 14
+            Txt $s 704 ($y+4) 79 24 ('{0:F4}' -f $row.val_nll) 14 $navy $true 2
+            Txt $s 800 ($y+4) 83 24 ('{0:F2}' -f $row.decode_ms) 14 $navy $true 2
+        }
+    } elseif($data.matched_training){
+        Txt $s 555 209 319 49 '+0.0147 NLL' 29 $blue $true
+        Txt $s 556 258 314 36 '50M tokens 三组平均改善。' 16 $ink
         Txt $s 555 305 320 45 ('{0:+0.0000;-0.0000;0} NLL' -f $data.matched_training.swap_gain) 27 $blue $true
         Txt $s 556 350 319 32 '100M tokens 的单种子配对改善。' 15 $ink
     } else {
         Txt $s 556 305 310 58 '双阶段多一次选块和乘法，原始解码仍比单阶段慢。' 16 $ink
     }
     Band $s '质量对照支持保留交换。融合路径通过整模型数值门槛后才纳入性能表。'
+
+    if($data.resident_graph){
+        $s=Page '执行优化' '保留算子顺序，只减少提交开销' '对 100M checkpoint 只捕获逐 token FFN 子图。相同 BF16 算子、路由和权重，核对完整固定 token 流的 logits。' 'composed_decode_followup.json  /  每轮 8 请求，三轮  /  图中数值逐元素一致' '只有 bitwise 一致的候选进入图。捕获一次的开销在预热中，图示运行热点延迟，图使用固定单 token 缓冲和单流。'
+        $rows=@(foreach($r in $data.resident_graph){
+            $label=switch($r.kind){'single'{'单阶段'} 'two'{'双阶段交换'} default{'双阶段恒等'}}
+            @{label=$label; whole=$false; eager=$r.eager; p50=$r.p50}
+        })
+        $rows=@($rows | ForEach-Object {[PSCustomObject]$_})
+        PairedBars $s $rows '普通 resident P50（ms）' 'FFN 图重放 P50（ms）' 'eager' 'p50' '{0:F2}'
+        Band $s 'CUDA Graph 是执行对照，帮助区分算子代价和提交开销。'
+    }
 
     $s=Page '研究判断' '让更强的对照决定下一步' '目前证据支持优化快慢层之间的交付，是否值得为分片与同时发请求改变模型，仍取决于两条验收线。' '所有原始结果与复现脚本见 micro/reports/2026-11-28' '结束时说清三件事。能复现的：整专家冷读调优。适用范围：限预算的真实读取回放。待证：跨分布的尾部收益与候选组合的质量/速度共同改善。'
     PanelHeading $s 61 142 836 '两条验收路径'

@@ -10,7 +10,7 @@ import torch
 
 from decode_v2 import add_decode_arguments, load_decode_inputs
 from execution_runtime import (
-    CUDA_POLICIES, EXCHANGE_POLICY, FUSED_POLICIES, POLICIES,
+    CUDA_POLICIES, EXCHANGE_POLICY, FUSED_POLICIES, GRAPH_POLICY, POLICIES,
     host_weight_bytes, install_policy, logical_transfer_bytes,
 )
 from model_v2 import KVCache
@@ -37,7 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_decode_arguments(parser)
     parser.add_argument("--rounds", type=int, default=3)
-    parser.add_argument("--policies", nargs="+", choices=(*POLICIES, *CUDA_POLICIES, *FUSED_POLICIES))
+    parser.add_argument("--policies", nargs="+", choices=(*POLICIES, *CUDA_POLICIES, *FUSED_POLICIES, GRAPH_POLICY))
     parser.add_argument("--atol", type=float)
     parser.add_argument("--rtol", type=float)
     parser.add_argument("--audit-failures", action="store_true",
@@ -49,8 +49,8 @@ def main():
         args.policies = ("resident", "stage-copy", "joint-copy") if cuda else POLICIES
     if args.rounds < 1 or len(set(args.policies)) != len(args.policies):
         parser.error("Use positive rounds and distinct policies")
-    if not cuda and set(args.policies).intersection((*CUDA_POLICIES, EXCHANGE_POLICY)):
-        parser.error("Pinned and fused exchange comparisons require CUDA")
+    if not cuda and set(args.policies).intersection((*CUDA_POLICIES, EXCHANGE_POLICY, GRAPH_POLICY)):
+        parser.error("Pinned, fused exchange and graph comparisons require CUDA")
 
     def synchronize():
         if cuda:

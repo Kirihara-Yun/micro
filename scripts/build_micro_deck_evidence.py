@@ -26,7 +26,7 @@ def benchmark_bars(record):
     return bars
 
 
-def summarize_physical(cases, scale):
+def summarize_physical(cases, scale, policies):
     rows = []
     for run in cases.values():
         if not run["bitwise_same_output"]:
@@ -35,11 +35,10 @@ def summarize_physical(cases, scale):
                   for policy in run["trials"].values()}
         if len(starts) != 1:
             raise ValueError("Unequal physical replay byte budget")
-    for key, title in (("whole_mean", "整专家"), ("joint_tiled_tail", "联合分片"),
-                       ("uniform", "均匀分片")):
+    for key, title in policies:
         samples = [sorted(row["ms"] for row in case["trials"][key]["trials"])
                    for case in cases.values()]
-        rows.append(dict(label=title, whole=key == "whole_mean",
+        rows.append(dict(label=title, whole="whole" in key,
                          mean=mean(mean(sample) for sample in samples) / scale,
                          p95=mean(sample[ceil(0.95 * len(sample)) - 1] for sample in samples) / scale))
     return rows
@@ -85,7 +84,14 @@ def main():
     for suffix, key, scale in (("", "physical", 1), ("_16", "physical16", 1000)):
         physical = args.directory / f"physical_tile_residency{suffix}.json"
         if physical.exists():
-            result[key] = summarize_physical(read(physical), scale)
+            labels = [("whole_mean", "整专家"), ("joint_tiled_tail", "联合分片"), ("uniform", "均匀分片")]
+            result[key] = summarize_physical(read(physical), scale, labels)
+    physical_global = args.directory / "physical_global_residency.json"
+    if physical_global.exists():
+        raw = read(physical_global)
+        labels = [("global_whole_tail", "跨层整专家"), ("global_tiled_tail", "跨层分片"), ("uniform", "均匀分片")]
+        result["physical_global"] = dict(runs=len(raw), rows=summarize_physical(raw, 1000, labels),
+                                         tokens=next(iter(raw.values()))["tokens"])
     fineweb = args.directory / "fineweb_incremental_residency.json"
     if fineweb.exists():
         sample = read(fineweb)
@@ -178,11 +184,67 @@ def main():
                  tail=run["heldout_paired_bootstrap"]["deltas"]["tail_mean_missing_tiles"])
             for name, run in read(bounds).items()
         ]
+    order_sweep = args.directory / "dac_order_sweep.json"
+    if order_sweep.exists():
+        selected = {row["batch"]: row["outcomes"]["1+2"] for row in read(order_sweep)["records"]
+                    if row["dispatch"] == "id" and row["layout"] == "interleaved" and row["batch"] in (1, 4)}
+        labels = (("native", "DAC 原生"), ("hbm-first", "先用显存"), ("resident-first", "两级命中先用"))
+        result["dac_order"] = {str(batch): [
+            dict(label=label, disk=rows[method]["disk"]["total"], copies=rows[method]["h2d"]["total"],
+                 disk_p95=rows[method]["disk"]["p95"], extra_disk=rows[method]["extra_disk"]["total"],
+                 extra_h2d=rows[method]["extra_h2d"]["total"])
+            for method, label in labels
+        ] for batch, rows in selected.items()}
+    tier_budget = args.directory / "dac_tier_budget.json"
+    if tier_budget.exists():
+        groups = read(tier_budget)["dac_tier_budget_b4"]["outcomes"]
+        result["dac_tier_budget"] = {
+            method: {setup: values["heldout"]["disk"] for setup, values in setups.items()}
+            for method, setups in groups.items()
+        }
+    a100_order = args.directory / "dac_cache_order_a100.json"
+    if a100_order.exists():
+        records = read(a100_order)
+        directions = [records["audit"][name] for name in ("forward", "reverse") if name in records["audit"]]
+        if directions:
+            labels = (("native", "DAC 原生"), ("hbm-first", "先用显存"), ("resident-first", "两级命中先用"))
+            result["dac_order_a100"] = dict(runs=len(directions), rows=[
+                dict(label=label, whole=key == "native",
+                     disk=mean(run[key]["actual_read_bytes"]/2**30 for run in directions),
+                     p95=mean(run[key]["timing"]["p95"]/1000 for run in directions),
+                     copies=mean(run[key]["h2d_experts"] for run in directions))
+                for key, label in labels
+            ])
+    batched = args.directory / "mixtral_batched_delivery.json"
+    if batched.exists():
+        report = read(batched)
+        variants = report["raw"].get("batched_full", {})
+        audits = report["audit"].get("batched_full", {})
+        labels = (("dac_native", "DAC 原生"), ("pinned_direct", "对齐直读"), ("hbm_first", "直读 + 显存先用"))
+        result["batched_full"] = [
+            dict(label=label, whole=mode == "dac_native", first=variants[mode]["trials"][0]["prefill"]["ms"]/1000,
+                 decode=median(s["ms"]/1000 for s in variants[mode]["trials"][0]["decode"]))
+            for mode, label in labels if mode in audits and all(audits[mode].values())
+        ]
     training = args.directory / "matched_training_100m.json"
     if training.exists():
         runs = read(training)["runs"]
         pair = runs["two_no_swap"]["val_nll"] - runs["two"]["val_nll"]
         result["matched_training"] = dict(swap_gain=pair, **runs)
+    decode = args.directory / "composed_decode_followup.json"
+    if decode.exists():
+        report = read(decode)
+        result["resident_graph"] = []
+        for kind in ("single", "two", "two_no_swap"):
+            verified = {row["policy"]: row for row in report.get(f"resident_graph_{kind}", [])
+                        if row.get("passed") and row["max_abs_logit_delta"] == 0}
+            eager = verified.get("resident")
+            graph = verified.get("resident-graph")
+            if eager and graph:
+                result["resident_graph"].append(dict(
+                    kind=kind, p50=median(graph["p50_ms_by_round"]), eager=median(eager["p50_ms_by_round"]),
+                    device_peak=graph["peak_allocated_bytes"], eager_peak=eager["peak_allocated_bytes"],
+                ))
     target = args.directory / "deck_evidence.json"
     target.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

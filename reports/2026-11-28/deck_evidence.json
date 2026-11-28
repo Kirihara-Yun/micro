@@ -545,6 +545,94 @@
       }
     }
   ],
+  "dac_order": {
+    "1": [
+      {
+        "label": "DAC 原生",
+        "disk": 24841,
+        "copies": 52031,
+        "disk_p95": 23,
+        "extra_disk": 0,
+        "extra_h2d": 12027
+      },
+      {
+        "label": "先用显存",
+        "disk": 24813,
+        "copies": 44234,
+        "disk_p95": 23,
+        "extra_disk": 0,
+        "extra_h2d": 4091
+      },
+      {
+        "label": "两级命中先用",
+        "disk": 24888,
+        "copies": 40222,
+        "disk_p95": 23,
+        "extra_disk": 0,
+        "extra_h2d": 0
+      }
+    ],
+    "4": [
+      {
+        "label": "DAC 原生",
+        "disk": 31954,
+        "copies": 35894,
+        "disk_p95": 93,
+        "extra_disk": 11987,
+        "extra_h2d": 7049
+      },
+      {
+        "label": "先用显存",
+        "disk": 26621,
+        "copies": 31448,
+        "disk_p95": 79,
+        "extra_disk": 6534,
+        "extra_h2d": 2523
+      },
+      {
+        "label": "两级命中先用",
+        "disk": 20095,
+        "copies": 28965,
+        "disk_p95": 59,
+        "extra_disk": 0,
+        "extra_h2d": 0
+      }
+    ]
+  },
+  "dac_tier_budget": {
+    "native": {
+      "uniform": {
+        "mean": 61.9921875,
+        "p95": 73,
+        "p99": 77,
+        "tail_mean": 75.25,
+        "total": 23805
+      },
+      "optimized": {
+        "mean": 54.591145833333336,
+        "p95": 63,
+        "p99": 67,
+        "tail_mean": 65,
+        "total": 20963
+      }
+    },
+    "resident-first": {
+      "uniform": {
+        "mean": 40.71875,
+        "p95": 47,
+        "p99": 49,
+        "tail_mean": 48.35,
+        "total": 15636
+      },
+      "optimized": {
+        "mean": 40.518229166666664,
+        "p95": 47,
+        "p99": 49,
+        "tail_mean": 47.85,
+        "total": 15559
+      }
+    }
+  },
   "matched_training": {
     "swap_gain": 0.020271778106689453,
     "two": {

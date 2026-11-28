@@ -16,29 +16,19 @@ import torch
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 from capture_mixtral_prefix import moe_name
+from dac_cache_order import CACHE_ORDERS, load_ordered, metered_cache_type
 from dac_pinned_store import pinned_store_type
 from probe_expert_delivery import kernel_read_bytes, sha256
 
 
 class CachedMoE(torch.nn.Module):
-    def __init__(self, layer, gate, cache, *, prefetch, hbm_first=False):
+    def __init__(self, layer, gate, cache, *, prefetch, cache_order="native"):
         super().__init__()
         self.layer = layer
         self.gate = gate
         self.cache = cache
         self.prefetch = prefetch
-        self.hbm_first = hbm_first
-
-    def loaded(self, keys):
-        if not self.hbm_first:
-            yield from self.cache.load_experts(*keys, unordered=False)
-            return
-        # Consume HBM hits before the DAC cache starts any CPU promotion.
-        groups = ([key for key in keys if key in self.cache.gpu],
-                  [key for key in keys if key not in self.cache.gpu])
-        for group in groups:
-            if group:
-                yield from self.cache.load_experts(*group, unordered=False)
+        self.cache_order = cache_order
 
     def forward(self, hidden):
         original = hidden.shape
@@ -48,7 +38,7 @@ class CachedMoE(torch.nn.Module):
         if self.prefetch and original[-2] > 1:
             self.cache.prefetch_ssd_batch(keys, is_prefill=True)
         y = torch.zeros_like(x, dtype=torch.float32)
-        for (_, expert_id), expert in self.loaded(keys):
+        for (_, expert_id), expert in load_ordered(self.cache, keys, self.cache_order):
             row, slot = (ids == expert_id).nonzero(as_tuple=True)
             scores = probabilities[row, slot].float().unsqueeze(-1)
             values = expert(x.index_select(0, row)).float()
@@ -94,6 +84,7 @@ def build_model(args):
                 set_module_tensor_to_device(model, name, device, value=file.get_tensor(original), dtype=dtype)
 
     store = store_type(str(args.store_root), config.hidden_size, config.intermediate_size, dtype=dtype)
+    cache_type = metered_cache_type(LayerExpertCache)
     caches = []
     for index, layer in enumerate(model.model.layers):
         module = moe_name(layer)
@@ -104,19 +95,20 @@ def build_model(args):
         ranked = [(index, expert) for expert in experts]
         if not all(store.has(key) for key in ranked):
             raise ValueError(f"Existing DAC store is incomplete at layer {index}")
-        cache = LayerExpertCache(index, store, ranked, args.hbm_slots, args.host_slots, device,
-                                 policy="ours", cold_ssd=True)
+        cache = cache_type(index, store, ranked, args.hbm_slots, args.host_slots, device,
+                           policy="ours", cold_ssd=True)
         setattr(layer, module, CachedMoE(index, existing.gate, cache, prefetch=args.ssd_prefetch,
-                                       hbm_first=args.hbm_first))
+                                       cache_order=args.cache_order))
         caches.append(cache)
     model = model.to(device).eval()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     return model, caches, full_depth, revision
 
 
-def step(model, ids, cache):
+def step(model, ids, cache, layer_caches):
     torch.cuda.synchronize()
     before = kernel_read_bytes()
+    before_copies = sum(layer.h2d_experts for layer in layer_caches)
     start = time.perf_counter()
     result = model(input_ids=ids, past_key_values=cache, use_cache=True)
     logits = result.logits[:, -1]
@@ -124,6 +116,7 @@ def step(model, ids, cache):
     torch.cuda.synchronize()
     sample = dict(ms=(time.perf_counter() - start) * 1000,
                   kernel_read_bytes=kernel_read_bytes() - before,
+                  h2d_experts=sum(layer.h2d_experts for layer in layer_caches)-before_copies,
                   token=int(token.item()) if len(token) == 1 else token.squeeze(-1).tolist(),
                   logit_sha256=hashlib.sha256(logits.float().cpu().numpy().tobytes()).hexdigest())
     return token, result.past_key_values, sample
@@ -153,7 +146,7 @@ def run(args):
         cache = None
         samples = []
         for _ in range(args.decode_steps + 1):
-            token, cache, sample = step(model, token, cache)
+            token, cache, sample = step(model, token, cache, caches)
             samples.append(sample)
         trial = dict(prompt_ids=prompt_ids, prompt_tokens=context, prefill=samples[0], decode=samples[1:])
         if args.batch_size == 1:
@@ -167,7 +160,7 @@ def run(args):
         setup_ms=setup_ms, cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
         host_peak_rss_bytes=1024 * resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         batch_size=args.batch_size, ssd_prefetch=args.ssd_prefetch,
-        hbm_first=args.hbm_first,
+        hbm_first=args.cache_order == "hbm-first", cache_order=args.cache_order,
         cache_by_layer=[cache.hit_summary() for cache in caches], trials=trials,
     )
 
@@ -189,7 +182,10 @@ def main():
     parser.add_argument("--decode-steps", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--ssd-prefetch", action="store_true", help="Use DAC's selected-expert prefill futures")
-    parser.add_argument("--hbm-first", action="store_true", help="Consume selected HBM hits before promotions")
+    order = parser.add_mutually_exclusive_group()
+    order.add_argument("--cache-order", choices=CACHE_ORDERS, default="native")
+    order.add_argument("--hbm-first", dest="cache_order", action="store_const", const="hbm-first",
+                       help="Shorthand for --cache-order hbm-first")
     args = parser.parse_args()
     if min(args.depth, args.hbm_slots, args.host_slots, args.max_prompt_tokens, args.decode_steps, args.batch_size) < 1:
         parser.error("Positive model and invocation dimensions are required")

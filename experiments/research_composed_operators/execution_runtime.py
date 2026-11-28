@@ -1,5 +1,7 @@
 """Exact routing and placement controls for the composed FFNs."""
 
+from threading import get_ident
+
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -11,7 +13,8 @@ POLICIES = ("resident", "stage-copy", "cpu-blocks", "joint-copy")
 CUDA_POLICIES = ("stage-pinned", "joint-pinned", "async-copy")
 EXCHANGE_POLICY = "resident-fused-exchange"
 FUSED_POLICIES = ("resident-fused-router", "resident-fused-projections", EXCHANGE_POLICY)
-RESIDENT_POLICIES = ("resident", *FUSED_POLICIES)
+GRAPH_POLICY = "resident-graph"
+RESIDENT_POLICIES = ("resident", *FUSED_POLICIES, GRAPH_POLICY)
 
 
 class RoutedFFN(nn.Module):
@@ -141,13 +144,60 @@ class RoutedFFN(nn.Module):
         return pending
 
 
+class GraphDecodeFFN(nn.Module):
+    """Replay resident FFN operations on one decode stream and shape."""
+
+    def __init__(self, ffn):
+        super().__init__()
+        self.ffn = ffn
+        self.owner_thread = get_ident()
+        self.captured = None
+
+    def _apply(self, fn, recurse=True):
+        # A device or dtype move can replace captured weight addresses.
+        self.captured = None
+        return super()._apply(fn, recurse=recurse)
+
+    def capture(self, x, caller):
+        inputs = x.clone()
+        warmup = torch.cuda.Stream(device=x.device)
+        warmup.wait_stream(caller)
+        with torch.cuda.stream(warmup):
+            for _ in range(3):
+                self.ffn(inputs)
+        caller.wait_stream(warmup)
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph, stream=warmup):
+            output = self.ffn(inputs)
+        return graph, inputs, output, caller
+
+    def forward(self, x):
+        if (self.training or not x.is_cuda or x.ndim != 3 or x.shape[:2] != (1, 1)
+                or not torch.is_inference_mode_enabled() or get_ident() != self.owner_thread):
+            return self.ffn(x)
+        with torch.cuda.device(x.device):
+            if torch.cuda.is_current_stream_capturing():
+                return self.ffn(x)
+            current = torch.cuda.current_stream()
+            if self.captured is None:
+                self.captured = self.capture(x, current)
+            graph, inputs, output, stream = self.captured
+            if current != stream or (x.shape, x.dtype, x.device) != (inputs.shape, inputs.dtype, inputs.device):
+                return self.ffn(x)
+            inputs.copy_(x)
+            graph.replay()
+            # Each caller owns its result rather than the next replay's buffer.
+            return output.clone()
+
+
 def install_policy(model, kind, dtype, *, policy):
     if kind not in ("single", "two", "two_no_swap") or policy not in (
-        *POLICIES, *CUDA_POLICIES, *FUSED_POLICIES
+        *POLICIES, *CUDA_POLICIES, *FUSED_POLICIES, GRAPH_POLICY
     ):
         raise ValueError("Unsupported model kind or execution policy")
     for layer in model.layers:
-        layer.ffn = RoutedFFN(layer.ffn, policy, dtype)
+        ffn = RoutedFFN(layer.ffn, "resident" if policy == GRAPH_POLICY else policy, dtype)
+        layer.ffn = GraphDecodeFFN(ffn) if policy == GRAPH_POLICY else ffn
 
 
 def host_weight_bytes(model):
