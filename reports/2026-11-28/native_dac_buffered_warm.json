@@ -1,0 +1,145 @@
+{
+  "schema": "micro-dac-pinned-store-v1",
+  "dac_revision": "02cc4f6279f662ccf27e67eaee7961267d5b5ac0",
+  "store_source_sha256": "7eae06c17d34b5c141885e8663d16d8e44031e0aee4d78aa00ee4561923baaa2",
+  "weight_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+  "layer": 15,
+  "expert": 3,
+  "dtype": "float16",
+  "tokens": 1,
+  "payload_bytes": 352321536,
+  "seed": 71,
+  "bitwise_same_output": true,
+  "trials": [
+    {
+      "round": 1,
+      "method": "dac_buffered_warm",
+      "host_load_ms": 355.20984698086977,
+      "complete_ms": 369.61346003226936,
+      "kernel_read_bytes": 0,
+      "return_pinned_bytes": 352321536
+    },
+    {
+      "round": 1,
+      "method": "pinned_direct",
+      "host_load_ms": 316.4321630029008,
+      "complete_ms": 330.8261079946533,
+      "kernel_read_bytes": 352321536,
+      "return_pinned_bytes": 352325631
+    },
+    {
+      "round": 2,
+      "method": "pinned_direct",
+      "host_load_ms": 316.4968870114535,
+      "complete_ms": 330.8750750729814,
+      "kernel_read_bytes": 352321536,
+      "return_pinned_bytes": 352325631
+    },
+    {
+      "round": 2,
+      "method": "dac_buffered_warm",
+      "host_load_ms": 340.50898195710033,
+      "complete_ms": 354.9112919718027,
+      "kernel_read_bytes": 0,
+      "return_pinned_bytes": 352321536
+    },
+    {
+      "round": 3,
+      "method": "dac_buffered_warm",
+      "host_load_ms": 341.9444829924032,
+      "complete_ms": 356.2878139782697,
+      "kernel_read_bytes": 0,
+      "return_pinned_bytes": 352321536
+    },
+    {
+      "round": 3,
+      "method": "pinned_direct",
+      "host_load_ms": 316.2029009545222,
+      "complete_ms": 330.61404596082866,
+      "kernel_read_bytes": 352321536,
+      "return_pinned_bytes": 352325631
+    },
+    {
+      "round": 4,
+      "method": "dac_buffered_warm",
+      "host_load_ms": 345.5130100483075,
+      "complete_ms": 359.88485300913453,
+      "kernel_read_bytes": 0,
+      "return_pinned_bytes": 352321536
+    },
+    {
+      "round": 4,
+      "method": "pinned_direct",
+      "host_load_ms": 315.4586219461635,
+      "complete_ms": 329.8272530082613,
+      "kernel_read_bytes": 352321536,
+      "return_pinned_bytes": 352325631
+    },
+    {
+      "round": 5,
+      "method": "pinned_direct",
+      "host_load_ms": 316.2917490117252,
+      "complete_ms": 330.6650120066479,
+      "kernel_read_bytes": 352321536,
+      "return_pinned_bytes": 352325631
+    },
+    {
+      "round": 5,
+      "method": "dac_buffered_warm",
+      "host_load_ms": 344.7654489427805,
+      "complete_ms": 359.1021449537948,
+      "kernel_read_bytes": 0,
+      "return_pinned_bytes": 352321536
+    },
+    {
+      "round": 6,
+      "method": "dac_buffered_warm",
+      "host_load_ms": 341.33353701326996,
+      "complete_ms": 355.7170189451426,
+      "kernel_read_bytes": 0,
+      "return_pinned_bytes": 352321536
+    },
+    {
+      "round": 6,
+      "method": "pinned_direct",
+      "host_load_ms": 315.5743039678782,
+      "complete_ms": 329.95452103205025,
+      "kernel_read_bytes": 352321536,
+      "return_pinned_bytes": 352325631
+    },
+    {
+      "round": 7,
+      "method": "dac_buffered_warm",
+      "host_load_ms": 347.6120880804956,
+      "complete_ms": 361.95592407602817,
+      "kernel_read_bytes": 0,
+      "return_pinned_bytes": 352321536
+    },
+    {
+      "round": 7,
+      "method": "pinned_direct",
+      "host_load_ms": 315.53121900651604,
+      "complete_ms": 329.903029021807,
+      "kernel_read_bytes": 352321536,
+      "return_pinned_bytes": 352325631
+    },
+    {
+      "round": 8,
+      "method": "dac_buffered_warm",
+      "host_load_ms": 345.0503880158067,
+      "complete_ms": 359.40145107451826,
+      "kernel_read_bytes": 0,
+      "return_pinned_bytes": 352321536
+    },
+    {
+      "round": 8,
+      "method": "pinned_direct",
+      "host_load_ms": 314.30218694731593,
+      "complete_ms": 328.60676490236074,
+      "kernel_read_bytes": 352321536,
+      "return_pinned_bytes": 352325631
+    }
+  ],
+  "warm_buffered": true,
+  "scope": "single-expert API replay; no resident cache or end-to-end model"
+}

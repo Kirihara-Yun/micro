@@ -1,0 +1,3840 @@
+{
+  "scope": "offline static residency; no read latency, replacement or kernel timing",
+  "prompts_sha256": "f3d211ad902ddba9b96f38e9f20254edc6dcf5802d43424d9f8c13cb6e4be77d",
+  "device": "cuda",
+  "depth": 16,
+  "fit_requests": 10,
+  "eval_requests": 10,
+  "fit_tokens": 490,
+  "eval_tokens": 168,
+  "tiles_per_expert": 4,
+  "mean_slack": 0.05,
+  "results": {
+    "4": {
+      "0": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.669387755102041,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.595238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            59,
+            0,
+            0,
+            0,
+            109
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.669387755102041,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.595238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            59,
+            0,
+            0,
+            0,
+            109
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.865306122448979,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.821428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            57,
+            84,
+            27
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.669387755102041,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.595238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            59,
+            0,
+            0,
+            0,
+            109
+          ]
+        }
+      },
+      "1": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.677551020408163,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.857142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.677551020408163,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.857142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            120
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.8061224489795915,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.839285714285714,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            56,
+            83,
+            29
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.677551020408163,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.857142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            120
+          ]
+        }
+      },
+      "2": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.677551020408163,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.595238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            59,
+            0,
+            0,
+            0,
+            109
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.677551020408163,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.595238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            59,
+            0,
+            0,
+            0,
+            109
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.891836734693878,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.934523809523809,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            36,
+            107,
+            25
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.677551020408163,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.595238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            59,
+            0,
+            0,
+            0,
+            109
+          ]
+        }
+      },
+      "3": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 6.73469387755102,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.9523809523809526,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            124
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 6.73469387755102,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.9523809523809526,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            124
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.816326530612245,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.7976190476190474,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            58,
+            86,
+            24
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 6.73469387755102,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.9523809523809526,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            124
+          ]
+        }
+      },
+      "4": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.742857142857143,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.166666666666667,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0,
+            0,
+            0,
+            133
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.742857142857143,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.166666666666667,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0,
+            0,
+            0,
+            133
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.863265306122449,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.946428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            37,
+            103,
+            28
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.742857142857143,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.166666666666667,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            35,
+            0,
+            0,
+            0,
+            133
+          ]
+        }
+      },
+      "5": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.653061224489796,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.785714285714286,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            51,
+            0,
+            0,
+            0,
+            117
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.653061224489796,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.785714285714286,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            51,
+            0,
+            0,
+            0,
+            117
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.828571428571428,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.833333333333333,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            52,
+            92,
+            24
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.653061224489796,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.785714285714286,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            51,
+            0,
+            0,
+            0,
+            117
+          ]
+        }
+      },
+      "6": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 6.702040816326531,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.404761904761905,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            67,
+            0,
+            0,
+            0,
+            101
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 6.702040816326531,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.404761904761905,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            67,
+            0,
+            0,
+            0,
+            101
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.853061224489796,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.714285714285714,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            64,
+            88,
+            16
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 6.702040816326531,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.404761904761905,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            67,
+            0,
+            0,
+            0,
+            101
+          ]
+        }
+      },
+      "7": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.416326530612245,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.809523809523809,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            118
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.416326530612245,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.809523809523809,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            118
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.761224489795918,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.880952380952381,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            42,
+            104,
+            22
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.416326530612245,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.809523809523809,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            118
+          ]
+        }
+      },
+      "8": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.506122448979592,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.095238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            130
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.506122448979592,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.095238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            130
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.8040816326530615,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.946428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39,
+            99,
+            30
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.506122448979592,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.095238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            130
+          ]
+        }
+      },
+      "9": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.43265306122449,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.738095238095238,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            53,
+            0,
+            0,
+            0,
+            115
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.43265306122449,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.738095238095238,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            53,
+            0,
+            0,
+            0,
+            115
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.761224489795918,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.071428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            33,
+            90,
+            45
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.43265306122449,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.738095238095238,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            53,
+            0,
+            0,
+            0,
+            115
+          ]
+        }
+      },
+      "10": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.636734693877551,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            84,
+            0,
+            0,
+            0,
+            84
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.636734693877551,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            84,
+            0,
+            0,
+            0,
+            84
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.763265306122449,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.910714285714286,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            29,
+            125,
+            14
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.636734693877551,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            84,
+            0,
+            0,
+            0,
+            84
+          ]
+        }
+      },
+      "11": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.571428571428571,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.857142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            90,
+            0,
+            0,
+            0,
+            78
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.571428571428571,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.857142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            90,
+            0,
+            0,
+            0,
+            78
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.7,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.505952380952381,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.238095238095238,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            85,
+            81,
+            2
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.571428571428571,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.857142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            90,
+            0,
+            0,
+            0,
+            78
+          ]
+        }
+      },
+      "12": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.253061224489796,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.9523809523809526,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            124
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.253061224489796,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.9523809523809526,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            124
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.706122448979592,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.904761904761905,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            53,
+            78,
+            37
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.253061224489796,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.9523809523809526,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            44,
+            0,
+            0,
+            0,
+            124
+          ]
+        }
+      },
+      "13": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.489795918367347,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.333333333333333,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            28,
+            0,
+            0,
+            0,
+            140
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.489795918367347,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.333333333333333,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            28,
+            0,
+            0,
+            0,
+            140
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.751020408163265,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.946428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            35,
+            107,
+            26
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.489795918367347,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.333333333333333,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            28,
+            0,
+            0,
+            0,
+            140
+          ]
+        }
+      },
+      "14": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.808163265306122,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.142857142857143,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            36,
+            0,
+            0,
+            0,
+            132
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.808163265306122,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.142857142857143,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            36,
+            0,
+            0,
+            0,
+            132
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.83469387755102,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.833333333333333,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.595238095238096,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            33,
+            130,
+            5
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.808163265306122,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 7.142857142857143,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            36,
+            0,
+            0,
+            0,
+            132
+          ]
+        }
+      },
+      "15": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.489795918367347,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.976190476190476,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            85,
+            0,
+            0,
+            0,
+            83
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.489795918367347,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.976190476190476,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            85,
+            0,
+            0,
+            0,
+            83
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.8040816326530615,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.857142857142857,
+          "eval_mean_missing_tiles": 6.714285714285714,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.357142857142858,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            51,
+            114,
+            3
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "fit_mean_missing_tiles": 6.8040816326530615,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.857142857142857,
+          "eval_mean_missing_tiles": 6.714285714285714,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.357142857142858,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            51,
+            114,
+            3
+          ]
+        }
+      }
+    },
+    "8": {
+      "0": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.551020408163265,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.404761904761905,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            10,
+            0,
+            0,
+            0,
+            89,
+            0,
+            0,
+            0,
+            69
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.551020408163265,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.404761904761905,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            10,
+            0,
+            0,
+            0,
+            89,
+            0,
+            0,
+            0,
+            69
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            3,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.793877551020408,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.163265306122449,
+          "eval_mean_missing_tiles": 5.720238095238095,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.714285714285715,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            40,
+            19,
+            63,
+            40,
+            6
+          ]
+        }
+      },
+      "1": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.387755102040816,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.523809523809524,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            6,
+            0,
+            0,
+            0,
+            92,
+            0,
+            0,
+            0,
+            70
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.387755102040816,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.523809523809524,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            6,
+            0,
+            0,
+            0,
+            92,
+            0,
+            0,
+            0,
+            70
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.387755102040816,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.523809523809524,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            6,
+            0,
+            0,
+            0,
+            92,
+            0,
+            0,
+            0,
+            70
+          ]
+        }
+      },
+      "2": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.526530612244898,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.261904761904762,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            13,
+            0,
+            0,
+            0,
+            89,
+            0,
+            0,
+            0,
+            66
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.526530612244898,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.261904761904762,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            13,
+            0,
+            0,
+            0,
+            89,
+            0,
+            0,
+            0,
+            66
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            3,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 5.7693877551020405,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.081632653061225,
+          "eval_mean_missing_tiles": 5.732142857142857,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.1190476190476195,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            43,
+            16,
+            53,
+            55,
+            1
+          ]
+        }
+      },
+      "3": {
+        "whole_mean": {
+          "resident_tiles": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 5.477551020408163,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.642857142857143,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            7,
+            0,
+            0,
+            0,
+            85,
+            0,
+            0,
+            0,
+            76
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 5.477551020408163,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.642857142857143,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            7,
+            0,
+            0,
+            0,
+            85,
+            0,
+            0,
+            0,
+            76
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            3
+          ],
+          "fit_mean_missing_tiles": 5.751020408163265,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.326530612244898,
+          "eval_mean_missing_tiles": 5.869047619047619,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.357142857142858,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            43,
+            1,
+            62,
+            59,
+            3
+          ]
+        }
+      },
+      "4": {
+        "whole_mean": {
+          "resident_tiles": [
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.63265306122449,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.738095238095238,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            8,
+            0,
+            0,
+            0,
+            79,
+            0,
+            0,
+            0,
+            81
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.63265306122449,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.738095238095238,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            8,
+            0,
+            0,
+            0,
+            79,
+            0,
+            0,
+            0,
+            81
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 5.865306122448979,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.0,
+          "eval_mean_missing_tiles": 5.916666666666667,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            134,
+            10,
+            0
+          ]
+        }
+      },
+      "5": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.510204081632653,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.571428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            9,
+            0,
+            0,
+            0,
+            84,
+            0,
+            0,
+            0,
+            75
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.510204081632653,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.571428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            9,
+            0,
+            0,
+            0,
+            84,
+            0,
+            0,
+            0,
+            75
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            1,
+            3,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 5.738775510204082,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.081632653061225,
+          "eval_mean_missing_tiles": 5.767857142857143,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.1190476190476195,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            43,
+            8,
+            63,
+            53,
+            1
+          ]
+        }
+      },
+      "6": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 5.559183673469388,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.357142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            12,
+            0,
+            0,
+            0,
+            87,
+            0,
+            0,
+            0,
+            69
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            4
+          ],
+          "fit_mean_missing_tiles": 5.559183673469388,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.357142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            12,
+            0,
+            0,
+            0,
+            87,
+            0,
+            0,
+            0,
+            69
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "fit_mean_missing_tiles": 5.83469387755102,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.0,
+          "eval_mean_missing_tiles": 5.779761904761905,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            63,
+            79,
+            26,
+            0
+          ]
+        }
+      },
+      "7": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.126530612244898,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.5476190476190474,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            10,
+            0,
+            0,
+            0,
+            83,
+            0,
+            0,
+            0,
+            75
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.126530612244898,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.5476190476190474,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            10,
+            0,
+            0,
+            0,
+            83,
+            0,
+            0,
+            0,
+            75
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            4,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 5.357142857142857,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.857142857142857,
+          "eval_mean_missing_tiles": 5.755952380952381,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            34,
+            16,
+            0,
+            40,
+            63,
+            15
+          ]
+        }
+      },
+      "8": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.3061224489795915,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.428571428571429,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            3,
+            0,
+            0,
+            0,
+            60,
+            0,
+            0,
+            0,
+            105
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.3061224489795915,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.428571428571429,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            3,
+            0,
+            0,
+            0,
+            60,
+            0,
+            0,
+            0,
+            105
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.455102040816326,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.489795918367347,
+          "eval_mean_missing_tiles": 5.988095238095238,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            27,
+            11,
+            0,
+            45,
+            69,
+            16
+          ]
+        }
+      },
+      "9": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4
+          ],
+          "fit_mean_missing_tiles": 5.2326530612244895,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.0476190476190474,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            4,
+            0,
+            0,
+            0,
+            74,
+            0,
+            0,
+            0,
+            90
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4
+          ],
+          "fit_mean_missing_tiles": 5.2326530612244895,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 6.0476190476190474,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            4,
+            0,
+            0,
+            0,
+            74,
+            0,
+            0,
+            0,
+            90
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            4,
+            1
+          ],
+          "fit_mean_missing_tiles": 5.371428571428571,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.857142857142857,
+          "eval_mean_missing_tiles": 5.708333333333333,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.952380952380952,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            29,
+            24,
+            0,
+            37,
+            70,
+            8
+          ]
+        }
+      },
+      "10": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.346938775510204,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.571428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            3,
+            0,
+            0,
+            0,
+            96,
+            0,
+            0,
+            0,
+            69
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.346938775510204,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.571428571428571,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            3,
+            0,
+            0,
+            0,
+            96,
+            0,
+            0,
+            0,
+            69
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            0,
+            1,
+            4,
+            1,
+            1,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.585714285714285,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.326530612244898,
+          "eval_mean_missing_tiles": 5.160714285714286,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            31,
+            53,
+            0,
+            26,
+            58,
+            0
+          ]
+        }
+      },
+      "11": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.183673469387755,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 3.9285714285714284,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            36,
+            0,
+            0,
+            0,
+            99,
+            0,
+            0,
+            0,
+            33
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.183673469387755,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 3.9285714285714284,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            36,
+            0,
+            0,
+            0,
+            99,
+            0,
+            0,
+            0,
+            33
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.416326530612245,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.285714285714286,
+          "eval_mean_missing_tiles": 4.779761904761905,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            66,
+            24,
+            0,
+            37,
+            41,
+            0
+          ]
+        }
+      },
+      "12": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 4.865306122448979,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.166666666666667,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            13,
+            0,
+            0,
+            0,
+            93,
+            0,
+            0,
+            0,
+            62
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 4.865306122448979,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.166666666666667,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            13,
+            0,
+            0,
+            0,
+            93,
+            0,
+            0,
+            0,
+            62
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 4.865306122448979,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.166666666666667,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            13,
+            0,
+            0,
+            0,
+            93,
+            0,
+            0,
+            0,
+            62
+          ]
+        }
+      },
+      "13": {
+        "whole_mean": {
+          "resident_tiles": [
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.224489795918367,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.738095238095238,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            1,
+            0,
+            0,
+            0,
+            93,
+            0,
+            0,
+            0,
+            74
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.224489795918367,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.738095238095238,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            1,
+            0,
+            0,
+            0,
+            93,
+            0,
+            0,
+            0,
+            74
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            4,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 5.418367346938775,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.244897959183674,
+          "eval_mean_missing_tiles": 6.041666666666667,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.357142857142858,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            21,
+            7,
+            0,
+            59,
+            78,
+            3
+          ]
+        }
+      },
+      "14": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.624489795918367,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.595238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            9,
+            0,
+            0,
+            0,
+            83,
+            0,
+            0,
+            0,
+            76
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.624489795918367,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 5.595238095238095,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            9,
+            0,
+            0,
+            0,
+            83,
+            0,
+            0,
+            0,
+            76
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            3,
+            1,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.840816326530613,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.0,
+          "eval_mean_missing_tiles": 6.125,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.1190476190476195,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            17,
+            19,
+            59,
+            72,
+            1
+          ]
+        }
+      },
+      "15": {
+        "whole_mean": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.297959183673469,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 4.857142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            4,
+            0,
+            0,
+            0,
+            124,
+            0,
+            0,
+            0,
+            40
+          ]
+        },
+        "whole_tail": {
+          "resident_tiles": [
+            0,
+            4,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.297959183673469,
+          "fit_p95_missing_tiles": 8,
+          "fit_tail_mean_missing_tiles": 8.0,
+          "eval_mean_missing_tiles": 4.857142857142857,
+          "eval_p95_missing_tiles": 8,
+          "eval_tail_mean_missing_tiles": 8.0,
+          "eval_histogram": [
+            4,
+            0,
+            0,
+            0,
+            124,
+            0,
+            0,
+            0,
+            40
+          ]
+        },
+        "uniform": {
+          "resident_tiles": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "fit_mean_missing_tiles": 6.0,
+          "fit_p95_missing_tiles": 6,
+          "fit_tail_mean_missing_tiles": 6.0,
+          "eval_mean_missing_tiles": 6.0,
+          "eval_p95_missing_tiles": 6,
+          "eval_tail_mean_missing_tiles": 6.0,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            168,
+            0,
+            0
+          ]
+        },
+        "tiled_constrained_tail": {
+          "resident_tiles": [
+            1,
+            1,
+            0,
+            1,
+            4,
+            0,
+            1,
+            0
+          ],
+          "fit_mean_missing_tiles": 5.551020408163265,
+          "fit_p95_missing_tiles": 7,
+          "fit_tail_mean_missing_tiles": 7.244897959183674,
+          "eval_mean_missing_tiles": 5.130952380952381,
+          "eval_p95_missing_tiles": 7,
+          "eval_tail_mean_missing_tiles": 7.357142857142858,
+          "eval_histogram": [
+            0,
+            0,
+            0,
+            35,
+            50,
+            0,
+            27,
+            53,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "aggregate_across_layers": {
+    "4": {
+      "whole_mean": {
+        "mean_missing_tiles": 107.26190476190476,
+        "p95_missing_tiles": 124,
+        "tail_mean_missing_tiles": 124.95238095238093
+      },
+      "whole_tail": {
+        "mean_missing_tiles": 107.26190476190476,
+        "p95_missing_tiles": 124,
+        "tail_mean_missing_tiles": 124.95238095238093
+      },
+      "uniform": {
+        "mean_missing_tiles": 109.60119047619048,
+        "p95_missing_tiles": 114,
+        "tail_mean_missing_tiles": 114.71428571428571
+      },
+      "tiled_constrained_tail": {
+        "mean_missing_tiles": 108.0,
+        "p95_missing_tiles": 123,
+        "tail_mean_missing_tiles": 124.42857142857143
+      }
+    },
+    "8": {
+      "whole_mean": {
+        "mean_missing_tiles": 87.38095238095238,
+        "p95_missing_tiles": 100,
+        "tail_mean_missing_tiles": 104.76190476190476
+      },
+      "whole_tail": {
+        "mean_missing_tiles": 87.38095238095238,
+        "p95_missing_tiles": 100,
+        "tail_mean_missing_tiles": 104.76190476190476
+      },
+      "uniform": {
+        "mean_missing_tiles": 96.0,
+        "p95_missing_tiles": 96,
+        "tail_mean_missing_tiles": 96.0
+      },
+      "tiled_constrained_tail": {
+        "mean_missing_tiles": 90.16666666666667,
+        "p95_missing_tiles": 102,
+        "tail_mean_missing_tiles": 104.5
+      }
+    }
+  }
+}

@@ -1,0 +1,1276 @@
+{
+  "schema": "micro-dac27-pilot-v1",
+  "model_repo_revision": "80615f9",
+  "environment": {
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "torch": "2.5.1+cu124",
+    "torch_cuda": "12.4",
+    "omp_num_threads": 1,
+    "mkl_num_threads": 1
+  },
+  "checkpoint_sha256": {
+    "20261123": "b8e424825476f548d201c3d2ef6795f8cf16fde93eeb95584b2d7065a28d41f2",
+    "20261124": "04b47871444adb4c8cbf481c6eaad0ff5915a903cfa68800d28736c8314a6b1e"
+  },
+  "cuda_policy_source_sha256": {
+    "compare_execution.py": "253106d2428ba9f97abfe9f56a869be9959cd4024e684d45cd1a91ca8b56918b",
+    "execution_runtime.py": "d1e47bbe48a0fbd62a13afe75ce0ee0674e7dc62aeec35bf7f0dad3dde83f50b"
+  },
+  "whole_expert_smoke": {
+    "mode": "smoke",
+    "device": "cpu",
+    "revision": "02cc4f6279f662ccf27e67eaee7961267d5b5ac0",
+    "policies": [
+      "fiddler",
+      "flashmoe_rf_adaptation",
+      "naive",
+      "ours",
+      "swapmoe"
+    ]
+  },
+  "cpu_block_diagnostics": {
+    "seed": 20261123,
+    "validation_atol": 0.03,
+    "validation_rtol": 0.03,
+    "logits_beyond_tolerance": 24116,
+    "logits_checked": 25329528,
+    "max_abs_logit_delta": 0.15625,
+    "changed_choices": 120,
+    "choices": 48384,
+    "affected_token_calls": 109,
+    "token_calls": 504
+  },
+  "direct_read_probe": {
+    "device": "ext4 on rotational RAID device MR9364-8i",
+    "queue_depth": 1,
+    "scope": "O_DIRECT, one existing file, controller cache not isolated",
+    "by_read_size_bytes": {
+      "8192": {
+        "reads": 192,
+        "p50_us": 124.99199999999999,
+        "p95_us": 140.642
+      },
+      "16384": {
+        "reads": 192,
+        "p50_us": 140.7905,
+        "p95_us": 155.375
+      },
+      "32768": {
+        "reads": 192,
+        "p50_us": 170.2625,
+        "p95_us": 184.807
+      }
+    }
+  },
+  "cuda_decode_fixed_stream": {
+    "20261123_sync": [
+      {
+        "kind": "two",
+        "policy": "reference",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.55255905399099,
+          4.5517944963648915,
+          4.549853561911732
+        ],
+        "p95_ms_by_round": [
+          4.5774007914587855,
+          4.572223935974762,
+          4.571113007841632
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83900416,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "resident",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.431968962308019,
+          4.42880904302001,
+          4.4334380072541535
+        ],
+        "p95_ms_by_round": [
+          4.467346466844901,
+          4.4649779389146715,
+          4.461617924971506
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83972096,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "stage-copy",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          5.28153806226328,
+          5.277074465993792,
+          5.272730486467481
+        ],
+        "p95_ms_by_round": [
+          5.325484700733796,
+          5.3129881620407104,
+          5.296929192263633
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "joint-copy",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.989364941138774,
+          4.990002023987472,
+          4.9886254710145295
+        ],
+        "p95_ms_by_round": [
+          5.034356110263616,
+          5.036146740894765,
+          5.034289392642677
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      }
+    ],
+    "20261123_pinned": [
+      {
+        "kind": "two",
+        "policy": "reference",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.559425986371934,
+          4.564094473607838,
+          4.55957354279235
+        ],
+        "p95_ms_by_round": [
+          4.580803820863366,
+          4.583098855800927,
+          4.580321995308623
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83900416,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "stage-pinned",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          5.271710513625294,
+          5.268555483780801,
+          5.2741519757546484
+        ],
+        "p95_ms_by_round": [
+          5.33348573371768,
+          5.32507662428543,
+          5.324452125933021
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "joint-pinned",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          5.124491988681257,
+          5.126127507537603,
+          5.123238486703485
+        ],
+        "p95_ms_by_round": [
+          5.194381438195705,
+          5.200947931734845,
+          5.175598140340298
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "async-copy",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          5.775845551397651,
+          5.7631219970062375,
+          5.767760972958058
+        ],
+        "p95_ms_by_round": [
+          5.859557603253052,
+          5.81770702265203,
+          5.8346275123767555
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      }
+    ],
+    "20261124_reordered": [
+      {
+        "kind": "two",
+        "policy": "reference",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.509983002208173,
+          4.515334498137236,
+          4.513636522460729
+        ],
+        "p95_ms_by_round": [
+          4.536922345869243,
+          4.53704142710194,
+          4.538696981035173
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83900416,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "async-copy",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          5.699931003618985,
+          5.691225465852767,
+          5.694027000572532
+        ],
+        "p95_ms_by_round": [
+          5.776237713871524,
+          5.743462935788557,
+          5.7441179058514535
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "joint-pinned",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          5.076686444226652,
+          5.078624526504427,
+          5.0811130204238
+        ],
+        "p95_ms_by_round": [
+          5.132682900875807,
+          5.143889650935307,
+          5.13263174216263
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "stage-pinned",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          5.227981950156391,
+          5.222918407525867,
+          5.225120985414833
+        ],
+        "p95_ms_by_round": [
+          5.308652931125835,
+          5.27479043812491,
+          5.300079059088603
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "joint-copy",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.977452510502189,
+          4.978806478902698,
+          4.978876968380064
+        ],
+        "p95_ms_by_round": [
+          5.0296367320697755,
+          5.017659941222519,
+          5.02779430244118
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "stage-copy",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          5.25842048227787,
+          5.261663987766951,
+          5.2504874765872955
+        ],
+        "p95_ms_by_round": [
+          5.295178876258433,
+          5.306942376773804,
+          5.284606589702889
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 7077888,
+        "peak_allocated_bytes": 76825600,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 768,
+          "host_to_device": 442368
+        }
+      },
+      {
+        "kind": "two",
+        "policy": "resident",
+        "device": "cuda",
+        "dtype": "torch.bfloat16",
+        "requests": 8,
+        "prompt_tokens": 128,
+        "decode_tokens_per_request": 63,
+        "p50_ms_by_round": [
+          4.411765548866242,
+          4.414185008499771,
+          4.414769995491952
+        ],
+        "p95_ms_by_round": [
+          4.450800718041137,
+          4.4434959650970995,
+          4.446621611714363
+        ],
+        "max_abs_logit_delta": 0.0,
+        "argmax_agreement": 1.0,
+        "host_candidate_bytes": 0,
+        "peak_allocated_bytes": 83972096,
+        "logical_transfer_bytes_per_token": {
+          "device_to_host": 0,
+          "host_to_device": 0
+        }
+      }
+    ]
+  },
+  "offline_layouts": {
+    "two": {
+      "trace_sha256": "aeb939c2119d8ea2dc48c549121c01747a0e949a902f633c74d8907ed3d24a88",
+      "trace_metadata": {
+        "type": "metadata",
+        "schema": "micro-routes-v1",
+        "kind": "two",
+        "revision": "855aae1f2c5da7a245d73f1e9b17b4bbaec39829",
+        "checkout_dirty": false,
+        "code_sha256": {
+          "export_routes.py": "e726cc9820694af7698c4ae65c9286380ca59518714414565fee09ad1fca875b",
+          "decode_v2.py": "6a0563d5e2cd8effe396b18c788c3c3af7e8da50103f99fc28080015d9bd487c",
+          "model.py": "e6dfddaf26ae32bbe5e834fa9b7023adc384bee54107d9ac3a8068a16f991404",
+          "model_v2.py": "db12b80c3a82452479cf1efa7023402f1e52c8654ebe22aac6ce4ac7259f1be2"
+        },
+        "checkpoint_sha256": "b8e424825476f548d201c3d2ef6795f8cf16fde93eeb95584b2d7065a28d41f2",
+        "tokens_sha256": "7380e73206904faa0c9fb8f242bb9b298c770c7445c0fd4593dc5fb679c66a9b",
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "requests": 64,
+        "prompt_len": 128,
+        "decode_steps": 63,
+        "num_layers": 6,
+        "num_stages": 2,
+        "num_groups": 8,
+        "num_candidates": 16,
+        "block_bytes": 4608
+      },
+      "fit_requests": 32,
+      "held_out_requests": 32,
+      "scope": "offline fixed-extent accounting; no cross-token cache, latency or physical reads",
+      "by_extent_size_bytes": {
+        "8192": {
+          "canonical": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "candidate_striped": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "frequency": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "random_seed_0": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "stage_major_coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          }
+        },
+        "16384": {
+          "canonical": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 7.869874338624339,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 128940.02116402116,
+            "stage_extent_reads_per_layer_token": 15.86574074074074,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 259944.2962962963,
+            "joint_extent_reads_per_layer_token": 15.865575396825397,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 259941.5873015873
+          },
+          "candidate_striped": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 7.5805224867724865,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 124199.28042328042,
+            "stage_extent_reads_per_layer_token": 15.192708333333334,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 248917.33333333334,
+            "joint_extent_reads_per_layer_token": 15.192542989417989,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 248914.62433862433
+          },
+          "frequency": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 6.105489417989418,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 100032.33862433862,
+            "stage_extent_reads_per_layer_token": 12.265542328042327,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 200958.6455026455,
+            "joint_extent_reads_per_layer_token": 9.823164682539682,
+            "joint_extent_reads_p95_per_layer_token": 14,
+            "joint_bytes_per_layer_token": 160942.73015873015
+          },
+          "random_seed_0": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 7.815393518518518,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 128047.4074074074,
+            "stage_extent_reads_per_layer_token": 15.450479497354497,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 253140.65608465608,
+            "joint_extent_reads_per_layer_token": 15.057291666666666,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 246698.66666666666
+          },
+          "stage_major_coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 4.730654761904762,
+            "first_extent_reads_p95_per_layer_token": 7,
+            "first_bytes_per_layer_token": 77507.04761904762,
+            "stage_extent_reads_per_layer_token": 10.239252645502646,
+            "stage_extent_reads_p95_per_layer_token": 14,
+            "stage_bytes_per_layer_token": 167759.91534391535,
+            "joint_extent_reads_per_layer_token": 10.239252645502646,
+            "joint_extent_reads_p95_per_layer_token": 14,
+            "joint_bytes_per_layer_token": 167759.91534391535
+          },
+          "coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 5.915839947089947,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 96925.12169312169,
+            "stage_extent_reads_per_layer_token": 11.847387566137566,
+            "stage_extent_reads_p95_per_layer_token": 15,
+            "stage_bytes_per_layer_token": 194107.5978835979,
+            "joint_extent_reads_per_layer_token": 8.904017857142858,
+            "joint_extent_reads_p95_per_layer_token": 13,
+            "joint_bytes_per_layer_token": 145883.42857142858
+          }
+        },
+        "32768": {
+          "canonical": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 7.736607142857143,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 253513.14285714287,
+            "stage_extent_reads_per_layer_token": 15.449983465608465,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 506265.0582010582,
+            "joint_extent_reads_per_layer_token": 15.439070767195767,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 505907.4708994709
+          },
+          "candidate_striped": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 6.6569940476190474,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 218136.38095238095,
+            "stage_extent_reads_per_layer_token": 13.410300925925926,
+            "stage_extent_reads_p95_per_layer_token": 15,
+            "stage_bytes_per_layer_token": 439428.74074074073,
+            "joint_extent_reads_per_layer_token": 13.395089285714286,
+            "joint_extent_reads_p95_per_layer_token": 15,
+            "joint_bytes_per_layer_token": 438930.28571428574
+          },
+          "frequency": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 4.562334656084656,
+            "first_extent_reads_p95_per_layer_token": 7,
+            "first_bytes_per_layer_token": 149498.582010582,
+            "stage_extent_reads_per_layer_token": 9.070601851851851,
+            "stage_extent_reads_p95_per_layer_token": 14,
+            "stage_bytes_per_layer_token": 297225.48148148146,
+            "joint_extent_reads_per_layer_token": 6.377976190476191,
+            "joint_extent_reads_p95_per_layer_token": 11,
+            "joint_bytes_per_layer_token": 208993.52380952382
+          },
+          "random_seed_0": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 7.378141534391534,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 241766.94179894179,
+            "stage_extent_reads_per_layer_token": 14.407820767195767,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 472115.4708994709,
+            "joint_extent_reads_per_layer_token": 12.922371031746032,
+            "joint_extent_reads_p95_per_layer_token": 15,
+            "joint_bytes_per_layer_token": 423440.25396825396
+          },
+          "stage_major_coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 3.202794312169312,
+            "first_extent_reads_p95_per_layer_token": 5,
+            "first_bytes_per_layer_token": 104949.16402116402,
+            "stage_extent_reads_per_layer_token": 6.595982142857143,
+            "stage_extent_reads_p95_per_layer_token": 11,
+            "stage_bytes_per_layer_token": 216137.14285714287,
+            "joint_extent_reads_per_layer_token": 6.595982142857143,
+            "joint_extent_reads_p95_per_layer_token": 11,
+            "joint_bytes_per_layer_token": 216137.14285714287
+          },
+          "coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 4.200810185185185,
+            "first_extent_reads_p95_per_layer_token": 7,
+            "first_bytes_per_layer_token": 137652.14814814815,
+            "stage_extent_reads_per_layer_token": 8.464368386243386,
+            "stage_extent_reads_p95_per_layer_token": 13,
+            "stage_bytes_per_layer_token": 277360.4232804233,
+            "joint_extent_reads_per_layer_token": 5.721478174603175,
+            "joint_extent_reads_p95_per_layer_token": 9,
+            "joint_bytes_per_layer_token": 187481.39682539683
+          }
+        }
+      }
+    },
+    "two_no_swap": {
+      "trace_sha256": "039aafac8b30ea36ddd10bef34757a0860c23a9852c3eac6f5522ced12228c2e",
+      "trace_metadata": {
+        "type": "metadata",
+        "schema": "micro-routes-v1",
+        "kind": "two_no_swap",
+        "revision": "855aae1f2c5da7a245d73f1e9b17b4bbaec39829",
+        "checkout_dirty": false,
+        "code_sha256": {
+          "export_routes.py": "e726cc9820694af7698c4ae65c9286380ca59518714414565fee09ad1fca875b",
+          "decode_v2.py": "6a0563d5e2cd8effe396b18c788c3c3af7e8da50103f99fc28080015d9bd487c",
+          "model.py": "e6dfddaf26ae32bbe5e834fa9b7023adc384bee54107d9ac3a8068a16f991404",
+          "model_v2.py": "db12b80c3a82452479cf1efa7023402f1e52c8654ebe22aac6ce4ac7259f1be2"
+        },
+        "checkpoint_sha256": "7b7f2d89163b24560e1395a185188cf5b2b08dda4e1c134054a5f22d139034a4",
+        "tokens_sha256": "7380e73206904faa0c9fb8f242bb9b298c770c7445c0fd4593dc5fb679c66a9b",
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "requests": 64,
+        "prompt_len": 128,
+        "decode_steps": 63,
+        "num_layers": 6,
+        "num_stages": 2,
+        "num_groups": 8,
+        "num_candidates": 16,
+        "block_bytes": 4608
+      },
+      "fit_requests": 32,
+      "held_out_requests": 32,
+      "scope": "offline fixed-extent accounting; no cross-token cache, latency or physical reads",
+      "by_extent_size_bytes": {
+        "8192": {
+          "canonical": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "candidate_striped": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "frequency": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "random_seed_0": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "stage_major_coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          },
+          "coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 12582912,
+            "first_extent_reads_per_layer_token": 8.0,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 65536.0,
+            "stage_extent_reads_per_layer_token": 16.0,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 131072.0,
+            "joint_extent_reads_per_layer_token": 16.0,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 131072.0
+          }
+        },
+        "16384": {
+          "canonical": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 7.820849867724868,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 128136.80423280424,
+            "stage_extent_reads_per_layer_token": 15.819609788359788,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 259188.48677248677,
+            "joint_extent_reads_per_layer_token": 15.818535052910052,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 259170.8783068783
+          },
+          "candidate_striped": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 7.71453373015873,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 126394.92063492064,
+            "stage_extent_reads_per_layer_token": 15.357969576719576,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 251624.97354497353,
+            "joint_extent_reads_per_layer_token": 15.357225529100528,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 251612.78306878306
+          },
+          "frequency": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 6.01140873015873,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 98490.92063492064,
+            "stage_extent_reads_per_layer_token": 11.822833994708995,
+            "stage_extent_reads_p95_per_layer_token": 15,
+            "stage_bytes_per_layer_token": 193705.31216931218,
+            "joint_extent_reads_per_layer_token": 9.13508597883598,
+            "joint_extent_reads_p95_per_layer_token": 14,
+            "joint_bytes_per_layer_token": 149669.2486772487
+          },
+          "random_seed_0": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 7.807622354497354,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 127920.08465608465,
+            "stage_extent_reads_per_layer_token": 15.351934523809524,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 251526.09523809524,
+            "joint_extent_reads_per_layer_token": 15.109540343915343,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 247554.70899470898
+          },
+          "stage_major_coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 4.3686342592592595,
+            "first_extent_reads_p95_per_layer_token": 6,
+            "first_bytes_per_layer_token": 71575.70370370371,
+            "stage_extent_reads_per_layer_token": 9.658482142857142,
+            "stage_extent_reads_p95_per_layer_token": 13,
+            "stage_bytes_per_layer_token": 158244.57142857142,
+            "joint_extent_reads_per_layer_token": 9.658482142857142,
+            "joint_extent_reads_p95_per_layer_token": 13,
+            "joint_bytes_per_layer_token": 158244.57142857142
+          },
+          "coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 8454144,
+            "first_extent_reads_per_layer_token": 5.636656746031746,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 92350.98412698413,
+            "stage_extent_reads_per_layer_token": 11.173115079365079,
+            "stage_extent_reads_p95_per_layer_token": 15,
+            "stage_bytes_per_layer_token": 183060.31746031746,
+            "joint_extent_reads_per_layer_token": 8.188161375661375,
+            "joint_extent_reads_p95_per_layer_token": 12,
+            "joint_bytes_per_layer_token": 134154.83597883597
+          }
+        },
+        "32768": {
+          "canonical": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 7.697089947089947,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 252218.24338624338,
+            "stage_extent_reads_per_layer_token": 15.524553571428571,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 508708.5714285714,
+            "joint_extent_reads_per_layer_token": 15.40707671957672,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 504859.08994708996
+          },
+          "candidate_striped": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 6.938161375661376,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 227349.67195767196,
+            "stage_extent_reads_per_layer_token": 13.695023148148149,
+            "stage_extent_reads_p95_per_layer_token": 15,
+            "stage_bytes_per_layer_token": 448758.51851851854,
+            "joint_extent_reads_per_layer_token": 13.609044312169312,
+            "joint_extent_reads_p95_per_layer_token": 15,
+            "joint_bytes_per_layer_token": 445941.164021164
+          },
+          "frequency": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 4.243303571428571,
+            "first_extent_reads_p95_per_layer_token": 7,
+            "first_bytes_per_layer_token": 139044.57142857142,
+            "stage_extent_reads_per_layer_token": 8.41261574074074,
+            "stage_extent_reads_p95_per_layer_token": 13,
+            "stage_bytes_per_layer_token": 275664.5925925926,
+            "joint_extent_reads_per_layer_token": 5.673859126984127,
+            "joint_extent_reads_p95_per_layer_token": 10,
+            "joint_bytes_per_layer_token": 185921.0158730159
+          },
+          "random_seed_0": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 7.3986441798941796,
+            "first_extent_reads_p95_per_layer_token": 8,
+            "first_bytes_per_layer_token": 242438.77248677248,
+            "stage_extent_reads_per_layer_token": 14.688988095238095,
+            "stage_extent_reads_p95_per_layer_token": 16,
+            "stage_bytes_per_layer_token": 481328.7619047619,
+            "joint_extent_reads_per_layer_token": 13.580522486772487,
+            "joint_extent_reads_p95_per_layer_token": 16,
+            "joint_bytes_per_layer_token": 445006.56084656087
+          },
+          "stage_major_coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 2.9093088624338623,
+            "first_extent_reads_p95_per_layer_token": 5,
+            "first_bytes_per_layer_token": 95332.2328042328,
+            "stage_extent_reads_per_layer_token": 6.082919973544974,
+            "stage_extent_reads_p95_per_layer_token": 10,
+            "stage_bytes_per_layer_token": 199325.1216931217,
+            "joint_extent_reads_per_layer_token": 6.082919973544974,
+            "joint_extent_reads_p95_per_layer_token": 10,
+            "joint_bytes_per_layer_token": 199325.1216931217
+          },
+          "coactivation": {
+            "layer_token_calls": 12096,
+            "useful_bytes_per_layer_token": 73728,
+            "allocated_bytes": 7274496,
+            "first_extent_reads_per_layer_token": 3.960978835978836,
+            "first_extent_reads_p95_per_layer_token": 6,
+            "first_bytes_per_layer_token": 129793.35449735449,
+            "stage_extent_reads_per_layer_token": 7.876984126984127,
+            "stage_extent_reads_p95_per_layer_token": 12,
+            "stage_bytes_per_layer_token": 258113.0158730159,
+            "joint_extent_reads_per_layer_token": 5.121693121693122,
+            "joint_extent_reads_p95_per_layer_token": 9,
+            "joint_bytes_per_layer_token": 167827.64021164022
+          }
+        }
+      }
+    }
+  },
+  "shuffled_split_layouts": {
+    "two": {
+      "2": {
+        "canonical": [
+          7.87078373015873,
+          15.865492724867725
+        ],
+        "candidate_striped": [
+          7.5696924603174605,
+          15.177662037037036
+        ],
+        "frequency": [
+          6.150958994708994,
+          9.803736772486772
+        ],
+        "random_seed_0": [
+          7.808201058201059,
+          15.05324074074074
+        ],
+        "stage_major_coactivation": [
+          4.707506613756614,
+          10.17824074074074
+        ],
+        "coactivation": [
+          6.055224867724868,
+          8.898726851851851
+        ]
+      },
+      "7": {
+        "canonical": [
+          7.871527777777778,
+          15.867476851851851
+        ],
+        "candidate_striped": [
+          7.586392195767195,
+          15.195188492063492
+        ],
+        "frequency": [
+          5.949983465608466,
+          9.776951058201059
+        ],
+        "random_seed_0": [
+          7.819361772486772,
+          15.064897486772487
+        ],
+        "stage_major_coactivation": [
+          4.673197751322752,
+          10.194113756613756
+        ],
+        "coactivation": [
+          5.87921626984127,
+          8.863673941798941
+        ]
+      },
+      "19": {
+        "canonical": [
+          7.877562830687831,
+          15.873759920634921
+        ],
+        "candidate_striped": [
+          7.568700396825397,
+          15.178158068783068
+        ],
+        "frequency": [
+          6.341931216931217,
+          9.779844576719576
+        ],
+        "random_seed_0": [
+          7.804232804232805,
+          15.042824074074074
+        ],
+        "stage_major_coactivation": [
+          4.67691798941799,
+          10.118468915343914
+        ],
+        "coactivation": [
+          6.129298941798941,
+          8.968419312169312
+        ]
+      },
+      "71": {
+        "canonical": [
+          7.875082671957672,
+          15.871031746031745
+        ],
+        "candidate_striped": [
+          7.564401455026455,
+          15.167328042328043
+        ],
+        "frequency": [
+          6.109953703703703,
+          9.777199074074074
+        ],
+        "random_seed_0": [
+          7.809854497354498,
+          15.04778439153439
+        ],
+        "stage_major_coactivation": [
+          4.691550925925926,
+          10.20866402116402
+        ],
+        "coactivation": [
+          6.08316798941799,
+          8.927496693121693
+        ]
+      }
+    },
+    "two_no_swap": {
+      "2": {
+        "canonical": [
+          7.823164682539683,
+          15.820023148148149
+        ],
+        "candidate_striped": [
+          7.722635582010582,
+          15.350446428571429
+        ],
+        "frequency": [
+          6.020502645502646,
+          9.336474867724867
+        ],
+        "random_seed_0": [
+          7.802662037037037,
+          15.108961640211641
+        ],
+        "stage_major_coactivation": [
+          4.404431216931217,
+          9.752066798941799
+        ],
+        "coactivation": [
+          5.676256613756614,
+          8.236193783068783
+        ]
+      },
+      "7": {
+        "canonical": [
+          7.820849867724868,
+          15.817625661375661
+        ],
+        "candidate_striped": [
+          7.724950396825397,
+          15.343253968253968
+        ],
+        "frequency": [
+          6.064980158730159,
+          9.330026455026456
+        ],
+        "random_seed_0": [
+          7.809771825396825,
+          15.118468915343914
+        ],
+        "stage_major_coactivation": [
+          4.395750661375661,
+          9.678736772486772
+        ],
+        "coactivation": [
+          5.609126984126984,
+          8.229001322751323
+        ]
+      },
+      "19": {
+        "canonical": [
+          7.819527116402116,
+          15.816385582010582
+        ],
+        "candidate_striped": [
+          7.727843915343915,
+          15.355489417989418
+        ],
+        "frequency": [
+          6.0496858465608465,
+          9.395998677248677
+        ],
+        "random_seed_0": [
+          7.811011904761905,
+          15.11102843915344
+        ],
+        "stage_major_coactivation": [
+          4.398065476190476,
+          9.764054232804233
+        ],
+        "coactivation": [
+          5.67567791005291,
+          8.21784060846561
+        ]
+      },
+      "71": {
+        "canonical": [
+          7.819196428571429,
+          15.81630291005291
+        ],
+        "candidate_striped": [
+          7.727099867724868,
+          15.354828042328043
+        ],
+        "frequency": [
+          6.004381613756614,
+          9.309193121693122
+        ],
+        "random_seed_0": [
+          7.80745701058201,
+          15.108713624338625
+        ],
+        "stage_major_coactivation": [
+          4.412533068783069,
+          9.81712962962963
+        ],
+        "coactivation": [
+          5.75380291005291,
+          8.242311507936508
+        ]
+      }
+    }
+  }
+}

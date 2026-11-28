@@ -49,7 +49,7 @@ def add_decode_arguments(parser):
     parser.add_argument("--bf16", action="store_true")
 
 
-def load_decode_inputs(args, parser):
+def load_decode_inputs(args, parser, configure=None, *, fixed_stream=False, row_offset=0):
     if min(args.prompt_len, args.requests) < 1 or args.new_tokens < 2:
         parser.error("Positive request sizes and at least two generated tokens are required")
     state = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
@@ -59,13 +59,19 @@ def load_decode_inputs(args, parser):
     model.load_state_dict(state["model"])
     device = torch.device(args.device)
     dtype = torch.bfloat16 if args.bf16 else torch.float32
+    if configure is not None:
+        configure(model, settings["kind"], dtype)
     model = model.to(device=device, dtype=dtype).eval()
     data = np.load(args.prompts, mmap_mode="r")
-    if data.ndim != 2 or data.shape[0] < args.requests or data.shape[1] < args.prompt_len:
+    context = args.prompt_len + args.new_tokens - 1
+    input_len = context if fixed_stream else args.prompt_len
+    if row_offset < 0 or data.ndim != 2 or data.shape[0] < row_offset + args.requests or data.shape[1] < input_len:
         parser.error("Prompt file does not contain enough rows or tokens")
-    if args.prompt_len + args.new_tokens - 1 > cfg.context:
+    if context > cfg.context:
         parser.error("Prompt and generation exceed the checkpoint context")
-    prompts = torch.tensor(data[:args.requests, :args.prompt_len].astype(np.int64), device=device)
+    prompts = torch.tensor(
+        data[row_offset:row_offset + args.requests, :input_len].astype(np.int64), device=device
+    )
     return model, prompts, settings["kind"]
 
 

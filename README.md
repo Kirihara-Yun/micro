@@ -6,13 +6,15 @@
 
 ```
 micro/
-├── baselines/          # 软链接 → /home/qinzy/baselines/（本机资源，不入 git）
+├── baselines/          # 本地检出，或 A100 上指向 /home/qinzy/baselines/（不入 git）
 │   ├── Pregated_MoE    #   ISCA'24 Pre-Gated MoE（第三方）
 │   └── ktransformers   #   KTransformers / kt-kernel（第三方）
 └── data/ft/            # 软链接 → /data/ft（本机模型权重，不入 git）
 ```
 
-> `baselines/` 与 `data/` 是指向本机绝对路径的软链接，clone 后需按本机环境自行重建。
+运行 `python scripts/checkout_baselines.py` 检出原复现使用的两个上游版本，或核对已有的 baseline 目录。A100 上的模型数据路径见各复现记录。双阶段模型的执行层、原生 baseline 入口和同 checkpoint 命令见 [执行框架](experiments/research_composed_operators/EXECUTION.md)。
+
+DAC’27 整专家路径、条件块执行和可复现实验的接入顺序见 [DAC’27 到 micro 工作仓方案](experiments/research_composed_operators/DAC27_TO_MICRO.md)。
 
 ## Baseline 复现记录
 
@@ -51,4 +53,4 @@ micro/
 ## 环境注意事项
 
 - 两个 baseline 的编译产物、conda 环境、Docker 镜像均依赖本机绝对路径，迁移需谨慎。
-- KTransformers 当前为 CPU-only（宿主 CUDA 11.5 与 torch 2.9.1 所需 CUDA 12.x 不匹配），GPU offload 后端未启用。
+- KTransformers 在 CPU-only 冒烟之后已启用 CUDA 后端并完成 [Mixtral CPU+GPU 端到端复现](experiments/2026-11-22_ktransformers_mixtral_e2e.md)。

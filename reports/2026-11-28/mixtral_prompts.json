@@ -1,0 +1,22 @@
+[
+  "Write a Python function that computes the n-th Fibonacci number using an iterative approach with O(n) time and O(1) space. Explain each step. The function should handle edge cases like n=0 and n=1 correctly. The function should handle edge cases like n=0 and n=1 correctly. The function should handle edge cases like n=0 and n=1 correctly. ",
+  "Implement a function to reverse a linked list in place. Describe the pointer manipulation in detail and mention the time complexity. Consider both iterative and recursive approaches and their trade-offs. Consider both iterative and recursive approaches and their trade-offs. Consider both iterative and recursive approaches and their trade-offs. ",
+  "What are the key differences between supervised learning and reinforcement learning? Explain with concrete examples from real-world applications. Discuss when you would choose one over the other for a given problem. Discuss when you would choose one over the other for a given problem. Discuss when you would choose one over the other for a given problem. ",
+  "Explain how attention mechanisms work in transformer models. What is the role of queries, keys, and values in the attention computation? Describe the mathematical formulation clearly. Describe the mathematical formulation clearly. Describe the mathematical formulation clearly. ",
+  "Describe the history of computing from the early mechanical calculators to modern quantum computers. Focus on the major milestones. Highlight the people and inventions that shaped each era. Highlight the people and inventions that shaped each era. Highlight the people and inventions that shaped each era. ",
+  "Explain the process of photosynthesis in plants, from light absorption to glucose production. Describe the role of chlorophyll. Mention the light-dependent and light-independent reactions. Mention the light-dependent and light-independent reactions. Mention the light-dependent and light-independent reactions. ",
+  "Explain the difference between memory bandwidth and transfer startup latency, using a small numerical example.",
+  "Write a short report comparing a fixed-capacity least recently used cache and a frequency-based cache.",
+  "Describe how coastal wetlands respond to changes in salinity and seasonal flooding.",
+  "Summarize the steps a town council should follow to evaluate a new bus route.",
+  "Explain what happens to air pressure and temperature as a hiker climbs a mountain.",
+  "Propose a debugging checklist for a database query that is fast in testing and slow in production.",
+  "Write a brief scene about a museum curator finding an unlabeled photograph.",
+  "Explain how a household can compare the total energy usage of two refrigerators.",
+  "Write a Python function that groups a stream of records by day without retaining the entire stream.",
+  "Describe a historical reason that some cities grew around river crossings.",
+  "Explain, with examples, why ranking accuracy and calibration can differ.",
+  "Draft an email coordinating a replacement shift between two colleagues.",
+  "Explain the principles of conducting a controlled experiment with repeated measurements.",
+  "Outline a lightweight backup strategy for a small nonprofit team."
+]

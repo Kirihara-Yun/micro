@@ -1,0 +1,694 @@
+{
+  "actual_L0_E0_native-whole": {
+    "schema": "micro-expert-delivery-v1",
+    "mode": "native-whole",
+    "dtype": "float16",
+    "staging": "pinned-direct",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "torch_version": "2.5.1+cu124",
+    "tokens": 8,
+    "seed": 71,
+    "source_sha256": "1df67dd590e6d5ce1864e2574c3bd5b35fd5b2aadecae9089e768804db0ba0d9",
+    "packed_sha256": "a1c2a40ab4c8c7e04b87a164a89392402bb1112c8b79e3a6ecdd7289b4df265c",
+    "tiles": 4,
+    "warmup": 1,
+    "resident_tiles": 0,
+    "payload_bytes": 352321536,
+    "explicit_host_buffers_bytes": 352325631,
+    "explicit_device_weight_buffers_bytes": 352321536,
+    "host_budget_bytes": 402653184,
+    "gpu_budget_bytes": 402653184,
+    "direct_io_requested": true,
+    "effective_read_requests": 1,
+    "disk_read_bytes": 352321536,
+    "h2d_bytes": 352321536,
+    "atol": 0.002,
+    "rtol": 0.02,
+    "max_abs_error": 0.0,
+    "trials": [
+      {
+        "wall_ms": 328.0349370324984,
+        "read_ms": [
+          313.4985490469262
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 327.7281188964844,
+        "first_disk_backed_compute_ms": 327.7281188964844,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.995391845703125
+        ],
+        "compute_ms": [
+          0.2805759906768799
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      },
+      {
+        "wall_ms": 328.5354090621695,
+        "read_ms": [
+          314.1373610123992
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 328.2186279296875,
+        "first_disk_backed_compute_ms": 328.2186279296875,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.955583572387695
+        ],
+        "compute_ms": [
+          0.2826240062713623
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      },
+      {
+        "wall_ms": 328.1721760286018,
+        "read_ms": [
+          313.7654160382226
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 327.8530578613281,
+        "first_disk_backed_compute_ms": 327.8530578613281,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.954015731811523
+        ],
+        "compute_ms": [
+          0.2826240062713623
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      },
+      {
+        "wall_ms": 329.57994600292295,
+        "read_ms": [
+          315.0720780249685
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 329.2651672363281,
+        "first_disk_backed_compute_ms": 329.2651672363281,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.985664367675781
+        ],
+        "compute_ms": [
+          0.2826240062713623
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      },
+      {
+        "wall_ms": 329.1898589814082,
+        "read_ms": [
+          314.80538100004196
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 328.8739929199219,
+        "first_disk_backed_compute_ms": 328.8739929199219,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.943391799926758
+        ],
+        "compute_ms": [
+          0.2836480140686035
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      }
+    ],
+    "input_source": "captured-mixtral",
+    "input_capture_sha256": "8bb6205c7c4130f09b23da7e91b395f2157160a04467845c27efdaefd760f9aa",
+    "fit_requests": 10,
+    "matched_tokens": 34
+  },
+  "actual_L0_E0_pipeline": {
+    "schema": "micro-expert-delivery-v1",
+    "mode": "pipeline",
+    "dtype": "float16",
+    "staging": "pinned-direct",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "torch_version": "2.5.1+cu124",
+    "tokens": 8,
+    "seed": 71,
+    "source_sha256": "1df67dd590e6d5ce1864e2574c3bd5b35fd5b2aadecae9089e768804db0ba0d9",
+    "packed_sha256": "a1c2a40ab4c8c7e04b87a164a89392402bb1112c8b79e3a6ecdd7289b4df265c",
+    "tiles": 4,
+    "warmup": 1,
+    "resident_tiles": 0,
+    "payload_bytes": 352321536,
+    "explicit_host_buffers_bytes": 176168958,
+    "explicit_device_weight_buffers_bytes": 176160768,
+    "host_budget_bytes": 402653184,
+    "gpu_budget_bytes": 402653184,
+    "direct_io_requested": true,
+    "effective_read_requests": 4,
+    "disk_read_bytes": 352321536,
+    "h2d_bytes": 352321536,
+    "atol": 0.002,
+    "rtol": 0.02,
+    "max_abs_error": 0.000244140625,
+    "trials": [
+      {
+        "wall_ms": 326.93603599909693,
+        "read_ms": [
+          79.93729400914162,
+          81.14741707686335,
+          79.98702698387206,
+          79.39435599837452
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.019498984329402447,
+          0.008626026101410389
+        ],
+        "first_compute_ms": 83.70073699951172,
+        "first_disk_backed_compute_ms": 83.70073699951172,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.551680088043213,
+          3.54803204536438,
+          3.51094388961792,
+          3.540895938873291
+        ],
+        "compute_ms": [
+          0.12185599654912949,
+          0.1228799968957901,
+          0.12083200365304947,
+          0.1228799968957901
+        ],
+        "between_compute_ms": [
+          82.08998107910156,
+          80.74649810791016,
+          79.88531494140625
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      },
+      {
+        "wall_ms": 326.0284540010616,
+        "read_ms": [
+          80.36464895121753,
+          80.73040493763983,
+          79.94442095514387,
+          79.51542304363102
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.006779911927878857,
+          0.008834991604089737
+        ],
+        "first_compute_ms": 84.07142639160156,
+        "first_disk_backed_compute_ms": 84.07142639160156,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.541343927383423,
+          3.526240110397339,
+          3.510080099105835,
+          3.517728090286255
+        ],
+        "compute_ms": [
+          0.1228799968957901,
+          0.12185599654912949,
+          0.12185599654912949,
+          0.12185599654912949
+        ],
+        "between_compute_ms": [
+          81.43974304199219,
+          80.20889282226562,
+          79.78598022460938
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      },
+      {
+        "wall_ms": 325.6868839962408,
+        "read_ms": [
+          80.65415197052062,
+          80.91875398531556,
+          79.6644709771499,
+          78.59212800394744
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.016489997506141663,
+          0.00633997842669487
+        ],
+        "first_compute_ms": 84.25472259521484,
+        "first_disk_backed_compute_ms": 84.25472259521484,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.5116798877716064,
+          3.5532801151275635,
+          3.5130560398101807,
+          3.5189120769500732
+        ],
+        "compute_ms": [
+          0.12185599654912949,
+          0.1228799968957901,
+          0.12083200365304947,
+          0.12185599654912949
+        ],
+        "between_compute_ms": [
+          81.64659118652344,
+          80.37478637695312,
+          78.89202880859375
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      },
+      {
+        "wall_ms": 327.5992489652708,
+        "read_ms": [
+          80.14703204389662,
+          80.85155102889985,
+          80.66059206612408,
+          79.88783996552229
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.013564946129918098,
+          0.013481942005455494
+        ],
+        "first_compute_ms": 83.74578857421875,
+        "first_disk_backed_compute_ms": 83.74578857421875,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.5147199630737305,
+          3.547775983810425,
+          3.5458240509033203,
+          3.542623996734619
+        ],
+        "compute_ms": [
+          0.12185599654912949,
+          0.12185599654912949,
+          0.12185599654912949,
+          0.12185599654912949
+        ],
+        "between_compute_ms": [
+          81.23187255859375,
+          81.47148895263672,
+          80.63078308105469
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      },
+      {
+        "wall_ms": 326.0276750661433,
+        "read_ms": [
+          80.91886795591563,
+          80.81491594202816,
+          79.60675202775747,
+          79.13625799119473
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.014947028830647469,
+          0.006570015102624893
+        ],
+        "first_compute_ms": 84.51993560791016,
+        "first_disk_backed_compute_ms": 84.51993560791016,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.5121281147003174,
+          3.516256093978882,
+          3.5107200145721436,
+          3.5428481101989746
+        ],
+        "compute_ms": [
+          0.12185599654912949,
+          0.1228799968957901,
+          0.12083200365304947,
+          0.12185599654912949
+        ],
+        "between_compute_ms": [
+          81.44691467285156,
+          80.02252960205078,
+          79.51667022705078
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      }
+    ],
+    "input_source": "captured-mixtral",
+    "input_capture_sha256": "8bb6205c7c4130f09b23da7e91b395f2157160a04467845c27efdaefd760f9aa",
+    "fit_requests": 10,
+    "matched_tokens": 34
+  },
+  "actual_L15_E3_native-whole": {
+    "schema": "micro-expert-delivery-v1",
+    "mode": "native-whole",
+    "dtype": "float16",
+    "staging": "pinned-direct",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "torch_version": "2.5.1+cu124",
+    "tokens": 8,
+    "seed": 71,
+    "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+    "packed_sha256": "85efbe17e46c48d31a584c949121ab071328b15a1cf723929693c77f8fcc6d43",
+    "tiles": 4,
+    "warmup": 1,
+    "resident_tiles": 0,
+    "payload_bytes": 352321536,
+    "explicit_host_buffers_bytes": 352325631,
+    "explicit_device_weight_buffers_bytes": 352321536,
+    "host_budget_bytes": 402653184,
+    "gpu_budget_bytes": 402653184,
+    "direct_io_requested": true,
+    "effective_read_requests": 1,
+    "disk_read_bytes": 352321536,
+    "h2d_bytes": 352321536,
+    "atol": 0.002,
+    "rtol": 0.02,
+    "max_abs_error": 0.0,
+    "trials": [
+      {
+        "wall_ms": 328.7207819521427,
+        "read_ms": [
+          314.3148779636249
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 328.4101257324219,
+        "first_disk_backed_compute_ms": 328.4101257324219,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.966464042663574
+        ],
+        "compute_ms": [
+          0.2815999984741211
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      },
+      {
+        "wall_ms": 331.7252359120175,
+        "read_ms": [
+          317.3430210445076
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 331.4124755859375,
+        "first_disk_backed_compute_ms": 331.4124755859375,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.954239845275879
+        ],
+        "compute_ms": [
+          0.2815999984741211
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      },
+      {
+        "wall_ms": 329.33263503946364,
+        "read_ms": [
+          314.93944104295224
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 329.01324462890625,
+        "first_disk_backed_compute_ms": 329.01324462890625,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.958047866821289
+        ],
+        "compute_ms": [
+          0.2836480140686035
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      },
+      {
+        "wall_ms": 330.39761998225003,
+        "read_ms": [
+          315.8893040381372
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 330.0792236328125,
+        "first_disk_backed_compute_ms": 330.0792236328125,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.991935729980469
+        ],
+        "compute_ms": [
+          0.2815999984741211
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      },
+      {
+        "wall_ms": 330.12942993082106,
+        "read_ms": [
+          315.5435670632869
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [],
+        "first_compute_ms": 329.81402587890625,
+        "first_disk_backed_compute_ms": 329.81402587890625,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          13.991935729980469
+        ],
+        "compute_ms": [
+          0.2836480140686035
+        ],
+        "between_compute_ms": [],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 361988096
+      }
+    ],
+    "input_source": "captured-mixtral",
+    "input_capture_sha256": "8bb6205c7c4130f09b23da7e91b395f2157160a04467845c27efdaefd760f9aa",
+    "fit_requests": 10,
+    "matched_tokens": 11
+  },
+  "actual_L15_E3_pipeline": {
+    "schema": "micro-expert-delivery-v1",
+    "mode": "pipeline",
+    "dtype": "float16",
+    "staging": "pinned-direct",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "torch_version": "2.5.1+cu124",
+    "tokens": 8,
+    "seed": 71,
+    "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+    "packed_sha256": "85efbe17e46c48d31a584c949121ab071328b15a1cf723929693c77f8fcc6d43",
+    "tiles": 4,
+    "warmup": 1,
+    "resident_tiles": 0,
+    "payload_bytes": 352321536,
+    "explicit_host_buffers_bytes": 176168958,
+    "explicit_device_weight_buffers_bytes": 176160768,
+    "host_budget_bytes": 402653184,
+    "gpu_budget_bytes": 402653184,
+    "direct_io_requested": true,
+    "effective_read_requests": 4,
+    "disk_read_bytes": 352321536,
+    "h2d_bytes": 352321536,
+    "atol": 0.002,
+    "rtol": 0.02,
+    "max_abs_error": 0.005859375,
+    "trials": [
+      {
+        "wall_ms": 326.51204196736217,
+        "read_ms": [
+          79.4724760344252,
+          79.62767395656556,
+          80.98428091034293,
+          79.76590096950531
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.022240099497139454,
+          0.0110589899122715
+        ],
+        "first_compute_ms": 83.23788452148438,
+        "first_disk_backed_compute_ms": 83.23788452148438,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.548736095428467,
+          3.5536320209503174,
+          3.5190720558166504,
+          3.552288055419922
+        ],
+        "compute_ms": [
+          0.12390399724245071,
+          0.12390399724245071,
+          0.1228799968957901,
+          0.1228799968957901
+        ],
+        "between_compute_ms": [
+          80.64205169677734,
+          81.82681274414062,
+          80.28467559814453
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      },
+      {
+        "wall_ms": 328.21066793985665,
+        "read_ms": [
+          79.92987299803644,
+          79.51803703326732,
+          81.66798891033977,
+          80.36576793529093
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.018276972696185112,
+          0.018296996131539345
+        ],
+        "first_compute_ms": 83.67001342773438,
+        "first_disk_backed_compute_ms": 83.67001342773438,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.5552639961242676,
+          3.5499839782714844,
+          3.5432000160217285,
+          3.5464000701904297
+        ],
+        "compute_ms": [
+          0.12390399724245071,
+          0.12185599654912949,
+          0.12185599654912949,
+          0.12390399724245071
+        ],
+        "between_compute_ms": [
+          80.33382415771484,
+          82.53030395507812,
+          81.1509780883789
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      },
+      {
+        "wall_ms": 325.9962749434635,
+        "read_ms": [
+          79.2300789617002,
+          79.53119603917003,
+          81.22243406251073,
+          80.33209899440408
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.008638948202133179,
+          0.015318975783884525
+        ],
+        "first_compute_ms": 82.85183715820312,
+        "first_disk_backed_compute_ms": 82.85183715820312,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.522336006164551,
+          3.5253119468688965,
+          3.5399680137634277,
+          3.5505599975585938
+        ],
+        "compute_ms": [
+          0.1228799968957901,
+          0.1228799968957901,
+          0.1228799968957901,
+          0.12390399724245071
+        ],
+        "between_compute_ms": [
+          79.86892700195312,
+          81.59232330322266,
+          81.15711975097656
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      },
+      {
+        "wall_ms": 329.30989004671574,
+        "read_ms": [
+          80.42323205154389,
+          80.45029500499368,
+          81.50475798174739,
+          80.33618493936956
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.016234000213444233,
+          0.014716992154717445
+        ],
+        "first_compute_ms": 84.14310455322266,
+        "first_disk_backed_compute_ms": 84.14310455322266,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.546463966369629,
+          3.545919895172119,
+          3.5195200443267822,
+          3.538815975189209
+        ],
+        "compute_ms": [
+          0.12185599654912949,
+          0.1228799968957901,
+          0.1228799968957901,
+          0.1228799968957901
+        ],
+        "between_compute_ms": [
+          81.29126739501953,
+          82.2446060180664,
+          81.10591888427734
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      },
+      {
+        "wall_ms": 327.93359307106584,
+        "read_ms": [
+          79.38058709260076,
+          80.42148500680923,
+          81.20526501443237,
+          80.6314341025427
+        ],
+        "staging_ms": [],
+        "slot_wait_ms": [
+          0.01761200837790966,
+          0.016820034943521023
+        ],
+        "first_compute_ms": 83.00646209716797,
+        "first_disk_backed_compute_ms": 83.00646209716797,
+        "resident_prefix_compute_ms": 0,
+        "copy_ms": [
+          3.5207040309906006,
+          3.560512065887451,
+          3.5531198978424072,
+          3.5323519706726074
+        ],
+        "compute_ms": [
+          0.12185599654912949,
+          0.1228799968957901,
+          0.1228799968957901,
+          0.1228799968957901
+        ],
+        "between_compute_ms": [
+          80.92467498779297,
+          82.1032943725586,
+          81.37420654296875
+        ],
+        "kernel_read_bytes": 352321536,
+        "cuda_peak_allocated_bytes": 185532416
+      }
+    ],
+    "input_source": "captured-mixtral",
+    "input_capture_sha256": "8bb6205c7c4130f09b23da7e91b395f2157160a04467845c27efdaefd760f9aa",
+    "fit_requests": 10,
+    "matched_tokens": 11
+  }
+}

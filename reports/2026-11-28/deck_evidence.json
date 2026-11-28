@@ -1,0 +1,276 @@
+{
+  "mixtral": {
+    "whole": 330.0326889147982,
+    "pipeline": 325.0404130667448,
+    "first_whole": 329.7228698730469,
+    "first_pipeline": 83.42733001708984
+  },
+  "geometry": [
+    {
+      "tiles": 2,
+      "trials": 7,
+      "wall_p50_ms": 329.2653770186007,
+      "wall_p95_ms": 330.7370049878955,
+      "first_compute_p50_ms": 166.22796630859375,
+      "read_p50_ms": 321.32267695851624,
+      "copy_p50_ms": 13.969055652618408,
+      "compute_p50_ms": 0.31539200246334076,
+      "disk_mib": 336.0,
+      "host_mib": 336.00781059265137,
+      "gpu_mib": 336.0,
+      "max_abs_error": 0.00098419189453125,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    },
+    {
+      "tiles": 4,
+      "trials": 7,
+      "wall_p50_ms": 324.3514969944954,
+      "wall_p95_ms": 326.3690050225705,
+      "first_compute_p50_ms": 83.04844665527344,
+      "read_p50_ms": 319.8671289719641,
+      "copy_p50_ms": 13.996671915054321,
+      "compute_p50_ms": 0.40755198895931244,
+      "disk_mib": 336.0,
+      "host_mib": 168.00781059265137,
+      "gpu_mib": 168.0,
+      "max_abs_error": 0.001953125,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    },
+    {
+      "tiles": 8,
+      "trials": 7,
+      "wall_p50_ms": 336.78335894364864,
+      "wall_p95_ms": 337.9728770814836,
+      "first_compute_p50_ms": 42.376190185546875,
+      "read_p50_ms": 329.8419218044728,
+      "copy_p50_ms": 14.264448046684265,
+      "compute_p50_ms": 0.5283840000629425,
+      "disk_mib": 336.0,
+      "host_mib": 84.00781059265137,
+      "gpu_mib": 84.0,
+      "max_abs_error": 0.0020751953125,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    },
+    {
+      "tiles": 16,
+      "trials": 7,
+      "wall_p50_ms": 365.81107892561704,
+      "wall_p95_ms": 370.8619379904121,
+      "first_compute_p50_ms": 21.67705535888672,
+      "read_p50_ms": 354.4018469983712,
+      "copy_p50_ms": 14.582015991210938,
+      "compute_p50_ms": 0.6901759952306747,
+      "disk_mib": 336.0,
+      "host_mib": 42.00781059265137,
+      "gpu_mib": 42.0,
+      "max_abs_error": 0.00180816650390625,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    }
+  ],
+  "partial": [
+    {
+      "resident_tiles": 0,
+      "trials": 7,
+      "wall_p50_ms": 337.23038900643587,
+      "wall_p95_ms": 338.8541820459068,
+      "first_compute_p50_ms": 42.33011245727539,
+      "read_p50_ms": 330.3381178993732,
+      "copy_p50_ms": 14.242112159729004,
+      "compute_p50_ms": 0.5232639983296394,
+      "disk_mib": 336.0,
+      "host_mib": 84.00781059265137,
+      "gpu_mib": 84.0,
+      "max_abs_error": 0.0020751953125,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    },
+    {
+      "resident_tiles": 1,
+      "trials": 7,
+      "wall_p50_ms": 295.5720139434561,
+      "wall_p95_ms": 296.1787519743666,
+      "first_compute_p50_ms": 0.011264000087976456,
+      "read_p50_ms": 288.9704409753904,
+      "copy_p50_ms": 12.47657585144043,
+      "compute_p50_ms": 0.4638720005750656,
+      "disk_mib": 294.0,
+      "host_mib": 84.00781059265137,
+      "gpu_mib": 126.0,
+      "max_abs_error": 0.0020751953125,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    },
+    {
+      "resident_tiles": 2,
+      "trials": 7,
+      "wall_p50_ms": 251.66099902708083,
+      "wall_p95_ms": 252.76508799288422,
+      "first_compute_p50_ms": 0.011264000087976456,
+      "read_p50_ms": 245.43418281245977,
+      "copy_p50_ms": 10.69376015663147,
+      "compute_p50_ms": 0.39526399970054626,
+      "disk_mib": 252.0,
+      "host_mib": 84.00781059265137,
+      "gpu_mib": 168.0,
+      "max_abs_error": 0.0020751953125,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    },
+    {
+      "resident_tiles": 4,
+      "trials": 7,
+      "wall_p50_ms": 169.69896689988673,
+      "wall_p95_ms": 170.68019299767911,
+      "first_compute_p50_ms": 0.011264000087976456,
+      "read_p50_ms": 164.1330230049789,
+      "copy_p50_ms": 7.130623936653137,
+      "compute_p50_ms": 0.26419200003147125,
+      "disk_mib": 168.0,
+      "host_mib": 84.00781059265137,
+      "gpu_mib": 252.0,
+      "max_abs_error": 0.0020751953125,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    },
+    {
+      "resident_tiles": 6,
+      "trials": 7,
+      "wall_p50_ms": 86.37595397885889,
+      "wall_p95_ms": 86.87299198936671,
+      "first_compute_p50_ms": 0.011264000087976456,
+      "read_p50_ms": 81.67859399691224,
+      "copy_p50_ms": 3.5710079669952393,
+      "compute_p50_ms": 0.13312000036239624,
+      "disk_mib": 84.0,
+      "host_mib": 84.00781059265137,
+      "gpu_mib": 336.0,
+      "max_abs_error": 0.0020751953125,
+      "source_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+      "kernel_read_bytes_verified_trials": 7
+    }
+  ],
+  "dac_probe": [
+    {
+      "label": "L0 · 原生",
+      "direct": false,
+      "ms": 1341.3930694805458
+    },
+    {
+      "label": "L0 · 直读",
+      "direct": true,
+      "ms": 331.1479364638217
+    },
+    {
+      "label": "L15 · 原生",
+      "direct": false,
+      "ms": 1341.0603104275651
+    },
+    {
+      "label": "L15 · 直读",
+      "direct": true,
+      "ms": 339.9515255005099
+    }
+  ],
+  "residency": [
+    {
+      "label": "整专家",
+      "mean": 87.38095238095238,
+      "p95": 100,
+      "whole": true
+    },
+    {
+      "label": "均匀分片",
+      "mean": 96.0,
+      "p95": 96,
+      "whole": false
+    },
+    {
+      "label": "逐层优化",
+      "mean": 90.16666666666667,
+      "p95": 102,
+      "whole": false
+    },
+    {
+      "label": "全路径优化",
+      "mean": 89.7797619047619,
+      "p95": 98,
+      "whole": false
+    }
+  ],
+  "dac_cache": [
+    {
+      "label": "L0 · 直读",
+      "direct": true,
+      "p95": 665.7282620435581,
+      "p50": 347.1194635494612
+    },
+    {
+      "label": "L0 · 原生",
+      "direct": false,
+      "p95": 2750.025053974241,
+      "p50": 1390.4806000064127
+    },
+    {
+      "label": "L15 · 原生",
+      "direct": false,
+      "p95": 2753.7178219063208,
+      "p50": 1380.1007250440307
+    },
+    {
+      "label": "L15 · 直读",
+      "direct": true,
+      "p95": 682.2699899785221,
+      "p50": 351.549711485859
+    }
+  ],
+  "physical": [
+    {
+      "label": "整专家",
+      "whole": true,
+      "mean": 828.7155671105211,
+      "p95": 1323.7063485430554
+    },
+    {
+      "label": "联合分片",
+      "whole": false,
+      "mean": 905.0504802917203,
+      "p95": 1237.6296000438742
+    },
+    {
+      "label": "均匀分片",
+      "whole": false,
+      "mean": 999.8310787132141,
+      "p95": 1003.3513709786348
+    }
+  ],
+  "fineweb": [
+    {
+      "label": "整专家静态",
+      "mean": 93.74479166666667,
+      "p95": 116,
+      "whole": true
+    },
+    {
+      "label": "整专家 LRU",
+      "mean": 87.8828125,
+      "p95": 112,
+      "whole": true
+    },
+    {
+      "label": "联合分片",
+      "mean": 94.759765625,
+      "p95": 99,
+      "whole": false
+    },
+    {
+      "label": "均匀分片",
+      "mean": 96.0,
+      "p95": 96,
+      "whole": false
+    }
+  ]
+}

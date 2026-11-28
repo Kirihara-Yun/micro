@@ -1,0 +1,290 @@
+{
+  "L0_E0": {
+    "schema": "micro-dac-pinned-store-v1",
+    "dac_revision": "02cc4f6279f662ccf27e67eaee7961267d5b5ac0",
+    "store_source_sha256": "7eae06c17d34b5c141885e8663d16d8e44031e0aee4d78aa00ee4561923baaa2",
+    "weight_sha256": "1df67dd590e6d5ce1864e2574c3bd5b35fd5b2aadecae9089e768804db0ba0d9",
+    "layer": 0,
+    "expert": 0,
+    "dtype": "float16",
+    "tokens": 1,
+    "payload_bytes": 352321536,
+    "seed": 71,
+    "bitwise_same_output": true,
+    "trials": [
+      {
+        "round": 1,
+        "method": "pinned_direct",
+        "host_load_ms": 318.88261903077364,
+        "complete_ms": 333.31260399427265,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 1,
+        "method": "dac_native",
+        "host_load_ms": 1336.8442100472748,
+        "complete_ms": 1351.3111470965669,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 2,
+        "method": "dac_native",
+        "host_load_ms": 1314.305610023439,
+        "complete_ms": 1328.6431359592825,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 2,
+        "method": "pinned_direct",
+        "host_load_ms": 316.66776293423027,
+        "complete_ms": 331.07288694009185,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 3,
+        "method": "pinned_direct",
+        "host_load_ms": 318.2219610316679,
+        "complete_ms": 332.6438310323283,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 3,
+        "method": "dac_native",
+        "host_load_ms": 1335.2558619808406,
+        "complete_ms": 1349.6676710201427,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 4,
+        "method": "pinned_direct",
+        "host_load_ms": 315.88321609888226,
+        "complete_ms": 330.28301398735493,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 4,
+        "method": "dac_native",
+        "host_load_ms": 1321.139191975817,
+        "complete_ms": 1335.5063669150695,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 5,
+        "method": "dac_native",
+        "host_load_ms": 1323.3073259470984,
+        "complete_ms": 1337.692286935635,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 5,
+        "method": "pinned_direct",
+        "host_load_ms": 316.5411700028926,
+        "complete_ms": 330.9352940414101,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 6,
+        "method": "pinned_direct",
+        "host_load_ms": 318.1296580005437,
+        "complete_ms": 332.5504829408601,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 6,
+        "method": "dac_native",
+        "host_load_ms": 1358.598874998279,
+        "complete_ms": 1372.9669470340014,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 7,
+        "method": "pinned_direct",
+        "host_load_ms": 315.38888497743756,
+        "complete_ms": 329.7785819740966,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 7,
+        "method": "dac_native",
+        "host_load_ms": 1330.7203579461202,
+        "complete_ms": 1345.0938520254567,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 8,
+        "method": "pinned_direct",
+        "host_load_ms": 316.829765914008,
+        "complete_ms": 331.2229859875515,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 8,
+        "method": "dac_native",
+        "host_load_ms": 1319.943669019267,
+        "complete_ms": 1334.2862880090252,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      }
+    ],
+    "scope": "single-expert API replay; no resident cache or end-to-end model"
+  },
+  "L15_E3": {
+    "schema": "micro-dac-pinned-store-v1",
+    "dac_revision": "02cc4f6279f662ccf27e67eaee7961267d5b5ac0",
+    "store_source_sha256": "7eae06c17d34b5c141885e8663d16d8e44031e0aee4d78aa00ee4561923baaa2",
+    "weight_sha256": "2e72c991acbadb8f82bd4488f690950019bebd656e5ad553d716c4120a0851f7",
+    "layer": 15,
+    "expert": 3,
+    "dtype": "float16",
+    "tokens": 1,
+    "payload_bytes": 352321536,
+    "seed": 71,
+    "bitwise_same_output": true,
+    "trials": [
+      {
+        "round": 1,
+        "method": "pinned_direct",
+        "host_load_ms": 323.6804560292512,
+        "complete_ms": 338.09902099892497,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 1,
+        "method": "dac_native",
+        "host_load_ms": 1348.300765035674,
+        "complete_ms": 1362.9638260463253,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 2,
+        "method": "dac_native",
+        "host_load_ms": 1335.716773988679,
+        "complete_ms": 1350.031296024099,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 2,
+        "method": "pinned_direct",
+        "host_load_ms": 325.34698804374784,
+        "complete_ms": 339.7400899557397,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 3,
+        "method": "pinned_direct",
+        "host_load_ms": 327.13622704613954,
+        "complete_ms": 341.53861505910754,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 3,
+        "method": "dac_native",
+        "host_load_ms": 1320.253243087791,
+        "complete_ms": 1334.6653090557083,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 4,
+        "method": "pinned_direct",
+        "host_load_ms": 324.824208044447,
+        "complete_ms": 339.20536504592746,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 4,
+        "method": "dac_native",
+        "host_load_ms": 1327.041936921887,
+        "complete_ms": 1341.3852299563587,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 5,
+        "method": "dac_native",
+        "host_load_ms": 1320.7092119846493,
+        "complete_ms": 1335.0560480030254,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 5,
+        "method": "pinned_direct",
+        "host_load_ms": 324.97573702130467,
+        "complete_ms": 339.3609889317304,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 6,
+        "method": "pinned_direct",
+        "host_load_ms": 326.24845299869776,
+        "complete_ms": 340.62888904009014,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 6,
+        "method": "dac_native",
+        "host_load_ms": 1406.3599220244214,
+        "complete_ms": 1420.9940149448812,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 7,
+        "method": "pinned_direct",
+        "host_load_ms": 326.44180697388947,
+        "complete_ms": 340.8734370023012,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 7,
+        "method": "dac_native",
+        "host_load_ms": 1326.337574981153,
+        "complete_ms": 1340.7353908987716,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      },
+      {
+        "round": 8,
+        "method": "pinned_direct",
+        "host_load_ms": 325.7725910516456,
+        "complete_ms": 340.1629610452801,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352325631
+      },
+      {
+        "round": 8,
+        "method": "dac_native",
+        "host_load_ms": 1325.0719730276614,
+        "complete_ms": 1339.491066057235,
+        "kernel_read_bytes": 352321536,
+        "return_pinned_bytes": 352321536
+      }
+    ],
+    "scope": "single-expert API replay; no resident cache or end-to-end model"
+  }
+}
