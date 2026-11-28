@@ -9,6 +9,7 @@ function RGB([string]$h) { [Convert]::ToInt32($h.Substring(0,2),16)+256*[Convert
 $navy=RGB '163A62'; $ink=RGB '172B3D'; $muted=RGB '425B72'; $bg=RGB 'FFFFFF'
 $blue=RGB '2866A1'; $soft=RGB 'E8F1F8'; $line=RGB 'BBCAD8'; $white=RGB 'FFFFFF'
 $black=RGB '151515'; $red=RGB 'DE342D'; $amberText=RGB 'A67240'
+$paper=RGB 'F4F7F9'; $amberPale=RGB 'F6E8D5'; $gray=RGB 'E3E8EC'; $midBlue=RGB '8DAFD0'
 
 function Rect($s,$x,$y,$w,$h,$color) {
     $a=$s.Shapes.AddShape(1,$x,$y,$w,$h)
@@ -54,26 +55,34 @@ function Heading($s,$x,$y,$w,$text) { Txt $s $x $y $w 28 $text 18 $navy $true 2 
 function Band($s,[string]$value) {
     Txt $s 61 480 837 26 $value 16 $navy $true 2
 }
-function Node($s,$x,$y,$w,$h,$title,$body,[bool]$active=$false) {
-    Rect $s $x $y $w $h $(if($active){$blue}else{$soft})
-    Txt $s ($x+12) ($y+11) ($w-24) 29 $title 17 $(if($active){$white}else{$ink}) $true
-    if($body){Txt $s ($x+12) ($y+43) ($w-24) ($h-44) $body 13 $(if($active){$white}else{$muted})}
-}
 function Bar($s,$x,$y,$label,$value,$scale,$display,$color) {
     Txt $s $x ($y-1) 114 24 $label 14 $muted
     $w=$value*$scale
     if($w -gt 0){Rect $s ($x+116) $y $w 20 $color}
     Txt $s ($x+125+$w) ($y-2) 82 25 $display 15 $ink $true
 }
-function TileRow($s,$x,$y,[int]$kept,$caption) {
-    for($i=0;$i -lt 4;$i++){
-        Rect $s ($x+($i*67)) $y 59 38 $(if($i -lt $kept){$blue}else{$line})
-    }
-    Txt $s $x ($y+45) 257 28 $caption 14 $muted
+function Chip($s,$x,$y,$w,$h,$name,$fill=$soft,$color=$navy,[int]$size=14) {
+    Rect $s $x $y $w $h $fill
+    Txt $s ($x+2) ($y+[Math]::Max(1,($h-$size-3)/2)) ($w-4) ($size+8) $name $size $color $true 2
 }
-function Highlight($s,$x,$y,$value,$caption) {
-    Txt $s $x $y 260 65 $value 48 $navy $true 2
-    Txt $s ($x+1) ($y+67) 264 40 $caption 16 $muted $false 2
+function TileRow($s,$x,$y,[int]$kept,$prefix='T',[int]$w=42) {
+    for($i=0;$i -lt 4;$i++){
+        $held=$i -lt $kept
+        Chip $s ($x+($i*($w+4))) $y $w 26 ($prefix+($i+1)) $(if($held){$blue}else{$amberPale}) $(if($held){$white}else{$amberText}) 13
+    }
+}
+function PanelHeading($s,$x,$y,$w,$name) {
+    Heading $s $x $y $w $name
+    Segment $s $x ($y+30) ($x+$w) ($y+30) $line
+}
+function Matrix($s,$x,$y,$w,$h,$name,[bool]$column,[int]$highlight) {
+    Txt $s $x ($y-24) $w 23 $name 14 $navy $true 2
+    for($i=0;$i -lt 4;$i++){
+        $fill=if($i -eq $highlight){$blue}else{$soft}
+        $dx=if($column){$i*$w/4}else{0}; $dy=if($column){0}else{$i*$h/4}
+        $sw=if($column){$w/4-2}else{$w}; $sh=if($column){$h}else{$h/4-2}
+        Rect $s ($x+$dx) ($y+$dy) $sw $sh $fill
+    }
 }
 
 $data=Get-Content -LiteralPath $Evidence -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -90,7 +99,7 @@ $script:original=$deck.Slides.Count
 try {
     $s=Page 'Research Problem' '单卡 MoE 的权重交付' 'MoE 每层选出少数专家。显存装不下全部权重时，缺失数据必须先到达，token 才能继续向前。研究问题是如何在等预算下选择交付粒度与时机。' 'micro 组会研究进展  /  2026.11.28  /  固定权重、路由、输入与 GPU 驻留字节' '比较同模型的整专家与分片。单独记录完整输出、首批计算、实际磁盘字节与分片暂存。路径尾部是跨层合计。'
     Rect $s 61 154 511 289 (RGB 'F4F7F9')
-    Heading $s 75 165 480 '从专家路由到计算'
+    Heading $s 75 165 480 '同一 token 选择 E3 和 E7'
     Segment $s 75 196 558 196 $line
     Txt $s 80 213 126 24 '本层选中专家' 15 $navy $true
     for($i=0;$i -lt 8;$i++){
@@ -98,102 +107,277 @@ try {
         Rect $s $x 207 34 28 $(if($hit){$blue}else{$soft})
         Txt $s $x 212 34 21 ('E'+($i+1)) 14 $(if($hit){$white}else{$navy}) $true 2
     }
-    $tiers=@(@('GPU 显存','命中后直接执行'),@('CPU 主存','权重搬运到 GPU，或在 CPU 上执行'),@('存储','读取缺失权重，再交付给计算端'))
+    $tiers=@(@('GPU 显存',@('E3','E5'),'E3 已到位'),@('CPU 主存',@('E2','E6'),'E7 未驻留'),@('存储',@('E1','E4','E7','E8'),'读取 E7'))
     for($i=0;$i -lt 3;$i++){
         $y=253+55*$i; $row=$tiers[$i]
         Rect $s 76 $y 480 42 $white
         Rect $s 76 $y 5 42 $(if($i -eq 2){$blue}else{$line})
         Txt $s 88 ($y+10) 112 26 $row[0] 16 $navy $true
-        Txt $s 204 ($y+10) 343 26 $row[1] 15 $navy
+        for($j=0;$j -lt $row[1].Count;$j++){
+            $e=$row[1][$j]; $fill=if($e -eq 'E3'){$blue}elseif($e -eq 'E7'){$amberPale}else{$gray}
+            Chip $s (200+43*$j) ($y+8) 38 25 $e $fill $(if($e -eq 'E3'){$white}else{$navy})
+        }
+        Txt $s 398 ($y+11) 145 25 $row[2] 15 $navy $true
     }
-    Heading $s 594 165 301 '等预算下的两个问题'
-    Segment $s 595 196 892 196 $line
-    Rect $s 596 207 295 87 $soft
-    Txt $s 609 217 275 28 '交付粒度' 17 $navy $true
-    Txt $s 609 249 270 38 '保留部分权重能否减少缺失读取？' 15 $ink
-    Rect $s 596 310 295 87 (RGB 'F2F5F7')
-    Txt $s 609 320 275 27 '交付时机' 17 $navy $true
-    Txt $s 609 353 270 37 '提前就绪能否减少输出等待？' 15 $ink
+    PanelHeading $s 595 165 297 '两条分支何时就绪？'
+    Chip $s 602 215 53 31 'E3' $blue $white
+    Segment $s 658 231 699 231 $blue 1.7 $true
+    Chip $s 705 215 157 31 '显存中直接计算' $soft $navy
+    Chip $s 602 281 53 31 'E7' $amberPale $amberText
+    Segment $s 658 297 688 297 $amberText 1.7 $true
+    Chip $s 694 281 95 31 '读盘＋搬运' $amberPale $amberText
+    Segment $s 792 297 807 297 $blue 1.7 $true
+    Chip $s 813 281 49 31 '计算'
+    Segment $s 780 248 780 266 $line
+    Segment $s 780 266 876 266 $line
+    Segment $s 876 266 876 347 $muted 1.4 $true
+    Segment $s 836 314 836 346 $muted 1.5 $true
+    Chip $s 706 351 176 39 '按门控权重加和' $soft $navy 16
+    Txt $s 598 406 297 32 'E7 的交付决定两路何时会合。' 15 $navy $true 2
     Band $s '同时测量平均延迟、P95、真实读取字节和暂存，守住原模型输出。'
 
     $s=Page 'Importance' '容量缺口会成为逐 token 的等待' '一个常见的公开模型已经越过单卡容量。缺失代价跨解码层反复出现，并直接累加到请求尾部。' 'Mixtral-8×7B FP16 约 94 GB 参数  /  单卡 A100 PCIe 80 GB  /  DAC 原生专家文件' '94 GB 与 80 GB 是十进制的模型和设备标称容量，336 MiB 是本实验的精确单专家文件大小。还须给 KV cache 与运行时留空间。'
-    Highlight $s 57 205 '≈94 GB' 'Mixtral FP16 权重'
-    Highlight $s 351 205 '80 GB' '单张 A100 标称显存'
-    Highlight $s 645 205 '336 MiB' '一次整专家缺失的载荷'
-    Segment $s 57 360 902 360 $line
-    Txt $s 58 372 846 43 '如果频繁回到慢层，即使每层只缺一名专家，代价也会沿模型深度累积。' 17 $ink
+    PanelHeading $s 62 149 393 '权重规模与显存容量'
+    Txt $s 63 198 390 25 'Mixtral FP16 权重 约 94 GB' 16 $navy $true
+    Rect $s 63 228 382 29 $soft
+    Rect $s 388 228 57 29 $amberPale
+    Txt $s 63 282 390 25 'A100 标称显存 80 GB' 16 $navy $true
+    Rect $s 63 311 325 29 $blue
+    Segment $s 388 215 388 350 $muted
+    Txt $s 64 370 379 48 'KV cache 与暂存也占显存。' 15 $ink
+    PanelHeading $s 487 149 411 '一次缺失与跨层累积'
+    foreach($i in 0..2){
+        Chip $s (495+129*$i) 204 120 36 (@('W_gate','W_up','W_down')[$i]) $(if($i -eq 2){$midBlue}else{$soft}) $navy
+        Txt $s (495+129*$i) 246 120 24 '112 MiB' 14 $muted $false 2
+    }
+    Segment $s 496 272 872 272 $line
+    Txt $s 497 281 377 26 '一个 E7 专家合计 336 MiB' 16 $navy $true 2
+    foreach($i in 0..2){
+        $x=493+$i*136
+        Txt $s $x 329 118 22 (@('第 ℓ 层','第 ℓ+1 层','第 ℓ+2 层')[$i]) 14 $navy $true 2
+        Chip $s $x 355 80 30 '权重等待' $amberPale $amberText 13
+        Chip $s ($x+83) 355 30 30 '算' $blue $white 13
+        if($i -lt 2){Segment $s ($x+115) 370 ($x+131) 370 $blue 1.4 $true}
+    }
     Band $s '留给 KV cache、权重暂存和在途数据的空间也要纳入容量预算。'
 
     $s=Page 'Related Work' '请求、计算与驻留' '这三条路径作为实现来源和机制对照，各自在已核对的原生环境下复现。' 'Hwang et al. · ISCA 2024   /   Chen et al. · SOSP 2025   /   DAC 2027 工作仓' 'Pre-Gated 的提早时间来自模型结构。KTransformers 在主存上用 CPU 计算专家。MECC 处理跨层缓存替换。在统一模型和权重时才做数值消融。'
-    $related=@(
-        @('Pre-Gated MoE','提早发出请求','改写门控依赖，提前拿到专家 ID，再异步搬运。'),
-        @('KTransformers','选择在哪儿计算','CPU 专家核与 GPU 主干协作，用主存带宽换显存。'),
-        @('MECC · DAC 2027','决定整专家驻留','在 HBM、CPU 和存储之间安排放置、替换及预取。')
-    )
-    for($i=0;$i -lt $related.Count;$i++){
-        $y=176+74*$i; $row=$related[$i]
-        Rect $s 54 $y 852 64 $(if($i%2 -eq 0){$soft}else{$white})
-        Txt $s 70 ($y+17) 241 31 $row[0] 19 $ink $true
-        Txt $s 320 ($y+18) 174 30 $row[1] 16 $blue $true
-        Txt $s 497 ($y+17) 394 39 $row[2] 15 $muted
-    }
-    Band $s '相同 checkpoint 的机制消融，单独报告。'
+    PanelHeading $s 60 140 262 'Pre-Gated MoE'
+    PanelHeading $s 349 140 262 'KTransformers'
+    PanelHeading $s 638 140 262 'MECC · DAC 2027'
+    Segment $s 335 172 335 419 $line
+    Segment $s 624 172 624 419 $line
 
-    $s=Page 'Open Problems' '整专家交付受哪些约束？' '提前路由、异构执行和多级缓存各自有效。我们关心它们在同一条慢路径上还剩多少权重等待。' '原生 baseline 复现记录  /  SSD-LLaMA §4 已有对齐直读与 pinned 暂存' '右边是待测缺口。小 Switch 放得进 GPU。KTransformers 的主存热路径和当前强制物理读实验需分别看。'
-    Heading $s 57 183 395 '已有结果的适用条件'
-    Heading $s 518 183 382 '同预算下仍待回答'
-    Segment $s 475 180 475 411 $line
-    Txt $s 58 225 392 54 '提前给出 ID 后，所选权重仍要通过有限带宽。' 17 $ink
-    Txt $s 58 294 392 54 'CPU 专家核的收益依赖主存命中和硬件能力。' 17 $ink
-    Txt $s 58 362 392 54 '整专家替换只能保留或淘汰整份权重。' 17 $ink
-    Txt $s 519 225 378 54 '提前开算会拉低完整输出延迟吗？' 17 $blue $true
-    Txt $s 519 294 378 54 '少一份暂存能换来多少可用容量？' 17 $blue $true
-    Txt $s 519 362 378 54 '强整专家对照下，分片还能少读多少？' 17 $blue $true
-    Band $s '直读属于实现调优。研究主张需要同交付路径上的等预算增益。'
+    Chip $s 66 192 110 29 '当前块输入'
+    Segment $s 119 222 119 248 $blue 1.5 $true
+    Segment $s 177 207 199 207 $blue 1.5 $true
+    Chip $s 205 192 111 29 '下一块门控'
+    Chip $s 66 253 110 34 '当前块计算' $blue $white
+    Segment $s 260 222 260 248 $amberText 1.5 $true
+    Chip $s 205 253 111 34 '搬下一块 E7' $amberPale $amberText
+    Segment $s 121 288 121 307 $blue 1.5
+    Segment $s 121 307 260 307 $blue 1.5
+    Segment $s 260 288 260 325 $blue 1.5 $true
+    Chip $s 105 330 176 33 '下一块用 E7 计算'
+    Txt $s 61 385 258 27 '路由提前，权重搬运重叠' 14 $navy $true 2
+
+    Chip $s 410 192 141 29 '路由选出 E3、E7'
+    Segment $s 480 223 480 236 $blue 1.4
+    Segment $s 413 236 547 236 $blue 1.4
+    Segment $s 413 236 413 256 $blue 1.4 $true
+    Segment $s 547 236 547 256 $blue 1.4 $true
+    Chip $s 352 260 122 34 'GPU 算 E3' $blue $white
+    Chip $s 486 260 122 34 'CPU 算 E7' $amberPale $amberText
+    Segment $s 413 295 413 316 $blue 1.4
+    Segment $s 547 295 547 316 $amberText 1.4
+    Segment $s 413 316 547 316 $blue 1.4
+    Segment $s 480 316 480 330 $blue 1.4 $true
+    Chip $s 410 334 141 29 '在 GPU 合并结果'
+    Txt $s 350 385 260 27 '专家计算可留在主存侧' 14 $navy $true 2
+
+    Chip $s 640 196 78 28 '显存' $blue $white
+    Chip $s 640 250 78 28 '主存'
+    Chip $s 640 304 78 28 '存储' $amberPale $amberText
+    Chip $s 748 304 64 28 'E7' $amberPale $amberText
+    Chip $s 748 250 64 28 'E7'
+    Chip $s 748 196 64 28 'E7' $blue $white
+    Segment $s 780 302 780 280 $amberText 1.5 $true
+    Segment $s 780 248 780 226 $blue 1.5 $true
+    Txt $s 820 213 75 33 '提升' 13 $muted
+    Txt $s 820 268 75 33 '冷读' 13 $muted
+    Txt $s 639 385 260 27 '缓存放置和替换决定缺失' 14 $navy $true 2
+    Band $s '三个 baseline 分别定位提前知道、在哪计算，以及如何保留权重。'
+
+    $s=Page 'Open Problems' '整专家对照也受消费顺序影响' '一个 token 同时选中 E7 和 E3。显存只有两个槽，左槽是 LRU。以下是单层缓存示例。' '两槽 LRU 机制示意  /  相同选中专家与驻留预算  /  动态回放见 dynamic_residency.json' '这张只画显存缓存。所谓补载可能来自主存或存储。完整 DAC 缓存还包含 CPU 层。在线离线强化对照比较同轨迹的 HBM/专家命中先消费。'
+    PanelHeading $s 62 143 398 '按 E7 → E3 串行处理'
+    PanelHeading $s 500 143 398 '先消费已经命中的 E3'
+    foreach($panel in 0..1){
+        $x=if($panel -eq 0){62}else{500}
+        $states=if($panel -eq 0){@(@('E3','E5'),@('E5','E7'),@('E7','E3'))}else{@(@('E3','E5'),@('E5','E3'),@('E3','E7'))}
+        $steps=if($panel -eq 0){@('起始显存','补载 E7','再补载 E3')}else{@('起始显存','直接算 E3','补载 E7')}
+        $events=if($panel -eq 0){@('E3 将先被逐出','逐出 E3','E3 成了新缺失')}else{@('E3 仍在显存','E3 变为最近使用','逐出 E5')}
+        for($j=0;$j -lt 3;$j++){
+            $y=192+$j*69
+            Rect $s $x $y 398 44 $paper
+            Txt $s ($x+9) ($y+13) 93 22 $steps[$j] 14 $navy $true
+            foreach($k in 0..1){
+                $id=$states[$j][$k]; $fill=if($id -eq 'E3'){$blue}elseif($id -eq 'E7'){$amberPale}else{$gray}
+                Chip $s ($x+105+$k*51) ($y+8) 47 28 $id $fill $(if($id -eq 'E3'){$white}else{$navy})
+            }
+            Txt $s ($x+213) ($y+13) 177 22 $events[$j] 14 $muted
+            if($j -lt 2){Segment $s ($x+153) ($y+45) ($x+153) ($y+64) $line 1.5 $true}
+        }
+        Chip $s ($x+91) 407 216 31 $(if($panel -eq 0){'补载 2 个专家'}else{'补载 1 个专家'}) $(if($panel -eq 0){$amberPale}else{$soft}) $navy 16
+    }
+    Band $s '比较分片之前，整专家对照也要先消除同一 token 内的无效逐出。'
 
     $s=Page 'Motivation' '83 ms 就能开算，输出仍等到 325 ms' '真实 Mixtral 专家。整读与四分片各读取 336 MiB，使用同一 A100 和对齐 pinned 直读。' 'expert_delivery_summary.json  /  三名专家两轮  /  条长按实测时间' '深色代表计算开始之前，浅色代表后续直到结果完成。四分片把 GPU 权重暂存从 336 MiB 降到 168 MiB。'
-    $scale=1.67
+    $scale=1.78
+    PanelHeading $s 60 135 836 '同一时间轴上的首算与完成'
     foreach($i in 0..1){
         $first=if($i -eq 0){$data.mixtral.first_whole}else{$data.mixtral.first_pipeline}
         $done=if($i -eq 0){$data.mixtral.whole}else{$data.mixtral.pipeline}
-        $label=if($i -eq 0){'整专家'}else{'四分片'}; $y=222+$i*78
+        $label=if($i -eq 0){'整专家'}else{'四分片'}; $y=181+$i*63
         Txt $s 58 ($y+6) 120 27 $label 17 $ink $true
-        Rect $s 190 $y ($done*$scale) 31 $line
-        Rect $s 190 $y ($first*$scale) 31 $blue
-        Txt $s (201+$done*$scale) ($y+1) 136 28 ('完成 {0:F0} ms' -f $done) 16 $ink $true
-        Txt $s ([Math]::Max(191,190+$first*$scale-51)) ($y+35) 177 23 ('首算 {0:F0} ms' -f $first) 13 $muted
+        Rect $s 190 $y ($done*$scale) 23 $gray
+        Rect $s 190 $y ($first*$scale) 23 $midBlue
+        Segment $s (190+$first*$scale) ($y-4) (190+$first*$scale) ($y+27) $blue 1.7
+        Txt $s (197+$done*$scale) ($y+1) 139 26 ('完成 {0:F0} ms' -f $done) 15 $ink $true
+        Txt $s ([Math]::Min(715,190+$first*$scale-35)) ($y+29) 156 22 ('首算 {0:F0} ms' -f $first) 13 $muted
     }
+    PanelHeading $s 60 327 835 'GPU 权重暂存'
+    Txt $s 65 367 120 22 '整专家' 15 $navy $true
+    foreach($i in 0..3){Chip $s (190+71*$i) 363 66 27 ('T'+($i+1)) $soft $navy 13}
+    Txt $s 480 367 100 25 '336 MiB' 15 $navy $true
+    Txt $s 65 410 120 24 '四分片' 15 $navy $true
+    Chip $s 190 406 66 27 '槽 A' $blue $white 13
+    Chip $s 261 406 66 27 '槽 B' $blue $white 13
+    Txt $s 337 410 95 24 '168 MiB' 15 $navy $true
+    Txt $s 586 365 306 66 '两槽轮换，四片都要到齐，才能合出最终结果。' 16 $navy $true
     Band $s '首算等待降到约四分之一，完整输出只快约 1.5%。少读是另一条待证路径。'
 
-    $s=Page 'Insight' '把请求的就绪与激活的依赖分开' '两阶段 FFN 的路由器读取同一层输入 x。两组所选块都能在阶段一开算前确定。' '固定 x 下两个路由器精确地给出 ID   /   激活顺序由模型结构决定' '上排是权重请求，下排是激活计算。两个请求可提前发。阶段二仍等阶段一与通道交换。覆盖上界受第一阶段计算时间与在途字节约束。'
-    Txt $s 58 205 125 26 '权重路径' 15 $blue $true
-    Txt $s 58 318 125 26 '激活路径' 15 $ink $true
-    Node $s 185 193 124 72 '输入 x' ''
-    Node $s 367 193 188 72 '阶段一选块' '路由器一读取 x' $true
-    Node $s 650 193 197 72 '阶段二选块' '路由器二读取 x' $true
-    Segment $s 309 231 359 231 $blue 2 $true
-    Segment $s 309 209 328 170 $blue 1.7
-    Segment $s 328 170 749 170 $blue 1.7
-    Segment $s 749 170 749 187 $blue 1.7 $true
-    Node $s 185 308 150 74 '共享投影' ''
-    Node $s 367 308 188 74 '第一阶段乘法' ''
-    Node $s 575 308 71 74 '交换' ''
-    Node $s 670 308 177 74 '第二阶段乘法' ''
-    Segment $s 336 345 359 345 $muted 2 $true
-    Segment $s 555 345 571 345 $muted 2 $true
-    Segment $s 646 345 666 345 $muted 2 $true
-    Segment $s 463 266 463 301 $blue 2 $true
-    Segment $s 751 266 751 301 $blue 2 $true
-    Band $s '同时知道两个请求后，还要测量前一阶段能覆盖多少交付等待。'
+    $s=Page 'Insight' '两个请求同时知道，激活仍逐阶段流动' '两阶段 FFN 的两个路由器读取同一个 x。下方放大两个分组，展示跨组交换如何重组第二阶段的输入。' '条件块原型示意  /  实际为 8 组，每组 48 通道  /  model.py' '上方的两个阶段都从 x 计算候选 ID，不依赖 a 或 b。实际交换把组 g 的第 j 个子块放入第二阶段第 j 组。图中 2×2 是缩小后的同一置换。'
+    Txt $s 66 149 130 25 '权重请求' 15 $navy $true
+    Chip $s 178 143 84 30 '输入 x'
+    Segment $s 263 158 299 158 $blue 1.5 $true
+    Chip $s 305 143 133 30 '路由器一选块' $blue $white
+    Segment $s 222 141 222 119 $blue 1.4
+    Segment $s 222 119 671 119 $blue 1.4
+    Segment $s 671 119 671 139 $blue 1.4 $true
+    Chip $s 605 143 133 30 '路由器二选块' $blue $white
+    Segment $s 371 175 371 204 $blue 1.4 $true
+    Segment $s 671 175 671 204 $blue 1.4 $true
+    Chip $s 275 209 193 29 '阶段一块已选定'
+    Chip $s 575 209 193 29 '阶段二块已选定'
+    Segment $s 371 239 371 244 $blue
+    Segment $s 61 244 371 244 $blue
+    Segment $s 61 244 61 403 $blue
+    Segment $s 61 315 73 315 $blue 1.2 $true
+    Segment $s 61 403 73 403 $blue 1.2 $true
+    Segment $s 770 223 907 223 $blue
+    Segment $s 907 223 907 403 $blue
+    Segment $s 907 315 895 315 $blue 1.2 $true
+    Segment $s 907 403 895 403 $blue 1.2 $true
+    Txt $s 62 252 232 28 '阶段一输出' 16 $navy $true
+    Txt $s 750 252 143 28 '阶段二输入' 16 $navy $true 2
+    Txt $s 410 250 145 25 '固定通道置换' 15 $navy $true 2
+    $rY=@(284,319,371,406)
+    $left=@('a₀','a₁','b₀','b₁'); $right=@('a₀','b₀','a₁','b₁'); $dest=@(0,2,1,3)
+    foreach($i in 0..3){
+        $yc=$rY[$i]+13; $yd=$rY[$dest[$i]]+13; $c=if($i -lt 2){$blue}else{$amberText}
+        Segment $s 394 $yc 564 $yd $c 1.6 $true
+        Chip $s 326 $rY[$i] 60 26 $left[$i] $(if($i -lt 2){$soft}else{$amberPale}) $c 16
+        Chip $s 575 $rY[$i] 60 26 $right[$i] $(if($i%2 -eq 0){$soft}else{$amberPale}) $(if($i%2 -eq 0){$blue}else{$amberText}) 16
+    }
+    Chip $s 71 197 139 29 '共享输入投影'
+    Segment $s 219 175 219 211 $muted 1.4
+    Segment $s 219 211 213 211 $muted 1.4 $true
+    Segment $s 139 227 139 248 $muted 1.4 $true
+    Chip $s 76 298 145 35 '第 1 组块乘' $soft $navy
+    Chip $s 76 385 145 35 '第 2 组块乘' $amberPale $amberText
+    foreach($i in 0..1){
+        $base=if($i -eq 0){284}else{371}; $center=$base+31
+        Segment $s 222 $center 316 $center $line 1.5 $true
+        Segment $s 638 $center 741 $center $line 1.5 $true
+        Chip $s 748 ($base+14) 144 35 ('第 '+($i+1)+' 组块乘') $soft $navy
+    }
+    Band $s '两个阶段都可提前取权重。阶段二执行前，还要等交换后的激活。'
 
-    $s=Page '机制设计' '精确路由不变，按需交付可计算的权重' '在真实 Mixtral 上用 SwiGLU 的中间通道做分片。同一专家的各片输出求和，保留原路由和权重。' 'FP16 权重，分片和在 FP32 累加  /  数值按参考容差检查' '蓝块代表驻留，灰块代表要读。实际整专家策略会把另一个专家完整留下。图中一行只展示一个要用的专家。策略之间比较全局驻留字节与同一暂存上限。'
-    Heading $s 57 191 360 '按整专家放置'
-    Heading $s 503 191 360 '允许部分常驻'
-    TileRow $s 58 238 0 '这一专家缺失，读取四片'
-    TileRow $s 504 238 2 '两片已驻留，读取其余两片'
-    TileRow $s 58 326 4 '容量用来完整保留其他专家'
-    TileRow $s 504 326 2 '同样的容量分配给更多专家'
-    Band $s '同计算、同字节预算，改变的是把哪些字节留在快层。'
+    $s=Page 'Design I' '沿中间通道切开专家，再按片打包' '以 Mixtral 的一个专家 E7 为例。将 14,336 个中间通道分成四组，T3 同时取三个矩阵中对应的部分。' 'Mixtral FP16  /  d = 4096，m = 14336  /  scripts/probe_expert_delivery.py' 'W_gate 与 W_up 沿行切，W_down 沿列切。每片含 3,584 个中间通道，约 84 MiB，大小是精确的二进制 MiB。逐片下投影直接输出隐藏维度 d，FP32 累加，同精度的整专家按容差比较。'
+    PanelHeading $s 61 140 427 '(a) 切同一组中间通道'
+    PanelHeading $s 515 140 385 '(b) 按计算单元组织文件'
+    Matrix $s 80 208 105 123 'W_gate [m, d]' $false 2
+    Matrix $s 216 208 105 123 'W_up [m, d]' $false 2
+    Matrix $s 352 208 105 123 'W_down [d, m]' $true 2
+    Txt $s 82 342 238 28 '各取 T3 对应的 3,584 行' 14 $navy $true 2
+    Txt $s 347 342 115 29 '取对应列' 14 $navy $true 2
+    foreach($i in 0..3){
+        $active=$i -eq 2
+        Chip $s (518+$i*94) 204 85 35 ('T'+($i+1)) $(if($active){$blue}else{$soft}) $(if($active){$white}else{$navy}) 16
+    }
+    Segment $s 705 240 550 270 $blue 1.3
+    Segment $s 791 240 865 270 $blue 1.3
+    foreach($i in 0..2){Chip $s (550+$i*107) 271 103 37 (@('gate₃','up₃','down₃')[$i]) $soft $navy 16}
+    Txt $s 551 319 313 29 '三段相邻，一次 84 MiB 对齐读取' 15 $navy $true 2
+    Chip $s 520 369 44 26 'x' $paper $navy 13
+    Segment $s 565 382 585 382 $muted 1.3 $true
+    Chip $s 590 369 100 26 'SiLU(g₃) × u₃' $soft $navy 13
+    Segment $s 691 382 711 382 $muted 1.3 $true
+    Chip $s 716 369 65 26 'down₃' $soft $navy 13
+    Segment $s 782 382 802 382 $muted 1.3 $true
+    Chip $s 807 369 86 26 '贡献 y₃' $blue $white 13
+    Txt $s 530 409 359 26 '四个 d 维贡献在 FP32 中加和' 14 $navy $true 2
+    Band $s '每片带齐自己的 gate、up 和 down 权重，读到后就能计算一项输出贡献。'
+
+    $s=Page 'Design II' '同样四片容量，决定哪些片留在显存' '仅展开 E3 和 E7。每种放置总共驻留四片，其他被选专家在两组中保持一致。' '机制示意  /  1 片为 84 MiB  /  实测另见 16 层回放' '在两种策略中都以固定预算对比。左边是 E3 全常驻右边各留两片。一次选择 E3、另一次选择 E7，其余专家不变。读量被均摊不能保证平均更低。'
+    PanelHeading $s 62 143 401 '(a) 完整保留 E3'
+    PanelHeading $s 498 143 401 '(b) E3 和 E7 各保留两片'
+    foreach($panel in 0..1){
+        $x=if($panel -eq 0){62}else{498}
+        $kept=if($panel -eq 0){@(4,0)}else{@(2,2)}
+        for($i=0;$i -lt 2;$i++){
+            $y=193+$i*60
+            Txt $s ($x+4) ($y+5) 38 22 (@('E3','E7')[$i]) 15 $navy $true
+            TileRow $s ($x+45) $y $kept[$i] 'T' 40
+            Txt $s ($x+224) ($y+5) 172 26 ('选中时补读 {0} 片' -f (4-$kept[$i])) 16 $navy $true
+        }
+        Segment $s $x 310 ($x+400) 310 $line
+        Txt $s ($x+5) 325 380 29 '逐次请求的读量' 15 $navy $true 2
+        foreach($i in 0..1){
+            $y=362+$i*36; $miss=4-$kept[$i]
+            Txt $s ($x+30) $y 109 24 (@('选中 E3','选中 E7')[$i]) 14 $muted
+            if($miss -gt 0){Rect $s ($x+140) ($y+2) (46*$miss) 16 $amberPale}
+            Txt $s ($x+147+46*$miss) $y 52 24 ([string]$miss+' 片') 14 $amberText $true
+        }
+    }
+    Chip $s 62 440 77 23 '已驻留' $blue $white 12
+    Chip $s 147 440 77 23 '需读取' $amberPale $amberText 12
+    Band $s '示例中最大缺失由四片降为两片，同时 E3 从全命中变为读两片。'
+
+    $s=Page 'Design III' '双缓冲让读、搬、算逐片推进' '每片 84 MiB，主存 pinned 缓冲和 GPU 暂存各用两个槽。下图按事件先后排列，横距不代表耗时。' '事件依赖示意  /  O_DIRECT → pinned host → PCIe → GPU  /  scripts/probe_expert_delivery.py' '主机同步读到自己的槽。传输流等待该 GPU 槽上一片的计算完成，发起 H2D 后记录 ready。计算流等待 ready 后执行；主机槽到 ready 才能再次读入。四片末尾加和。'
+    PanelHeading $s 64 138 830 'E7 的四片交付与槽位复用'
+    $lanes=@(@('存储 → 主机',198),@('主机 → GPU',258),@('GPU 计算',318))
+    foreach($lane in $lanes){
+        Txt $s 64 ($lane[1]+6) 140 25 $lane[0] 15 $navy $true
+        Segment $s 196 ($lane[1]+14) 882 ($lane[1]+14) $line
+    }
+    for($i=0;$i -lt 4;$i++){
+        $base=200+143*$i; $n=$i+1; $slot=if($i%2 -eq 0){'A'}else{'B'}
+        Chip $s $base 198 94 28 ("读 T$n · $slot") $amberPale $amberText 13
+        Segment $s ($base+78) 229 ($base+104) 255 $muted 1.3 $true
+        Chip $s ($base+80) 258 89 28 ("搬 T$n · $slot") $soft $navy 13
+        Segment $s ($base+145) 289 ($base+169) 315 $blue 1.3 $true
+        Chip $s ($base+150) 318 74 28 ("算 T$n") $blue $white 13
+    }
+    Chip $s 63 384 91 28 '槽 A 复用' $paper $navy 13
+    Chip $s 164 381 108 34 'T1 搬完' $soft $navy 14
+    Segment $s 274 398 302 398 $muted 1.4 $true
+    Chip $s 310 381 209 34 '才可把 T3 读入主机槽 A' $amberPale $amberText 14
+    Chip $s 164 425 108 32 'T1 算完' $soft $navy 14
+    Segment $s 274 440 302 440 $muted 1.4 $true
+    Chip $s 310 425 209 32 '才可把 T3 搬入 GPU 槽 A' $soft $navy 14
+    Chip $s 644 393 254 41 '四个贡献到齐 → 完整输出' $paper $navy 16
+    Band $s '主机槽等搬完再覆盖，GPU 槽等算完再覆盖。两个事件分别保护两份数据。'
 
     if($data.physical16){
         $s=Page '证据  /  实际 I/O' '尾部更低，平均耗时更高' '真实 Mixtral 16 层专家路径回放。两种运行顺序，各测同一组 64 个留出 token。' 'physical_tile_residency_16.json  /  10.5 GiB 常驻 + 168 MiB GPU 暂存  /  输出逐元素一致' '三组走同样交付器和片上计算，原始记录中每组内核读量可核算。这里展示跨层专家路径回放的时间。完整端到端测试另有一页。'
@@ -213,23 +397,49 @@ try {
     for($i=0;$i -lt $rows.Count;$i++){
         $r=$rows[$i]; Bar $s 58 (237+$i*48) $r.label $r.p95 2.55 ([string]$r.p95) $(if($r.whole){$line}else{$blue})
     }
-    Rect $s 562 190 340 207 $soft
-    Txt $s 580 205 305 48 '四种拆分，P95 差值' 20 $ink $true
-    Txt $s 580 263 301 53 '−3  /  +1  /  +1  /  −2' 26 $blue $true
-    Txt $s 580 322 305 64 '分片减整专家，静态结果随拆分而变。在线回放中，三个混合解都选择了整专家。' 15 $muted
+    if($data.placement_bounds){
+        Rect $s 562 181 339 255 $paper
+        Txt $s 575 192 312 26 '四种拆分的 P95 差值' 16 $navy $true 2
+        Txt $s 576 224 310 23 '分片 − 整专家，横线为 95% 区间' 13 $muted $false 2
+        $zero=773; $dx=29
+        Segment $s $zero 250 $zero 374 $muted 1
+        for($i=0;$i -lt $data.placement_bounds.Count;$i++){
+            $run=$data.placement_bounds[$i]; $y=257+30*$i
+            Txt $s 574 ($y-6) 91 21 $run.label 12 $muted
+            Segment $s ($zero+$dx*$run.p95.interval_95[0]) ($y+4) ($zero+$dx*$run.p95.interval_95[1]) ($y+4) $midBlue 1.8
+            Rect $s ($zero+$dx*$run.p95.observed-3.5) ($y+.5) 7 7 $blue
+        }
+        foreach($i in @(-3,0,2)){Txt $s ($zero+$dx*$i-9) 375 18 21 ([string]$i) 12 $muted $false 2}
+        Txt $s 573 405 316 20 '三个在线混合解也都选择整专家。' 13 $navy $true 2
+    }
     Band $s '跨层整专家解释大部分 P95 降幅，分片还必须证明真实的尾部收益。'
 
     if($data.e2e){
         $s=Page 'DAC 调优' '对齐直读缩短冷缺失等待' '完整 Mixtral 32 层、同一 DAC 缓存策略、同一 FP16 权重。8-token 提示，随后做 4 步增量解码。' 'mixtral_native_vs_direct_e2e.json  /  单请求先导  /  TTFT 排除模型装载' '两组保留原生缓存策略，均同步发起缺失读取。强制经过磁盘。五个 token 和逐次 logits 的哈希一致。'
-        Heading $s 57 193 381 '首 token 时间（秒）'
-        Heading $s 503 193 400 '增量解码中位数（秒）'
+        $cols=@(161,289,426,585,745)
+        $path=@('磁盘文件','字节缓冲','CPU 张量副本','pinned 权重','显存')
+        Txt $s 62 152 90 26 'DAC 原生' 15 $navy $true
+        Txt $s 62 203 90 26 '对齐直读' 15 $navy $true
+        for($i=0;$i -lt $cols.Count;$i++){
+            $x=$cols[$i]; $mid=$i -in @(1,2)
+            Chip $s $x 147 109 31 $path[$i] $(if($mid){$amberPale}else{$soft}) $(if($mid){$amberText}else{$navy}) 14
+            if($i -lt 4){Segment $s ($x+110) 163 ($cols[$i+1]-4) 163 $muted 1.4 $true}
+        }
+        Chip $s 161 198 109 31 '磁盘文件'
+        Segment $s 272 214 581 214 $blue 1.5 $true
+        Txt $s 300 188 257 25 'O_DIRECT 直接填入' 14 $blue $true 2
+        Chip $s 585 198 109 31 'pinned 权重' $blue $white
+        Segment $s 696 214 740 214 $blue 1.5 $true
+        Chip $s 745 198 109 31 '显存'
+        PanelHeading $s 59 261 381 '首 token 时间（秒）'
+        PanelHeading $s 502 261 394 '增量解码中位数（秒）'
         for($i=0;$i -lt $data.e2e.Count;$i++){
-            $r=$data.e2e[$i]; $c=if($r.whole){$line}else{$blue}; $y=241+$i*56
+            $r=$data.e2e[$i]; $c=if($r.whole){$line}else{$blue}; $y=307+$i*44
             $label=if($r.whole){'DAC 原生'}else{'对齐直读'}
             Bar $s 58 $y $label $r.ttft .91 ('{0:F1}' -f $r.ttft) $c
             Bar $s 504 $y $label $r.decode_p50 4.9 ('{0:F1}' -f $r.decode_p50) $c
         }
-        Txt $s 59 365 836 30 '生成 token、逐步 logits 指纹、逐层缓存访问统计均相同。' 16 $ink
+        Txt $s 59 414 836 30 '生成 token、逐步 logits 指纹、逐层缓存访问统计均相同。' 15 $ink
         Band $s '这个结果支持部署调优，投稿主张还需独立于直接读优化。'
     }
 
@@ -250,14 +460,27 @@ try {
                 Rect $s ($current[0]-2.6) ($current[1]-2.6) 5.2 5.2 $spec[2]
                 $last=$current
             }
-            $y=227+35*$i
-            Segment $s 632 $y 656 $y $spec[2] 3
-            Txt $s 667 ($y-11) 210 27 $spec[1] 15 $ink
+            $x=98+$i*168
+            Segment $s $x 429 ($x+22) 429 $spec[2] 2.6
+            Txt $s ($x+29) 421 135 23 $spec[1] 13 $ink
         }
         foreach($percent in @(0,25,50,75,100)){
             Txt $s (79+$percent*4.8) 393 45 25 "$percent%" 12 $muted $false 2
         }
-        Txt $s 633 334 260 63 '在 50% 前缀热页的文件上，混合读为 257 ms。' 16 $ink $true
+        PanelHeading $s 626 160 271 '50% 前缀热页的文件'
+        for($i=0;$i -lt 8;$i++){
+            Rect $s (631+33*$i) 209 29 21 $(if($i -lt 4){$midBlue}else{$amberPale})
+        }
+        Txt $s 632 239 119 22 '已驻留的窗' 13 $blue $true 2
+        Txt $s 763 239 128 22 '未驻留的窗' 13 $amberText $true 2
+        Segment $s 689 260 689 278 $blue 1.3 $true
+        Segment $s 825 260 825 278 $amberText 1.3 $true
+        Chip $s 631 282 117 28 '缓冲读' $soft $navy 14
+        Chip $s 766 282 117 28 '直接读' $amberPale $amberText 14
+        Segment $s 689 312 689 328 $blue 1.3 $true
+        Segment $s 825 312 825 328 $amberText 1.3 $true
+        Chip $s 631 332 252 32 '合入同一 pinned 缓冲' $paper $navy 15
+        Txt $s 631 385 253 33 '完成 257 ms' 17 $blue $true 2
         Band $s '缓存检查也有开销。全冷与全热的文件适合固定交付路径。'
     }
 
@@ -277,12 +500,22 @@ try {
     Band $s '质量对照支持保留交换。融合路径通过整模型数值门槛后才纳入性能表。'
 
     $s=Page '研究判断' '让更强的对照决定下一步' '目前证据支持优化快慢层之间的交付，是否值得为分片与同时发请求改变模型，仍取决于两条验收线。' '所有原始结果与复现脚本见 micro/reports/2026-11-28' '结束时说清三件事。能复现的：整专家冷读调优。适用范围：限预算的真实读取回放。待证：跨分布的尾部收益与候选组合的质量/速度共同改善。'
-    Rect $s 55 190 847 84 $soft
-    Heading $s 72 208 189 '系统验收'
-    Txt $s 263 207 617 52 '统一读取后端与缓存预算。观察 P95、最差 5% 均值、平均读量及输出一致性。' 17 $ink
-    Rect $s 55 292 847 84 $white
-    Heading $s 72 310 189 '模型验收'
-    Txt $s 263 309 617 52 '补上同参数单阶段和更长训练。核对 NLL、路由变化和增量解码延迟。' 17 $ink
+    PanelHeading $s 61 142 836 '两条验收路径'
+    $accept=@(
+        @('系统','相同字节预算','整专家 / 分片','实读量 + P95'),
+        @('模型','相同参数量','单阶段 / 双阶段','NLL + 解码延迟')
+    )
+    foreach($i in 0..1){
+        $y=200+$i*105; $row=$accept[$i]
+        Rect $s 61 ($y-10) 836 82 $paper
+        Chip $s 74 $y 77 42 $row[0] $blue $white 17
+        Chip $s 170 $y 198 42 $row[1] $soft $navy 16
+        Segment $s 370 ($y+21) 412 ($y+21) $muted 1.5 $true
+        Chip $s 422 $y 196 42 $row[2] $white $navy 16
+        Segment $s 620 ($y+21) 664 ($y+21) $muted 1.5 $true
+        Chip $s 673 $y 207 42 $row[3] $soft $navy 16
+    }
+    Txt $s 69 407 816 30 '两条路径都先核对输出与路由，再解释性能。' 16 $navy $true 2
     Band $s '现阶段可展示机制与反例，投稿主张以通过上述验收为准。'
 
     $s=Page '参考与复现' '从论文到原始数据' '论文提供机制定义，工作仓保留复现实验和每次运行的证据。' 'micro  /  research/micro-20261128  /  2026.11.28' '可以按这张附录找原论文、baseline 与当日数据。'
