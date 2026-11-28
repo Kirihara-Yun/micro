@@ -34,6 +34,24 @@
 
 原生缓存分层访问统计一致。L15 两后端内核读量均为 64,474,841,088 B。L0 相差 16 KiB，相比约 70.875 GiB 的读取量很小。初始放置与测量外的权重准备时间未计。 [混合命中原始记录](native_dac_cache_replay.json) · [回放入口](../../scripts/replay_dac_cache_on_mixtral.py)
 
+### 完整 Mixtral 的冻结策略对照
+
+单张 A100 上运行全部 32 层、原 FP16 权重与实际 top-2 概率。采用 KV cache 自回归生成，原生 DAC 缓存固定每层 1 个 HBM 槽与 2 个 CPU 槽。在相同 8-token 提示上，TTFT 为 229.8 → 78.9 s，后续四步增量延迟中位数为 42.48 → 10.99 s。TTFT 排除初始化。生成的 5 个 token 和每步 logits SHA256 一致，逐层缓存访问统计一致，两组 CUDA 分配峰值均为 15,200,314,368 B。两条路径读入的内核计量每步最多相差 104 KiB。仅一个请求，主动制造了磁盘缺失，原生先运行。 [端到端记录](mixtral_native_vs_direct_e2e.json) · [推理入口](../../scripts/replay_mixtral_delivery_e2e.py)
+
+L15 E3 冷档拆因中，原生方法、中间拷贝删减后的缓冲读取、对齐 pinned 直接读分别为 1327.9、668.7、329.1 ms。每次内核计量相同的 336 MiB。文件受热时，原生缓冲读取为 373.2 ms，直接缓冲读入 pinned 为 124.6 ms，二者内核计量均为零。即便文件已有热页，直接 I/O 仍以约 330.2 ms 读入 336 MiB。固定权重和输入，输出逐元素一致。 [冷与热暂存消融](dac_staging_ablation.json)
+
+### 独立内存限额下的物理读与复制开销
+
+使用 Linux cgroup v2 私有 scope，限制内存为 1、2、4 GiB 并禁止该 scope 的 swap。每种方法使用独立文件 inode。FineWeb 增量路径 L15 的同一组 top-2 请求，16 token 预热、80 token 记录。比较普通 `preadv` 交付到一块暂存与用户态 LRU 使用 `O_DIRECT`。后者命中时无另一次主机复制。当前回放只包含读与缓冲，无 GPU 前向。
+
+| Scope 内存 | 页缓存读取量 / token P95 | 直接读 LRU 读取量 / token P95 | LRU 槽 |
+|---|---:|---:|---:|
+| 1 GiB | 40.07 GiB / 1260.1 ms | 36.75 GiB / 631.1 ms | 2 |
+| 2 GiB | 13.01 GiB / 1106.1 ms | 15.75 GiB / 627.7 ms | 5 |
+| 4 GiB | 0.66 GiB / 180.9 ms | 0.66 GiB / <1 ms | 12（8 名专家） |
+
+2 GiB 处页缓存读盘更少，尾部仍较高。4 GiB 处两组剩余磁盘流量一致，延迟差主要反映复制与命中路径。公平的端到端对照需补上 mmap 或注册主机内存等可消除命中复制的页缓存接口。另保留反序运行来估计测量顺序的影响。 [cgroup 原始数据](host_cache_cgroup.json) · [回放入口](../../scripts/probe_expert_host_cache.py)
+
 ### 真实激活与等字节驻留
 
 在 A100 上加载 Mixtral-8x7B-Instruct 的前 16 层 FP16 权重，记录 20 条文本的 658 个非填充 token。分别在 L0 E0 和 L15 E3 各取 8 个真实被选激活检查分片，四片的最大绝对误差为 0.000244 和 0.005859，均通过预设容差。整专家与四片流水在两个专家上都约 0.33 秒。 [真实激活测量](captured_activations_delivery.json)
@@ -50,6 +68,12 @@
 | 打乱各层拟合 token 对应关系，再联合优化分片 | 91.9 | 103 | 104.2 |
 
 逐层优化在此处没有改善全路径 P95。联合优化在本次拆分改善尾部但多读约 2.8%，均匀分片则多读约 9.9%。另外四个按完整输入打乱的拆分，两专家等量预算下，联合分片相对按频率整专家的 P95 分别少 3、8、3、2 片。联合分片优于打乱对照的 P95 在其中三个拆分出现，另一次持平。这些拆分共享同一小型语料，适合筛选机制。 [独立逐层回放](mixtral_independent_residency.json) · [联合回放与全部拆分](mixtral_joint_residency.json)
+
+### 真实增量路由与更强整专家对照
+
+从 FineWeb 留出数据抽 48 段。每段先做 32-token KV prefill，再 teacher-force 64 步。按完整序列拆为 24 段校准与 24 段留出。仍用同一 Mixtral 前 16 层。固定每层 2 名专家的等量驻留字节时，整专家静态、整专家在线 LRU、联合分片的平均/P95 读量分别为 93.74/116、87.88/112、94.76/99 片。打乱层间拟合对齐同样得 99 片 P95。
+
+再将 16 层的预算合为一个总预算，允许每层不同。跨层整专家配置把模型从 93.74/116 改善到 93.52/100。分片搜索从优化后的跨层整专家方案开始，在其基础上达到 94.23/98。额外尾部收益为 2 片，平均多读约 0.7%。在 20 提示的原前缀样本中，从跨层整专家开始的分片局部搜索未得到变化。现有证据优先支持预算可调配，跨层精确时序的独立作用尚缺鲁棒证据。 [FineWeb 固定层预算](fineweb_incremental_residency.json) · [FineWeb 全局预算](fineweb_global_residency.json) · [前缀全局预算](prefix_global_residency.json)
 
 [真实路由采集](../../scripts/capture_mixtral_prefix.py) · [同字节驻留回放](../../scripts/evaluate_mixtral_residency.py) · [micro 条件块的缓存回放](../../experiments/research_composed_operators/replay_extent_cache.py)
 

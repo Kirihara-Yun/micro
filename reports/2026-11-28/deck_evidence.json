@@ -272,5 +272,119 @@
       "p95": 96,
       "whole": false
     }
+  ],
+  "e2e": [
+    {
+      "label": "DAC 原生",
+      "whole": true,
+      "ttft": 229.78664077899884,
+      "decode_p50": 42.47802186809713
+    },
+    {
+      "label": "对齐 pinned 直读",
+      "whole": false,
+      "ttft": 78.90532707306556,
+      "decode_p50": 10.99403685098514
+    }
+  ],
+  "staging": {
+    "cold": [
+      {
+        "label": "原生冷读",
+        "whole": true,
+        "ms": 1327.9128705034964
+      },
+      {
+        "label": "缓冲读入 pinned",
+        "whole": false,
+        "ms": 668.7138070701621
+      },
+      {
+        "label": "pinned 直读",
+        "whole": false,
+        "ms": 329.12518602097407
+      }
+    ],
+    "warm": [
+      {
+        "label": "pinned 直读",
+        "whole": false,
+        "ms": 330.19948744913563
+      },
+      {
+        "label": "原生热页缓存",
+        "whole": false,
+        "ms": 373.2085219817236
+      },
+      {
+        "label": "热页直接进入 pinned",
+        "whole": false,
+        "ms": 124.58001147024333
+      }
+    ]
+  },
+  "host": [
+    {
+      "limit": 1,
+      "explicit": false,
+      "read_gib": 40.07274627685547,
+      "p95": 1260.135179036297
+    },
+    {
+      "limit": 1,
+      "explicit": true,
+      "read_gib": 36.75,
+      "p95": 631.0908580198884
+    },
+    {
+      "limit": 2,
+      "explicit": false,
+      "read_gib": 13.010662078857422,
+      "p95": 1106.1248809564859
+    },
+    {
+      "limit": 2,
+      "explicit": true,
+      "read_gib": 15.75,
+      "p95": 627.6548530440778
+    },
+    {
+      "limit": 4,
+      "explicit": false,
+      "read_gib": 0.65625,
+      "p95": 180.91714405454695
+    },
+    {
+      "limit": 4,
+      "explicit": true,
+      "read_gib": 0.65625,
+      "p95": 0.0017649726942181587
+    }
+  ],
+  "global_residency": [
+    {
+      "label": "逐层整专家",
+      "mean": 93.74479166666667,
+      "p95": 116,
+      "whole": true
+    },
+    {
+      "label": "跨层整专家",
+      "mean": 93.515625,
+      "p95": 100,
+      "whole": true
+    },
+    {
+      "label": "跨层分片",
+      "mean": 94.23372395833333,
+      "p95": 98,
+      "whole": false
+    },
+    {
+      "label": "均匀分片",
+      "mean": 96.0,
+      "p95": 96,
+      "whole": false
+    }
   ]
 }

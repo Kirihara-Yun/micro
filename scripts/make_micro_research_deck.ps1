@@ -56,10 +56,10 @@ function Panel($s,$x,$y,$w,$h,$title) {
     Box $s ($x+14) ($y+42) ($w-28) 1 $rule
 }
 
-function Bars($s,$x,$y,$w,$extent,$items,[string]$units) {
+function Bars($s,$x,$y,$w,$extent,$items,[string]$units,[int]$spacing=37) {
     for($i=0;$i -lt $items.Count;$i++){
         $item=$items[$i]
-        $top=$y+($i*37)
+        $top=$y+($i*$spacing)
         $barWidth=($w-147)*$item.Value/$extent
         Label $s $x ($top+1) 130 28 $item.Name 13 $ink
         if ($barWidth -gt 0) { Box $s ($x+127) $top $barWidth 24 $item.Color }
@@ -214,6 +214,52 @@ try {
         Label $s 78 370 780 36 'L15 两条路径都约 54.5% 访问触发存储缺失。L0 为约 64.3%。' 13 $muted
     }
 
+    if($data -and $data.e2e){
+        $s=Page '完整 Mixtral 32 层，数值一致的端到端先导' '同一 A100、同一 FP16 权重、同一原生 DAC 缓存。8 个输入 token，1 个首 token 加 4 次增量前向。' '这组强制落盘的单请求支持直接交付优化。更长输入和多请求仍需复验。' 'mixtral_native_vs_direct_e2e.json  |  TTFT 排除模型加载  |  增量值为 4 步中位数'
+        Panel $s 62 143 412 294 '首 token（秒）'
+        $ttft=@(foreach($row in $data.e2e){
+            @{Name=$row.label; Value=$row.ttft; Display=('{0:F1}' -f $row.ttft); Color=$(if($row.whole){$rule}else{$blue})}
+        })
+        Bars $s 78 210 326 250 $ttft ''
+        Panel $s 491 143 407 294 '增量解码（秒 / token）'
+        $decode=@(foreach($row in $data.e2e){
+            @{Name=$row.label; Value=$row.decode_p50; Display=('{0:F1}' -f $row.decode_p50); Color=$(if($row.whole){$rule}else{$blue})}
+        })
+        Bars $s 507 210 321 47 $decode ''
+        Label $s 79 331 778 62 '每一步 logits 的 SHA256、生成 token、逐层缓存访问统计、CUDA 分配峰值均一致。' 15 $ink
+    }
+
+    if($data -and $data.staging){
+        $s=Page '冷存与热页的最优交付不同' '同一专家做暂存拆因。冷读方法全部读取 336 MiB；热页对照由内核确认零物理读。' '保留两种后端。热页常驻时直接读入 pinned 最快，强制冷缺失时选择 O_DIRECT。' 'dac_staging_ablation.json  |  固定 FP16 输出  |  每条件 8 次'
+        Panel $s 62 143 412 292 '冷缺失完成时间（ms）'
+        $cold=@(foreach($row in $data.staging.cold){
+            @{Name=$row.label; Value=$row.ms; Display=('{0:F0}' -f $row.ms); Color=$(if($row.whole){$rule}else{$blue})}
+        })
+        Bars $s 78 206 327 1450 $cold ''
+        Panel $s 491 143 407 292 '热页回放完成时间（ms）'
+        $warm=@(foreach($row in $data.staging.warm){
+            @{Name=$row.label; Value=$row.ms; Display=('{0:F0}' -f $row.ms); Color=$(if($row.label -eq 'pinned 直读'){$rule}else{$blue})}
+        })
+        Bars $s 506 206 328 410 $warm ''
+        Label $s 79 359 775 41 '同一 pinned 读缓冲在两个场景中都用来去除额外暂存复制。' 13 $muted
+    }
+
+    if($data -and $data.host){
+        $s=Page '真实内存限额下，读盘量与延迟可以分离' '相同 L15 专家请求，1、2、4 GiB 独立 cgroup 限额。比较内核页缓存与用户态直接读 LRU。' '容量仅容纳部分专家时，先同时报告物理读量与尾延迟。此处 2 GiB 是二者不一致的例子。' 'host_cache_cgroup.json  |  16 token 预热，80 token 测量  |  CPU 读取回放'
+        Panel $s 62 143 412 294 '内核计量的读取量（GiB）'
+        $reads=@(foreach($row in $data.host){
+            $method=if($row.explicit){'显式 LRU'}else{'页缓存'}
+            @{Name=('{0} GiB · {1}' -f $row.limit,$method); Value=$row.read_gib; Display=('{0:F2}' -f $row.read_gib); Color=$(if($row.explicit){$blue}else{$rule})}
+        })
+        Bars $s 78 195 311 43 $reads '' 33
+        Panel $s 491 143 407 294 '每 token 读取时间 P95（ms）'
+        $tails=@(foreach($row in $data.host){
+            $method=if($row.explicit){'显式 LRU'}else{'页缓存'}
+            @{Name=('{0} GiB · {1}' -f $row.limit,$method); Value=$row.p95; Display=$(if($row.p95 -lt 1){'<1'}else{'{0:F0}' -f $row.p95}); Color=$(if($row.explicit){$blue}else{$rule})}
+        })
+        Bars $s 506 195 307 1350 $tails '' 33
+    }
+
     $s=Page '布局影响读取请求，缓存预算决定影响多大' '固定 16 KiB 物理段，按完整请求拆分校准与留出。先用同一批路由比较不同装箱，后加入等字节缓存。' '后续将物理读取、缓存驻留和计算分片分别选择。' 'DAC27_TO_MICRO.md  |  64 条固定输入  |  32 条留出  |  每层每 token'
     Panel $s 62 144 412 292 '阶段一所需段数'
     Bars $s 78 219 326 9 @(
@@ -254,6 +300,12 @@ try {
         $s=Page '扩大到真实增量路径后，仍需强对照' 'FineWeb 验证数据抽样 48 段。每段先做 KV prefill，再重放 64 个增量 token。留出 1536 token。' '整专家 LRU 省平均读量，分片控制尾部。此负载的尾部改善无法单独归因于层间对齐。' 'fineweb_incremental_residency.json  |  每层两专家等量字节  |  16 层逻辑缺片数'
         CompareMeanTail $s $data.fineweb '每 token 平均缺片数' '每 token 缺片数 P95' 105 125
         Label $s 78 369 780 41 '打乱跨层拟合对齐与联合分片的 P95 在这组留出数据上均为 99。' 13 $muted
+    }
+
+    if($data -and $data.global_residency){
+        $s=Page '允许预算跨层调配，分片的额外尾部收益缩小' 'FineWeb 留出增量路径。固定全局字节数，同时允许整专家和分片在各层之间重新分配预算。' '跨层整专家比每层等额分配省 16 个 P95 缺片。对它再改成分片只省 2 片，并多读约 0.7%。' 'fineweb_global_residency.json  |  等于 32 名专家的全局驻留预算  |  离线逻辑账目'
+        CompareMeanTail $s $data.global_residency '每 token 平均缺片数' '每 token 缺片数 P95' 105 125
+        Label $s 78 368 780 42 '尾部用校准数据优化，均值最多放宽 5%。分片从跨层整专家解出发。' 13 $muted
     }
 
     $s=Page '决定下一轮投入的验证门槛' '先交付可复现的机制证据。每项对照同时保留获胜和失败的配置。' '阶段重叠只有在相同预算下改善完整输出，才进入原生推理集成。' '代码与证据入口见 micro 的 DAC 27 接入方案和研究日志。'

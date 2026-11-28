@@ -207,15 +207,18 @@ def global_budget_controls(routes, experts, tiles, budget, split, mean_slack, mo
     max_mean = (weight_tiles - initial @ mean_hits) * (1 + mean_slack) + 1e-9
     placements = {"global_whole_mean": initial}
     for unit, name in ((tiles, "global_whole_tail"), (1, "global_tiled_tail")):
-        keep = initial.copy()
+        # The finer placement family includes the whole-expert solution.
+        start = placements["global_whole_tail"] if name == "global_tiled_tail" else initial
+        keep = start.copy()
         current = weight_tiles - keep @ fit
         for _ in range(moves):
             best_score = (empirical_tail(current[None, :])[0], current.mean())
+            current_mean = best_score[1]
             update = None
             free = np.flatnonzero(keep <= tiles - unit)
             for drop in np.flatnonzero(keep >= unit):
                 add = free[free != drop]
-                candidate_mean = current.mean() + unit * (mean_hits[drop] - mean_hits[add])
+                candidate_mean = current_mean + unit * (mean_hits[drop] - mean_hits[add])
                 valid = candidate_mean <= max_mean
                 if not valid.any():
                     continue

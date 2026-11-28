@@ -93,6 +93,67 @@ def main():
             for key, title in (("whole_mean", "整专家静态"), ("online_whole_lru", "整专家 LRU"),
                                ("joint_tiled_tail", "联合分片"), ("uniform", "均匀分片"))
         ]
+    full = args.directory / "mixtral_native_vs_direct_e2e.json"
+    if full.exists():
+        pair = read(full)["full"]
+        native, direct = pair["dac_native"], pair["pinned_direct"]
+        if native["cache_by_layer"] != direct["cache_by_layer"]:
+            raise ValueError("End-to-end replay changed cache statistics")
+        rows = []
+        for name, title in (("dac_native", "DAC 原生"), ("pinned_direct", "对齐 pinned 直读")):
+            run = pair[name]
+            trial = run["trials"][0]
+            rows.append(dict(label=title, whole=name == "dac_native",
+                             ttft=trial["prefill"]["ms"] / 1000,
+                             decode_p50=median(entry["ms"] for entry in trial["decode"]) / 1000))
+        reference = native["trials"][0]
+        actual = direct["trials"][0]
+        a = [reference["prefill"], *reference["decode"]]
+        b = [actual["prefill"], *actual["decode"]]
+        if len(a) != len(b) or any(x["logit_sha256"] != y["logit_sha256"] for x, y in zip(a, b)):
+            raise ValueError("End-to-end replay changed logits")
+        result["e2e"] = rows
+    ablation = args.directory / "dac_staging_ablation.json"
+    if ablation.exists():
+        data = read(ablation)
+        labels = {
+            "dac_native": "原生冷读",
+            "dac_buffered_pinned": "缓冲读入 pinned",
+            "pinned_direct": "pinned 直读",
+            "dac_buffered_warm": "原生热页缓存",
+            "dac_buffered_pinned_warm": "热页直接进入 pinned",
+        }
+        rows = {}
+        for regime, record in data.items():
+            rows[regime] = []
+            for method in labels:
+                samples = [r for r in record["trials"] if r["method"] == method]
+                if samples:
+                    rows[regime].append(dict(label=labels[method], whole=method == "dac_native",
+                                             ms=median(row["complete_ms"] for row in samples)))
+        result["staging"] = rows
+    host = args.directory / "host_cache_cgroup.json"
+    if host.exists():
+        rows = []
+        for record in read(host).values():
+            if not isinstance(record, dict):
+                continue
+            samples = sorted(trial["ms"] for trial in record["trials"])
+            rows.append(dict(limit=record["limit_bytes"] // 2**30,
+                             explicit=record["method"] == "explicit_lru",
+                             read_gib=sum(t["kernel_read_bytes"] for t in record["trials"]) / 2**30,
+                             p95=samples[ceil(0.95 * len(samples)) - 1]))
+        result["host"] = sorted(rows, key=lambda row: (row["limit"], row["explicit"]))
+    global_residency = args.directory / "fineweb_global_residency.json"
+    if global_residency.exists():
+        records = read(global_residency)["aggregate_across_layers"]["8"]
+        titles = [("whole_mean", "逐层整专家"), ("global_whole_tail", "跨层整专家"),
+                  ("global_tiled_tail", "跨层分片"), ("uniform", "均匀分片")]
+        result["global_residency"] = [
+            dict(label=label, mean=records[key]["mean_missing_tiles"],
+                 p95=records[key]["p95_missing_tiles"], whole="whole" in key)
+            for key, label in titles
+        ]
     target = args.directory / "deck_evidence.json"
     target.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

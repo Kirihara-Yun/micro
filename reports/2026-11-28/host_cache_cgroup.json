@@ -1,0 +1,4858 @@
+{
+  "host_1G_explicit_lru.json": {
+    "schema": "micro-expert-host-cache-v1",
+    "layer": 15,
+    "method": "explicit_lru",
+    "scope": "CPU-only expert payload replay in a private cgroup; no GPU forward",
+    "limit_bytes": 1073741824,
+    "reserve_bytes": 67108864,
+    "payload_bytes": 352321536,
+    "explicit_slots": 2,
+    "warm_tokens": 16,
+    "initial_memory": {
+      "anon_bytes": 6828032,
+      "file_bytes": 0,
+      "working_bytes": 7200768,
+      "peak_bytes": 7200768
+    },
+    "final_memory": {
+      "anon_bytes": 6840320,
+      "file_bytes": 704643072,
+      "working_bytes": 714895360,
+      "peak_bytes": 715157504
+    },
+    "trials": [
+      {
+        "token": 16,
+        "ms": 0.0017649726942181587,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 17,
+        "ms": 315.7537920633331,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 18,
+        "ms": 314.835499972105,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          1,
+          7
+        ]
+      },
+      {
+        "token": 19,
+        "ms": 629.6088600065559,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 20,
+        "ms": 630.4810210131109,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 21,
+        "ms": 315.3648590669036,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 22,
+        "ms": 630.6844730861485,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 23,
+        "ms": 629.0531019913033,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 24,
+        "ms": 313.9146571047604,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 25,
+        "ms": 314.5975569495931,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 26,
+        "ms": 0.004485016688704491,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 27,
+        "ms": 315.9545179223642,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 28,
+        "ms": 316.1801630631089,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 29,
+        "ms": 628.7201590603217,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          1,
+          5
+        ]
+      },
+      {
+        "token": 30,
+        "ms": 630.0167470471933,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 31,
+        "ms": 314.00437897536904,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 32,
+        "ms": 0.005429028533399105,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 33,
+        "ms": 629.824714967981,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          1,
+          0
+        ]
+      },
+      {
+        "token": 34,
+        "ms": 631.3306409865618,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 35,
+        "ms": 630.0718599231914,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 36,
+        "ms": 630.8328650193289,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 37,
+        "ms": 315.3275860240683,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 38,
+        "ms": 314.62544901296496,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 39,
+        "ms": 314.7010150132701,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 40,
+        "ms": 629.3843750609085,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 41,
+        "ms": 632.259389036335,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 42,
+        "ms": 316.57127710059285,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 43,
+        "ms": 314.65554190799594,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 44,
+        "ms": 630.1997160771862,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 45,
+        "ms": 315.7041089143604,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 46,
+        "ms": 630.0293829990551,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 47,
+        "ms": 630.5036239791662,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 48,
+        "ms": 630.4478789679706,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 49,
+        "ms": 629.9190670251846,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 50,
+        "ms": 629.56186698284,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          0
+        ]
+      },
+      {
+        "token": 51,
+        "ms": 629.3039299780503,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 52,
+        "ms": 315.0210650637746,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          1
+        ]
+      },
+      {
+        "token": 53,
+        "ms": 630.1653190748766,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          5
+        ]
+      },
+      {
+        "token": 54,
+        "ms": 315.6691869953647,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 55,
+        "ms": 629.7684559831396,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 56,
+        "ms": 314.49862790759653,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 57,
+        "ms": 629.718627082184,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 58,
+        "ms": 631.0908580198884,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 59,
+        "ms": 628.7165379617363,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 60,
+        "ms": 315.03660196904093,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 61,
+        "ms": 315.35030400846153,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 62,
+        "ms": 630.863833008334,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 63,
+        "ms": 315.65203110221773,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 64,
+        "ms": 629.7085330588743,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 65,
+        "ms": 316.6389879770577,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 66,
+        "ms": 629.0240010712296,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          3
+        ]
+      },
+      {
+        "token": 67,
+        "ms": 630.2388430340216,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 68,
+        "ms": 0.0029819784685969353,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 69,
+        "ms": 314.4990260479972,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          3,
+          2
+        ]
+      },
+      {
+        "token": 70,
+        "ms": 315.07957295980304,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 71,
+        "ms": 629.9080359749496,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 72,
+        "ms": 631.350488984026,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 73,
+        "ms": 313.8090409338474,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 74,
+        "ms": 315.8621370093897,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "token": 75,
+        "ms": 629.9318310339004,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 76,
+        "ms": 0.0052049290388822556,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 77,
+        "ms": 314.9645309895277,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 78,
+        "ms": 630.3774230182171,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 79,
+        "ms": 631.8386540515348,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          3
+        ]
+      },
+      {
+        "token": 80,
+        "ms": 629.1538180084899,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          1,
+          4
+        ]
+      },
+      {
+        "token": 81,
+        "ms": 315.60160499066114,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 82,
+        "ms": 0.002115964889526367,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 83,
+        "ms": 630.1391290035099,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          5,
+          6
+        ]
+      },
+      {
+        "token": 84,
+        "ms": 630.3858750034124,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 85,
+        "ms": 0.00433006789535284,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 86,
+        "ms": 315.11776405386627,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 87,
+        "ms": 315.7219960121438,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 88,
+        "ms": 0.005990033969283104,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 89,
+        "ms": 628.6023939028382,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          3,
+          6
+        ]
+      },
+      {
+        "token": 90,
+        "ms": 630.7492729974911,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 91,
+        "ms": 314.88193199038506,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 92,
+        "ms": 314.6114769624546,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 93,
+        "ms": 630.9565789997578,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 94,
+        "ms": 315.21470297593623,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 95,
+        "ms": 629.5985529432073,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  "host_1G_kernel.json": {
+    "schema": "micro-expert-host-cache-v1",
+    "layer": 15,
+    "method": "kernel",
+    "scope": "CPU-only expert payload replay in a private cgroup; no GPU forward",
+    "limit_bytes": 1073741824,
+    "reserve_bytes": 67108864,
+    "payload_bytes": 352321536,
+    "explicit_slots": null,
+    "warm_tokens": 16,
+    "initial_memory": {
+      "anon_bytes": 6397952,
+      "file_bytes": 0,
+      "working_bytes": 7208960,
+      "peak_bytes": 7208960
+    },
+    "final_memory": {
+      "anon_bytes": 6844416,
+      "file_bytes": 1058725888,
+      "working_bytes": 1073713152,
+      "peak_bytes": 1073741824
+    },
+    "trials": [
+      {
+        "token": 16,
+        "ms": 713.5657749604434,
+        "kernel_read_bytes": 320368640,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 17,
+        "ms": 1184.6536779776216,
+        "kernel_read_bytes": 655278080,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 18,
+        "ms": 723.2063349802047,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          1,
+          7
+        ]
+      },
+      {
+        "token": 19,
+        "ms": 1256.0196339618415,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 20,
+        "ms": 1260.510074091144,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 21,
+        "ms": 1256.2354019610211,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 22,
+        "ms": 1231.8055200157687,
+        "kernel_read_bytes": 687603712,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 23,
+        "ms": 1253.5255380207673,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 24,
+        "ms": 1184.399836929515,
+        "kernel_read_bytes": 655855616,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 25,
+        "ms": 1182.5642340118065,
+        "kernel_read_bytes": 655855616,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 26,
+        "ms": 1182.3959859320894,
+        "kernel_read_bytes": 655839232,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 27,
+        "ms": 197.11234199348837,
+        "kernel_read_bytes": 49152,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 28,
+        "ms": 734.3289349228144,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 29,
+        "ms": 787.4199739890173,
+        "kernel_read_bytes": 392216576,
+        "expert_ids": [
+          1,
+          5
+        ]
+      },
+      {
+        "token": 30,
+        "ms": 1189.4184609409422,
+        "kernel_read_bytes": 657915904,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 31,
+        "ms": 725.8797810645774,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 32,
+        "ms": 198.40015401132405,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 33,
+        "ms": 1272.4438980221748,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          1,
+          0
+        ]
+      },
+      {
+        "token": 34,
+        "ms": 1257.7133560553193,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 35,
+        "ms": 1197.305973037146,
+        "kernel_read_bytes": 662384640,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 36,
+        "ms": 1260.135179036297,
+        "kernel_read_bytes": 704630784,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 37,
+        "ms": 1255.4739359766245,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 38,
+        "ms": 726.7310370225459,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 39,
+        "ms": 1199.656625976786,
+        "kernel_read_bytes": 662409216,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 40,
+        "ms": 1266.9007029617205,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 41,
+        "ms": 726.4925490599126,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 42,
+        "ms": 724.7357490705326,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 43,
+        "ms": 1254.1977689834312,
+        "kernel_read_bytes": 704585728,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 44,
+        "ms": 1198.31453403458,
+        "kernel_read_bytes": 664768512,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 45,
+        "ms": 1197.4561660317704,
+        "kernel_read_bytes": 664768512,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 46,
+        "ms": 1256.0414840700105,
+        "kernel_read_bytes": 704630784,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 47,
+        "ms": 1197.004289017059,
+        "kernel_read_bytes": 664768512,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 48,
+        "ms": 668.433861923404,
+        "kernel_read_bytes": 312438784,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 49,
+        "ms": 714.9227660847828,
+        "kernel_read_bytes": 352264192,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 50,
+        "ms": 1254.3590399436653,
+        "kernel_read_bytes": 704618496,
+        "expert_ids": [
+          7,
+          0
+        ]
+      },
+      {
+        "token": 51,
+        "ms": 714.5826439373195,
+        "kernel_read_bytes": 352264192,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 52,
+        "ms": 1256.7480020225048,
+        "kernel_read_bytes": 704573440,
+        "expert_ids": [
+          6,
+          1
+        ]
+      },
+      {
+        "token": 53,
+        "ms": 1196.694822050631,
+        "kernel_read_bytes": 664768512,
+        "expert_ids": [
+          4,
+          5
+        ]
+      },
+      {
+        "token": 54,
+        "ms": 1198.3159009832889,
+        "kernel_read_bytes": 664702976,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 55,
+        "ms": 1198.049476952292,
+        "kernel_read_bytes": 664760320,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 56,
+        "ms": 1198.448527022265,
+        "kernel_read_bytes": 664702976,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 57,
+        "ms": 1254.1997228981927,
+        "kernel_read_bytes": 704618496,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 58,
+        "ms": 714.1805930295959,
+        "kernel_read_bytes": 352264192,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 59,
+        "ms": 1201.1289040092379,
+        "kernel_read_bytes": 664760320,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 60,
+        "ms": 1258.5268720285967,
+        "kernel_read_bytes": 704618496,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 61,
+        "ms": 1254.3251030147076,
+        "kernel_read_bytes": 704561152,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 62,
+        "ms": 1204.5112010091543,
+        "kernel_read_bytes": 664760320,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 63,
+        "ms": 1204.6658201143146,
+        "kernel_read_bytes": 664702976,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 64,
+        "ms": 1256.031041033566,
+        "kernel_read_bytes": 704630784,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 65,
+        "ms": 771.6927749570459,
+        "kernel_read_bytes": 352284672,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 66,
+        "ms": 1254.3331120396033,
+        "kernel_read_bytes": 704618496,
+        "expert_ids": [
+          0,
+          3
+        ]
+      },
+      {
+        "token": 67,
+        "ms": 718.3624150929973,
+        "kernel_read_bytes": 312438784,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 68,
+        "ms": 284.7540370421484,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 69,
+        "ms": 770.8860919810832,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          3,
+          2
+        ]
+      },
+      {
+        "token": 70,
+        "ms": 771.1711360607296,
+        "kernel_read_bytes": 352309248,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 71,
+        "ms": 1242.4718689871952,
+        "kernel_read_bytes": 665280512,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 72,
+        "ms": 1254.9805690068752,
+        "kernel_read_bytes": 704561152,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 73,
+        "ms": 750.3214839380234,
+        "kernel_read_bytes": 336289792,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 74,
+        "ms": 771.904541994445,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "token": 75,
+        "ms": 1243.8285480020568,
+        "kernel_read_bytes": 688611328,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 76,
+        "ms": 775.4528420045972,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 77,
+        "ms": 767.548936069943,
+        "kernel_read_bytes": 347054080,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 78,
+        "ms": 776.6012309584767,
+        "kernel_read_bytes": 354680832,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 79,
+        "ms": 1253.7452429533005,
+        "kernel_read_bytes": 697016320,
+        "expert_ids": [
+          4,
+          3
+        ]
+      },
+      {
+        "token": 80,
+        "ms": 1247.4287550430745,
+        "kernel_read_bytes": 697016320,
+        "expert_ids": [
+          1,
+          4
+        ]
+      },
+      {
+        "token": 81,
+        "ms": 1248.996815062128,
+        "kernel_read_bytes": 696913920,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 82,
+        "ms": 1251.5461560105905,
+        "kernel_read_bytes": 696946688,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 83,
+        "ms": 1170.544252032414,
+        "kernel_read_bytes": 637730816,
+        "expert_ids": [
+          5,
+          6
+        ]
+      },
+      {
+        "token": 84,
+        "ms": 1256.816599983722,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 85,
+        "ms": 1254.6087919035926,
+        "kernel_read_bytes": 704577536,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 86,
+        "ms": 755.255224998109,
+        "kernel_read_bytes": 341008384,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 87,
+        "ms": 768.2454119203612,
+        "kernel_read_bytes": 350896128,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 88,
+        "ms": 294.59844797383994,
+        "kernel_read_bytes": 7077888,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 89,
+        "ms": 1265.6071370001882,
+        "kernel_read_bytes": 703217664,
+        "expert_ids": [
+          3,
+          6
+        ]
+      },
+      {
+        "token": 90,
+        "ms": 771.5258529642597,
+        "kernel_read_bytes": 351481856,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 91,
+        "ms": 1236.848353059031,
+        "kernel_read_bytes": 688525312,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 92,
+        "ms": 764.3110500648618,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 93,
+        "ms": 781.7466289270669,
+        "kernel_read_bytes": 353837056,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 94,
+        "ms": 767.7992730168626,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 95,
+        "ms": 1254.5889689354226,
+        "kernel_read_bytes": 702144512,
+        "expert_ids": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  "host_2G_explicit_lru.json": {
+    "schema": "micro-expert-host-cache-v1",
+    "layer": 15,
+    "method": "explicit_lru",
+    "scope": "CPU-only expert payload replay in a private cgroup; no GPU forward",
+    "limit_bytes": 2147483648,
+    "reserve_bytes": 67108864,
+    "payload_bytes": 352321536,
+    "explicit_slots": 5,
+    "warm_tokens": 16,
+    "initial_memory": {
+      "anon_bytes": 6828032,
+      "file_bytes": 0,
+      "working_bytes": 7208960,
+      "peak_bytes": 7208960
+    },
+    "final_memory": {
+      "anon_bytes": 6844416,
+      "file_bytes": 1761607680,
+      "working_bytes": 1776365568,
+      "peak_bytes": 1776365568
+    },
+    "trials": [
+      {
+        "token": 16,
+        "ms": 0.00221992377191782,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 17,
+        "ms": 314.35754301492125,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 18,
+        "ms": 0.004244968295097351,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          7
+        ]
+      },
+      {
+        "token": 19,
+        "ms": 627.4957699934021,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 20,
+        "ms": 314.47928794659674,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 21,
+        "ms": 313.9597490662709,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 22,
+        "ms": 627.4488759227097,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 23,
+        "ms": 314.65827010106295,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 24,
+        "ms": 0.0019799917936325073,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 25,
+        "ms": 0.0008019851520657539,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 26,
+        "ms": 0.00039802398532629013,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 27,
+        "ms": 313.4215680183843,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 28,
+        "ms": 0.0022350577637553215,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 29,
+        "ms": 313.8017520541325,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          1,
+          5
+        ]
+      },
+      {
+        "token": 30,
+        "ms": 0.005095032975077629,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 31,
+        "ms": 314.50397497974336,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 32,
+        "ms": 0.004827976226806641,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 33,
+        "ms": 313.46189393661916,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          1,
+          0
+        ]
+      },
+      {
+        "token": 34,
+        "ms": 313.637729967013,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 35,
+        "ms": 0.005005975253880024,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 36,
+        "ms": 628.6600138992071,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 37,
+        "ms": 314.2317309975624,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 38,
+        "ms": 314.19619801454246,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 39,
+        "ms": 0.005524954758584499,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 40,
+        "ms": 314.5942810224369,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 41,
+        "ms": 0.004622037522494793,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 42,
+        "ms": 0.001750071533024311,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 43,
+        "ms": 313.0035570356995,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 44,
+        "ms": 313.3988999761641,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 45,
+        "ms": 0.005011912435293198,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 46,
+        "ms": 314.0390870394185,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 47,
+        "ms": 0.005695037543773651,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 48,
+        "ms": 313.8472649734467,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 49,
+        "ms": 0.003303983248770237,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 50,
+        "ms": 313.72974207624793,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          0
+        ]
+      },
+      {
+        "token": 51,
+        "ms": 0.004702946171164513,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 52,
+        "ms": 314.2918769735843,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          1
+        ]
+      },
+      {
+        "token": 53,
+        "ms": 627.6548530440778,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          4,
+          5
+        ]
+      },
+      {
+        "token": 54,
+        "ms": 0.0047549838200211525,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 55,
+        "ms": 314.2934989882633,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 56,
+        "ms": 0.004434958100318909,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 57,
+        "ms": 314.4733060617,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 58,
+        "ms": 313.68799903430045,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 59,
+        "ms": 0.005394918844103813,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 60,
+        "ms": 0.0019579892978072166,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 61,
+        "ms": 0.0014150282368063927,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 62,
+        "ms": 0.0014399411156773567,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 63,
+        "ms": 0.0011899974197149277,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 64,
+        "ms": 314.6851659985259,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 65,
+        "ms": 315.4287989018485,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 66,
+        "ms": 627.6117359520867,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          3
+        ]
+      },
+      {
+        "token": 67,
+        "ms": 314.6870438940823,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 68,
+        "ms": 0.00286102294921875,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 69,
+        "ms": 0.0015909317880868912,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          2
+        ]
+      },
+      {
+        "token": 70,
+        "ms": 0.001291045919060707,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 71,
+        "ms": 314.59144898690283,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 72,
+        "ms": 630.0488950219005,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 73,
+        "ms": 0.0045050401240587234,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 74,
+        "ms": 314.2626800108701,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "token": 75,
+        "ms": 313.4258339414373,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 76,
+        "ms": 0.0010579824447631836,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 77,
+        "ms": 313.45731602050364,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 78,
+        "ms": 0.004806905053555965,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 79,
+        "ms": 0.001643085852265358,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          3
+        ]
+      },
+      {
+        "token": 80,
+        "ms": 0.0016470439732074738,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          4
+        ]
+      },
+      {
+        "token": 81,
+        "ms": 313.0238229641691,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 82,
+        "ms": 0.005715060979127884,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 83,
+        "ms": 628.4880260936916,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          5,
+          6
+        ]
+      },
+      {
+        "token": 84,
+        "ms": 627.8467669617385,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 85,
+        "ms": 0.0057549914345145226,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 86,
+        "ms": 314.20651206281036,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 87,
+        "ms": 0.004849978722631931,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 88,
+        "ms": 0.0013830140233039856,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 89,
+        "ms": 0.001352047547698021,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          6
+        ]
+      },
+      {
+        "token": 90,
+        "ms": 314.0088979853317,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 91,
+        "ms": 0.0009739305824041367,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 92,
+        "ms": 0.0004370231181383133,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 93,
+        "ms": 0.00034691765904426575,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 94,
+        "ms": 0.000517931766808033,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 95,
+        "ms": 313.67987394332886,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  "host_2G_kernel.json": {
+    "schema": "micro-expert-host-cache-v1",
+    "layer": 15,
+    "method": "kernel",
+    "scope": "CPU-only expert payload replay in a private cgroup; no GPU forward",
+    "limit_bytes": 2147483648,
+    "reserve_bytes": 67108864,
+    "payload_bytes": 352321536,
+    "explicit_slots": null,
+    "warm_tokens": 16,
+    "initial_memory": {
+      "anon_bytes": 6836224,
+      "file_bytes": 0,
+      "working_bytes": 7192576,
+      "peak_bytes": 7192576
+    },
+    "final_memory": {
+      "anon_bytes": 6852608,
+      "file_bytes": 2132267008,
+      "working_bytes": 2147254272,
+      "peak_bytes": 2147483648
+    },
+    "trials": [
+      {
+        "token": 16,
+        "ms": 197.59185297880322,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 17,
+        "ms": 682.7298899879679,
+        "kernel_read_bytes": 332140544,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 18,
+        "ms": 214.62796989362687,
+        "kernel_read_bytes": 20180992,
+        "expert_ids": [
+          1,
+          7
+        ]
+      },
+      {
+        "token": 19,
+        "ms": 725.0183490104973,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 20,
+        "ms": 1291.6539140278473,
+        "kernel_read_bytes": 694386688,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 21,
+        "ms": 822.0277180662379,
+        "kernel_read_bytes": 389545984,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 22,
+        "ms": 323.6065120436251,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 23,
+        "ms": 801.0686850175261,
+        "kernel_read_bytes": 362229760,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 24,
+        "ms": 301.1159460293129,
+        "kernel_read_bytes": 20480,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 25,
+        "ms": 321.4382560690865,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 26,
+        "ms": 300.71115295868367,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 27,
+        "ms": 766.3763760356233,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 28,
+        "ms": 226.1144520016387,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 29,
+        "ms": 748.25973296538,
+        "kernel_read_bytes": 352301056,
+        "expert_ids": [
+          1,
+          5
+        ]
+      },
+      {
+        "token": 30,
+        "ms": 182.53045401070267,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 31,
+        "ms": 664.8793730419129,
+        "kernel_read_bytes": 318767104,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 32,
+        "ms": 240.33833690918982,
+        "kernel_read_bytes": 33554432,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 33,
+        "ms": 1106.1248809564859,
+        "kernel_read_bytes": 586174464,
+        "expert_ids": [
+          1,
+          0
+        ]
+      },
+      {
+        "token": 34,
+        "ms": 749.6911650523543,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 35,
+        "ms": 202.14408508036286,
+        "kernel_read_bytes": 3829760,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 36,
+        "ms": 585.7885020086542,
+        "kernel_read_bytes": 259645440,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 37,
+        "ms": 729.5374550158158,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 38,
+        "ms": 309.16101101320237,
+        "kernel_read_bytes": 70516736,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 39,
+        "ms": 203.12451792415231,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 40,
+        "ms": 730.2832709392533,
+        "kernel_read_bytes": 352411648,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 41,
+        "ms": 183.49360895808786,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 42,
+        "ms": 556.4833499956876,
+        "kernel_read_bytes": 245104640,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 43,
+        "ms": 716.8155399849638,
+        "kernel_read_bytes": 333213696,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 44,
+        "ms": 805.0208950880915,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 45,
+        "ms": 284.6759450621903,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 46,
+        "ms": 783.8387390365824,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 47,
+        "ms": 411.39888705220073,
+        "kernel_read_bytes": 66551808,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 48,
+        "ms": 299.63513801340014,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 49,
+        "ms": 321.7219830257818,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 50,
+        "ms": 767.2856641001999,
+        "kernel_read_bytes": 352227328,
+        "expert_ids": [
+          7,
+          0
+        ]
+      },
+      {
+        "token": 51,
+        "ms": 321.5136450016871,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 52,
+        "ms": 829.317310010083,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          1
+        ]
+      },
+      {
+        "token": 53,
+        "ms": 767.7835380891338,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          4,
+          5
+        ]
+      },
+      {
+        "token": 54,
+        "ms": 287.1210540179163,
+        "kernel_read_bytes": 28672,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 55,
+        "ms": 287.5291899545118,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 56,
+        "ms": 286.50971001479775,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 57,
+        "ms": 785.3125939145684,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 58,
+        "ms": 318.6988439410925,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 59,
+        "ms": 286.08624392654747,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 60,
+        "ms": 279.27195094525814,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 61,
+        "ms": 277.2912870859727,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 62,
+        "ms": 265.6880059512332,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 63,
+        "ms": 265.6988709932193,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 64,
+        "ms": 830.2671349374577,
+        "kernel_read_bytes": 352841728,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 65,
+        "ms": 807.7009760309011,
+        "kernel_read_bytes": 370638848,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 66,
+        "ms": 1236.542618018575,
+        "kernel_read_bytes": 685506560,
+        "expert_ids": [
+          0,
+          3
+        ]
+      },
+      {
+        "token": 67,
+        "ms": 720.7379098981619,
+        "kernel_read_bytes": 312188928,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 68,
+        "ms": 235.3784260340035,
+        "kernel_read_bytes": 28672,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 69,
+        "ms": 230.23164796177298,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          2
+        ]
+      },
+      {
+        "token": 70,
+        "ms": 696.1569399572909,
+        "kernel_read_bytes": 333967360,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 71,
+        "ms": 510.27476298622787,
+        "kernel_read_bytes": 166490112,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 72,
+        "ms": 1263.7004680000246,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 73,
+        "ms": 300.64164695795625,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 74,
+        "ms": 786.3680099835619,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "token": 75,
+        "ms": 785.0530830910429,
+        "kernel_read_bytes": 352284672,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 76,
+        "ms": 277.707954053767,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 77,
+        "ms": 270.7955790683627,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 78,
+        "ms": 277.6286160806194,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 79,
+        "ms": 252.5772830704227,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          3
+        ]
+      },
+      {
+        "token": 80,
+        "ms": 253.8586020236835,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          4
+        ]
+      },
+      {
+        "token": 81,
+        "ms": 755.6643000571057,
+        "kernel_read_bytes": 352313344,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 82,
+        "ms": 266.50573301594704,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 83,
+        "ms": 1298.0436539510265,
+        "kernel_read_bytes": 704643072,
+        "expert_ids": [
+          5,
+          6
+        ]
+      },
+      {
+        "token": 84,
+        "ms": 775.1953379483894,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 85,
+        "ms": 308.49421001039445,
+        "kernel_read_bytes": 19697664,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 86,
+        "ms": 692.5667410250753,
+        "kernel_read_bytes": 295690240,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 87,
+        "ms": 270.20897390320897,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 88,
+        "ms": 270.2809559414163,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 89,
+        "ms": 716.3315810030326,
+        "kernel_read_bytes": 315621376,
+        "expert_ids": [
+          3,
+          6
+        ]
+      },
+      {
+        "token": 90,
+        "ms": 274.58441199269146,
+        "kernel_read_bytes": 2883584,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 91,
+        "ms": 254.91179898381233,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 92,
+        "ms": 269.85016698017716,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 93,
+        "ms": 253.74896707944572,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 94,
+        "ms": 252.8744770679623,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 95,
+        "ms": 806.3947239425033,
+        "kernel_read_bytes": 352284672,
+        "expert_ids": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  "host_4G_explicit_lru.json": {
+    "schema": "micro-expert-host-cache-v1",
+    "layer": 15,
+    "method": "explicit_lru",
+    "scope": "CPU-only expert payload replay in a private cgroup; no GPU forward",
+    "limit_bytes": 4294967296,
+    "reserve_bytes": 67108864,
+    "payload_bytes": 352321536,
+    "explicit_slots": 12,
+    "warm_tokens": 16,
+    "initial_memory": {
+      "anon_bytes": 6832128,
+      "file_bytes": 0,
+      "working_bytes": 7118848,
+      "peak_bytes": 7118848
+    },
+    "final_memory": {
+      "anon_bytes": 6848512,
+      "file_bytes": 2818572288,
+      "working_bytes": 2837848064,
+      "peak_bytes": 2837848064
+    },
+    "trials": [
+      {
+        "token": 16,
+        "ms": 0.0006379559636116028,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 17,
+        "ms": 0.0004370231181383133,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 18,
+        "ms": 0.0003869645297527313,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          7
+        ]
+      },
+      {
+        "token": 19,
+        "ms": 324.68398404307663,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 20,
+        "ms": 0.0020440202206373215,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 21,
+        "ms": 0.0005080364644527435,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 22,
+        "ms": 0.0005300389602780342,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 23,
+        "ms": 0.00037497375160455704,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 24,
+        "ms": 0.0007050111889839172,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 25,
+        "ms": 0.000341096892952919,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 26,
+        "ms": 0.00045995693653821945,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 27,
+        "ms": 0.000341096892952919,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 28,
+        "ms": 0.0003450550138950348,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 29,
+        "ms": 0.0003239838406443596,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          5
+        ]
+      },
+      {
+        "token": 30,
+        "ms": 0.00037997961044311523,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 31,
+        "ms": 0.0003189779818058014,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 32,
+        "ms": 0.0004681060090661049,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 33,
+        "ms": 0.00037101563066244125,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          0
+        ]
+      },
+      {
+        "token": 34,
+        "ms": 0.0003280583769083023,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 35,
+        "ms": 0.0003100140020251274,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 36,
+        "ms": 0.0003520399332046509,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 37,
+        "ms": 0.0011880183592438698,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 38,
+        "ms": 0.0012470409274101257,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 39,
+        "ms": 0.001444946974515915,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 40,
+        "ms": 0.0015100231394171715,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 41,
+        "ms": 0.001174979843199253,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 42,
+        "ms": 0.0012950040400028229,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 43,
+        "ms": 0.0013710232451558113,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 44,
+        "ms": 0.0012760283425450325,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 45,
+        "ms": 0.001182081177830696,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 46,
+        "ms": 0.001300009898841381,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 47,
+        "ms": 0.0012350501492619514,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 48,
+        "ms": 0.001250067725777626,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 49,
+        "ms": 0.001300009898841381,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 50,
+        "ms": 0.0013849930837750435,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          0
+        ]
+      },
+      {
+        "token": 51,
+        "ms": 0.0011580996215343475,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 52,
+        "ms": 0.0013799872249364853,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          1
+        ]
+      },
+      {
+        "token": 53,
+        "ms": 0.0012320233508944511,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          5
+        ]
+      },
+      {
+        "token": 54,
+        "ms": 0.0014450633898377419,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 55,
+        "ms": 0.0012400560081005096,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 56,
+        "ms": 0.0012159580364823341,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 57,
+        "ms": 0.0013739336282014847,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 58,
+        "ms": 0.0012400560081005096,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 59,
+        "ms": 0.0011080410331487656,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 60,
+        "ms": 0.0015279510989785194,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 61,
+        "ms": 0.0014459947124123573,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 62,
+        "ms": 0.0011599622666835785,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 63,
+        "ms": 0.001695007085800171,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 64,
+        "ms": 0.0013200333341956139,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 65,
+        "ms": 0.001185922883450985,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 66,
+        "ms": 324.9172270298004,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          3
+        ]
+      },
+      {
+        "token": 67,
+        "ms": 0.0024801120162010193,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 68,
+        "ms": 0.0008660135790705681,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 69,
+        "ms": 0.0006150221452116966,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          2
+        ]
+      },
+      {
+        "token": 70,
+        "ms": 0.000800006091594696,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 71,
+        "ms": 0.0006380723789334297,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 72,
+        "ms": 0.0007629860192537308,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 73,
+        "ms": 0.0006409827619791031,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 74,
+        "ms": 0.0013230601325631142,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "token": 75,
+        "ms": 0.0012899981811642647,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 76,
+        "ms": 0.001650070771574974,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 77,
+        "ms": 0.0012700911611318588,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 78,
+        "ms": 0.0014280667528510094,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 79,
+        "ms": 0.0012010568752884865,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          3
+        ]
+      },
+      {
+        "token": 80,
+        "ms": 0.001444946974515915,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          4
+        ]
+      },
+      {
+        "token": 81,
+        "ms": 0.0013600802049040794,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 82,
+        "ms": 0.0012581003829836845,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 83,
+        "ms": 0.00134296715259552,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          5,
+          6
+        ]
+      },
+      {
+        "token": 84,
+        "ms": 0.0014650868251919746,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 85,
+        "ms": 0.0012350501492619514,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 86,
+        "ms": 0.0016130506992340088,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 87,
+        "ms": 0.001226901076734066,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 88,
+        "ms": 0.0014210818335413933,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 89,
+        "ms": 0.001244945451617241,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          6
+        ]
+      },
+      {
+        "token": 90,
+        "ms": 0.0012849923223257065,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 91,
+        "ms": 0.0011649681255221367,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 92,
+        "ms": 0.0017649726942181587,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 93,
+        "ms": 0.0014050165191292763,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 94,
+        "ms": 0.0013919780030846596,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 95,
+        "ms": 0.0012830132618546486,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  "host_4G_kernel.json": {
+    "schema": "micro-expert-host-cache-v1",
+    "layer": 15,
+    "method": "kernel",
+    "scope": "CPU-only expert payload replay in a private cgroup; no GPU forward",
+    "limit_bytes": 4294967296,
+    "reserve_bytes": 67108864,
+    "payload_bytes": 352321536,
+    "explicit_slots": null,
+    "warm_tokens": 16,
+    "initial_memory": {
+      "anon_bytes": 6832128,
+      "file_bytes": 0,
+      "working_bytes": 7208960,
+      "peak_bytes": 7208960
+    },
+    "final_memory": {
+      "anon_bytes": 6840320,
+      "file_bytes": 3170893824,
+      "working_bytes": 3186081792,
+      "peak_bytes": 3186081792
+    },
+    "trials": [
+      {
+        "token": 16,
+        "ms": 165.69622396491468,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 17,
+        "ms": 165.69737798999995,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 18,
+        "ms": 165.85258895065635,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          7
+        ]
+      },
+      {
+        "token": 19,
+        "ms": 721.83157003019,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 20,
+        "ms": 168.44493802636862,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 21,
+        "ms": 169.54639798495919,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 22,
+        "ms": 168.41401101555675,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 23,
+        "ms": 180.91714405454695,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 24,
+        "ms": 181.29159801173955,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 25,
+        "ms": 169.51179108582437,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 26,
+        "ms": 168.87179599143565,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 27,
+        "ms": 168.93357399385422,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          1
+        ]
+      },
+      {
+        "token": 28,
+        "ms": 168.81230601575226,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 29,
+        "ms": 168.7819940270856,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          5
+        ]
+      },
+      {
+        "token": 30,
+        "ms": 169.91251497529447,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 31,
+        "ms": 168.3555340860039,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 32,
+        "ms": 168.3177009690553,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 33,
+        "ms": 169.00963592343032,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          0
+        ]
+      },
+      {
+        "token": 34,
+        "ms": 168.506609974429,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 35,
+        "ms": 168.35384897422045,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          4
+        ]
+      },
+      {
+        "token": 36,
+        "ms": 170.69316597189754,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 37,
+        "ms": 168.45273005310446,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 38,
+        "ms": 168.17449894733727,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 39,
+        "ms": 168.73796796426177,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 40,
+        "ms": 168.9722799928859,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          5
+        ]
+      },
+      {
+        "token": 41,
+        "ms": 169.59432908333838,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          2
+        ]
+      },
+      {
+        "token": 42,
+        "ms": 168.3592569315806,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 43,
+        "ms": 168.80380304064602,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 44,
+        "ms": 169.3170500220731,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 45,
+        "ms": 168.03803597576916,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 46,
+        "ms": 168.8675539335236,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 47,
+        "ms": 168.0500019574538,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 48,
+        "ms": 168.72465203050524,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 49,
+        "ms": 168.88586396817118,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 50,
+        "ms": 168.63219998776913,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          0
+        ]
+      },
+      {
+        "token": 51,
+        "ms": 168.53857296518981,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 52,
+        "ms": 169.0120770363137,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          1
+        ]
+      },
+      {
+        "token": 53,
+        "ms": 168.48220000974834,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          5
+        ]
+      },
+      {
+        "token": 54,
+        "ms": 169.55213993787766,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 55,
+        "ms": 167.67211293336004,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 56,
+        "ms": 169.1423610318452,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          4
+        ]
+      },
+      {
+        "token": 57,
+        "ms": 168.4511669445783,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 58,
+        "ms": 168.95167296752334,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 59,
+        "ms": 168.64197398535907,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 60,
+        "ms": 169.16013695299625,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          7
+        ]
+      },
+      {
+        "token": 61,
+        "ms": 169.17232109699398,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 62,
+        "ms": 168.73722500167787,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 63,
+        "ms": 168.2410630164668,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          6
+        ]
+      },
+      {
+        "token": 64,
+        "ms": 168.7855450436473,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          1
+        ]
+      },
+      {
+        "token": 65,
+        "ms": 168.83915103971958,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 66,
+        "ms": 713.0422709742561,
+        "kernel_read_bytes": 352321536,
+        "expert_ids": [
+          0,
+          3
+        ]
+      },
+      {
+        "token": 67,
+        "ms": 168.34487195592374,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 68,
+        "ms": 168.4313629521057,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 69,
+        "ms": 180.85022899322212,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          2
+        ]
+      },
+      {
+        "token": 70,
+        "ms": 168.83658699225634,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 71,
+        "ms": 168.56317897327244,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 72,
+        "ms": 169.04876893386245,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          6
+        ]
+      },
+      {
+        "token": 73,
+        "ms": 167.99971798900515,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 74,
+        "ms": 181.3626759685576,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "token": 75,
+        "ms": 169.4844780722633,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 76,
+        "ms": 168.2670300360769,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          1
+        ]
+      },
+      {
+        "token": 77,
+        "ms": 168.82596304640174,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 78,
+        "ms": 169.49041094630957,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "token": 79,
+        "ms": 168.19098801352084,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          3
+        ]
+      },
+      {
+        "token": 80,
+        "ms": 168.8119659665972,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          4
+        ]
+      },
+      {
+        "token": 81,
+        "ms": 168.6493749730289,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          7
+        ]
+      },
+      {
+        "token": 82,
+        "ms": 167.89896308910102,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          7,
+          4
+        ]
+      },
+      {
+        "token": 83,
+        "ms": 169.6886350400746,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          5,
+          6
+        ]
+      },
+      {
+        "token": 84,
+        "ms": 168.47367002628744,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 85,
+        "ms": 168.3109609875828,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          0
+        ]
+      },
+      {
+        "token": 86,
+        "ms": 169.59672898519784,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          0,
+          2
+        ]
+      },
+      {
+        "token": 87,
+        "ms": 168.34284702781588,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          6
+        ]
+      },
+      {
+        "token": 88,
+        "ms": 168.98666298948228,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 89,
+        "ms": 168.39453508146107,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          3,
+          6
+        ]
+      },
+      {
+        "token": 90,
+        "ms": 168.42656407970935,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          4,
+          2
+        ]
+      },
+      {
+        "token": 91,
+        "ms": 168.4708979446441,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 92,
+        "ms": 170.29165499843657,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          2,
+          4
+        ]
+      },
+      {
+        "token": 93,
+        "ms": 169.5742669980973,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          2
+        ]
+      },
+      {
+        "token": 94,
+        "ms": 167.99582599196583,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          6,
+          0
+        ]
+      },
+      {
+        "token": 95,
+        "ms": 168.8509670784697,
+        "kernel_read_bytes": 0,
+        "expert_ids": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  "host_cache_routes.json": [
+    [
+      5,
+      0
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      1,
+      6
+    ]
+  ]
+}
