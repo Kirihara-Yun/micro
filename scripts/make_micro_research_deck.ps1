@@ -207,7 +207,7 @@ try {
         Band $s '联合分片 P95 低约 5.6%，平均慢约 2.9%。均匀分片继续降尾部，代价更大。'
     }
 
-    $s=Page '证据  /  更强的对照' '允许跨层调预算，分片增益缩小' 'FineWeb 48 段真实增量路由，24 段校准、24 段留出。整专家和分片使用同一全局字节上限。' 'fineweb_global_residency.json 与 fineweb_placement_bounds.json  /  16 层、1536 个留出 token' '拟合优化最差 5% 的平均缺片。经 MIP 求解器对四种数据切分求近优解，分片 P95 差分别为 −3、+1、+1、−2，支持谨慎解释。'
+    $s=Page '更强对照' '允许跨层调预算，分片增益缩小' 'FineWeb 48 段真实增量路由，24 段校准、24 段留出。整专家和分片使用同一全局字节上限。' 'fineweb_global_residency.json · fineweb_placement_bounds.json · dynamic_residency.json  /  16 层' '拟合优化最差 5% 的平均缺片。对四种静态切分求近优解，分片 P95 差分别为 −3、+1、+1、−2。在线混合对照允许分片和整专家，三次均选了整专家。'
     $rows=@($data.global_residency | Select-Object -First 3)
     Heading $s 58 189 450 '每 token 的 P95 缺片数'
     for($i=0;$i -lt $rows.Count;$i++){
@@ -216,11 +216,11 @@ try {
     Rect $s 562 190 340 207 $soft
     Txt $s 580 205 305 48 '四种拆分，P95 差值' 20 $ink $true
     Txt $s 580 263 301 53 '−3  /  +1  /  +1  /  −2' 26 $blue $true
-    Txt $s 580 327 305 54 '分片减整专家。尾部改善方向随留出样本改变。' 15 $muted
+    Txt $s 580 322 305 64 '分片减整专家，静态结果随拆分而变。在线回放中，三个混合解都选择了整专家。' 15 $muted
     Band $s '跨层整专家解释大部分 P95 降幅，分片还必须证明真实的尾部收益。'
 
     if($data.e2e){
-        $s=Page '证据  /  DAC 实现调优' '改掉冷缺失的中间拷贝，端到端更快' '完整 Mixtral 32 层、同一 DAC 缓存策略、同一 FP16 权重。8-token 提示，随后做 4 步增量解码。' 'mixtral_native_vs_direct_e2e.json  /  单请求先导  /  TTFT 排除模型装载' '保留原生缓存但此版本未接上原生 prefill Future。强制经过磁盘的冷读实验。五个 token 和逐次 logits 的哈希一致。'
+        $s=Page 'DAC 调优' '对齐直读缩短冷缺失等待' '完整 Mixtral 32 层、同一 DAC 缓存策略、同一 FP16 权重。8-token 提示，随后做 4 步增量解码。' 'mixtral_native_vs_direct_e2e.json  /  单请求先导  /  TTFT 排除模型装载' '两组保留原生缓存策略，均同步发起缺失读取。强制经过磁盘。五个 token 和逐次 logits 的哈希一致。'
         Heading $s 57 193 381 '首 token 时间（秒）'
         Heading $s 503 193 400 '增量解码中位数（秒）'
         for($i=0;$i -lt $data.e2e.Count;$i++){

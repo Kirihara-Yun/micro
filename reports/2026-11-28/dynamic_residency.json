@@ -1,0 +1,1244 @@
+{
+  "sequential": {
+    "schema": "micro-dynamic-residency-v1",
+    "units": "equal FP16 weight tiles",
+    "budget": 128,
+    "mean_limit": 83.540625,
+    "results": {
+      "whole_min_mean": {
+        "fit_mean": 79.5625,
+        "fit_cvar95": 110.95454545454545,
+        "lower_bound": 79.5625,
+        "relative_gap": 0.0,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 80.0078125,
+          "p95_missing_tiles": 104,
+          "tail_mean_missing_tiles": 109.98958333333333
+        }
+      },
+      "whole_min_tail": {
+        "fit_mean": 83.29261363636364,
+        "fit_cvar95": 102.78409090909092,
+        "lower_bound": 102.68134741539508,
+        "relative_gap": 0.0009996050243043552,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 6,
+            "tiles": 24
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 83.578125,
+          "p95_missing_tiles": 100,
+          "tail_mean_missing_tiles": 104.47916666666666
+        }
+      },
+      "mixed_min_tail": {
+        "fit_mean": 83.51136363636364,
+        "fit_cvar95": 102.78409090909092,
+        "lower_bound": 102.16200054405553,
+        "relative_gap": 0.0060523993502570005,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 3,
+            "tiles": 12
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 1,
+            "tiles": 4
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 1,
+            "tiles": 4
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 83.98958333333333,
+          "p95_missing_tiles": 100,
+          "tail_mean_missing_tiles": 105.625
+        }
+      }
+    },
+    "paired_heldout": {
+      "request_count": 24,
+      "draws": 2000,
+      "seed": 71,
+      "difference": "tiled minus whole",
+      "deltas": {
+        "mean_missing_tiles": {
+          "observed": 0.4114583333333286,
+          "interval_95": [
+            0.2083333333333286,
+            0.5963541666666575
+          ]
+        },
+        "p95_missing_tiles": {
+          "observed": 0,
+          "interval_95": [
+            0.0,
+            4.0
+          ]
+        },
+        "tail_mean_missing_tiles": {
+          "observed": 1.1458333333333428,
+          "interval_95": [
+            0.15625,
+            2.03125
+          ]
+        }
+      }
+    },
+    "layer_count": 16,
+    "eval_tokens": 1536,
+    "split_seed": null,
+    "controls": {
+      "equal_whole_lru": {
+        "mean_missing_tiles": 80.0078125,
+        "p95_missing_tiles": 104,
+        "tail_mean_missing_tiles": 109.98958333333333
+      },
+      "equal_whole_lru_serial_route_order": {
+        "mean_missing_tiles": 88.09375,
+        "p95_missing_tiles": 112,
+        "tail_mean_missing_tiles": 116.16666666666667
+      }
+    },
+    "prompts_sha256": "fe91e3fb07847291406bb77ee16d79802ae5818d802b97ea184e5af98fe3d707",
+    "warm_tokens": 128,
+    "fit_tokens": 1408,
+    "fit_requests": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "17": {
+    "schema": "micro-dynamic-residency-v1",
+    "units": "equal FP16 weight tiles",
+    "prompts_sha256": "fe91e3fb07847291406bb77ee16d79802ae5818d802b97ea184e5af98fe3d707",
+    "budget": 128,
+    "mean_limit": 83.39744318181818,
+    "results": {
+      "whole_min_mean": {
+        "fit_mean": 79.42613636363636,
+        "fit_cvar95": 108.54545454545455,
+        "lower_bound": 79.42613636363636,
+        "relative_gap": 0.0,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 80.00520833333333,
+          "p95_missing_tiles": 108,
+          "tail_mean_missing_tiles": 111.4375
+        }
+      },
+      "whole_min_tail": {
+        "fit_mean": 83.35795454545455,
+        "fit_cvar95": 102.78409090909092,
+        "lower_bound": 102.16150384054822,
+        "relative_gap": 0.006057231844305709,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 1,
+            "tiles": 4
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 7,
+            "tiles": 28
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 1,
+            "tiles": 4
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 83.79427083333333,
+          "p95_missing_tiles": 104,
+          "tail_mean_missing_tiles": 105.45833333333333
+        }
+      },
+      "mixed_min_tail": {
+        "fit_mean": 83.25,
+        "fit_cvar95": 102.55681818181819,
+        "lower_bound": 101.84558590055508,
+        "relative_gap": 0.006935007284494832,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 4,
+            "tiles": 16
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 7,
+            "tiles": 28
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 83.76822916666667,
+          "p95_missing_tiles": 100,
+          "tail_mean_missing_tiles": 104.89583333333333
+        }
+      }
+    },
+    "controls": {
+      "equal_whole_lru": {
+        "mean_missing_tiles": 80.00520833333333,
+        "p95_missing_tiles": 108,
+        "tail_mean_missing_tiles": 111.4375
+      },
+      "equal_whole_lru_serial_route_order": {
+        "mean_missing_tiles": 87.80729166666667,
+        "p95_missing_tiles": 112,
+        "tail_mean_missing_tiles": 117.62500000000001
+      }
+    },
+    "paired_heldout": {
+      "request_count": 24,
+      "draws": 2000,
+      "seed": 71,
+      "difference": "tiled minus whole",
+      "deltas": {
+        "mean_missing_tiles": {
+          "observed": -0.026041666666657193,
+          "interval_95": [
+            -0.28125,
+            0.23177083333332896
+          ]
+        },
+        "p95_missing_tiles": {
+          "observed": -4,
+          "interval_95": [
+            -4.0,
+            0.0
+          ]
+        },
+        "tail_mean_missing_tiles": {
+          "observed": -0.5625,
+          "interval_95": [
+            -1.2916666666666714,
+            0.2604166666666714
+          ]
+        }
+      }
+    },
+    "layer_count": 16,
+    "warm_tokens": 128,
+    "fit_tokens": 1408,
+    "eval_tokens": 1536,
+    "fit_requests": [
+      30,
+      19,
+      46,
+      28,
+      26,
+      7,
+      37,
+      36,
+      13,
+      27,
+      25,
+      17,
+      14,
+      2,
+      45,
+      16,
+      22,
+      38,
+      41,
+      6,
+      3,
+      47,
+      9,
+      32
+    ],
+    "split_seed": 17
+  },
+  "41": {
+    "schema": "micro-dynamic-residency-v1",
+    "units": "equal FP16 weight tiles",
+    "prompts_sha256": "fe91e3fb07847291406bb77ee16d79802ae5818d802b97ea184e5af98fe3d707",
+    "budget": 128,
+    "mean_limit": 83.7315340909091,
+    "results": {
+      "whole_min_mean": {
+        "fit_mean": 79.74431818181819,
+        "fit_cvar95": 110.19318181818181,
+        "lower_bound": 79.74431818181819,
+        "relative_gap": 0.0,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 79.85677083333333,
+          "p95_missing_tiles": 108,
+          "tail_mean_missing_tiles": 111.22916666666667
+        }
+      },
+      "whole_min_tail": {
+        "fit_mean": 83.58522727272727,
+        "fit_cvar95": 103.35227272727273,
+        "lower_bound": 102.54890736616768,
+        "relative_gap": 0.007773078810017645,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 7,
+            "tiles": 28
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 4,
+            "tiles": 16
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 83.95572916666667,
+          "p95_missing_tiles": 104,
+          "tail_mean_missing_tiles": 105.25
+        }
+      },
+      "mixed_min_tail": {
+        "fit_mean": 83.61363636363636,
+        "fit_cvar95": 103.40909090909092,
+        "lower_bound": 102.12274748580334,
+        "relative_gap": 0.01243936497232697,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "plan": [
+          {
+            "layer": 0,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 1,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 2,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 3,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 4,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 5,
+            "floor": 0,
+            "slots": 0,
+            "tiles": 0
+          },
+          {
+            "layer": 6,
+            "floor": 0,
+            "slots": 4,
+            "tiles": 16
+          },
+          {
+            "layer": 7,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 8,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 9,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 10,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 11,
+            "floor": 0,
+            "slots": 7,
+            "tiles": 28
+          },
+          {
+            "layer": 12,
+            "floor": 0,
+            "slots": 4,
+            "tiles": 16
+          },
+          {
+            "layer": 13,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 14,
+            "floor": 0,
+            "slots": 2,
+            "tiles": 8
+          },
+          {
+            "layer": 15,
+            "floor": 0,
+            "slots": 5,
+            "tiles": 20
+          }
+        ],
+        "heldout": {
+          "mean_missing_tiles": 83.90104166666667,
+          "p95_missing_tiles": 100,
+          "tail_mean_missing_tiles": 103.80208333333333
+        }
+      }
+    },
+    "controls": {
+      "equal_whole_lru": {
+        "mean_missing_tiles": 79.85677083333333,
+        "p95_missing_tiles": 108,
+        "tail_mean_missing_tiles": 111.22916666666667
+      },
+      "equal_whole_lru_serial_route_order": {
+        "mean_missing_tiles": 87.8203125,
+        "p95_missing_tiles": 112,
+        "tail_mean_missing_tiles": 117.46875000000001
+      }
+    },
+    "paired_heldout": {
+      "request_count": 24,
+      "draws": 2000,
+      "seed": 71,
+      "difference": "tiled minus whole",
+      "deltas": {
+        "mean_missing_tiles": {
+          "observed": -0.0546875,
+          "interval_95": [
+            -0.4296875,
+            0.3333333333333286
+          ]
+        },
+        "p95_missing_tiles": {
+          "observed": -4,
+          "interval_95": [
+            -4.0,
+            0.0
+          ]
+        },
+        "tail_mean_missing_tiles": {
+          "observed": -1.4479166666666714,
+          "interval_95": [
+            -2.3854166666666714,
+            -0.40625
+          ]
+        }
+      }
+    },
+    "layer_count": 16,
+    "warm_tokens": 128,
+    "fit_tokens": 1408,
+    "eval_tokens": 1536,
+    "fit_requests": [
+      5,
+      7,
+      30,
+      9,
+      1,
+      4,
+      40,
+      6,
+      24,
+      43,
+      3,
+      28,
+      8,
+      37,
+      44,
+      18,
+      10,
+      15,
+      36,
+      27,
+      32,
+      21,
+      29,
+      13
+    ],
+    "split_seed": 41
+  }
+}

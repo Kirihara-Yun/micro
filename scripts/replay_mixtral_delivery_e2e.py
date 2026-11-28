@@ -21,12 +21,24 @@ from probe_expert_delivery import kernel_read_bytes, sha256
 
 
 class CachedMoE(torch.nn.Module):
-    def __init__(self, layer, gate, cache, *, prefetch):
+    def __init__(self, layer, gate, cache, *, prefetch, hbm_first=False):
         super().__init__()
         self.layer = layer
         self.gate = gate
         self.cache = cache
         self.prefetch = prefetch
+        self.hbm_first = hbm_first
+
+    def loaded(self, keys):
+        if not self.hbm_first:
+            yield from self.cache.load_experts(*keys, unordered=False)
+            return
+        # Consume HBM hits before the DAC cache starts any CPU promotion.
+        groups = ([key for key in keys if key in self.cache.gpu],
+                  [key for key in keys if key not in self.cache.gpu])
+        for group in groups:
+            if group:
+                yield from self.cache.load_experts(*group, unordered=False)
 
     def forward(self, hidden):
         original = hidden.shape
@@ -36,7 +48,7 @@ class CachedMoE(torch.nn.Module):
         if self.prefetch and original[-2] > 1:
             self.cache.prefetch_ssd_batch(keys, is_prefill=True)
         y = torch.zeros_like(x, dtype=torch.float32)
-        for (_, expert_id), expert in self.cache.load_experts(*keys, unordered=False):
+        for (_, expert_id), expert in self.loaded(keys):
             row, slot = (ids == expert_id).nonzero(as_tuple=True)
             scores = probabilities[row, slot].float().unsqueeze(-1)
             values = expert(x.index_select(0, row)).float()
@@ -94,7 +106,8 @@ def build_model(args):
             raise ValueError(f"Existing DAC store is incomplete at layer {index}")
         cache = LayerExpertCache(index, store, ranked, args.hbm_slots, args.host_slots, device,
                                  policy="ours", cold_ssd=True)
-        setattr(layer, module, CachedMoE(index, existing.gate, cache, prefetch=args.ssd_prefetch))
+        setattr(layer, module, CachedMoE(index, existing.gate, cache, prefetch=args.ssd_prefetch,
+                                       hbm_first=args.hbm_first))
         caches.append(cache)
     model = model.to(device).eval()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
@@ -154,6 +167,7 @@ def run(args):
         setup_ms=setup_ms, cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
         host_peak_rss_bytes=1024 * resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         batch_size=args.batch_size, ssd_prefetch=args.ssd_prefetch,
+        hbm_first=args.hbm_first,
         cache_by_layer=[cache.hit_summary() for cache in caches], trials=trials,
     )
 
@@ -175,6 +189,7 @@ def main():
     parser.add_argument("--decode-steps", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--ssd-prefetch", action="store_true", help="Use DAC's selected-expert prefill futures")
+    parser.add_argument("--hbm-first", action="store_true", help="Consume selected HBM hits before promotions")
     args = parser.parse_args()
     if min(args.depth, args.hbm_slots, args.host_slots, args.max_prompt_tokens, args.decode_steps, args.batch_size) < 1:
         parser.error("Positive model and invocation dimensions are required")
