@@ -10,7 +10,7 @@ from pptx.util import Inches, Pt
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "reports" / "2026-11-29" / "fig1_moe_vs_composed_editable.pptx"
+OUT = ROOT / "reports" / "2026-11-29" / "fig1_moe_vs_composed_simple.pptx"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 NAVY = "183A60"
@@ -144,7 +144,7 @@ box(0.87, 6.24, 5.38, 0.50, PALE, None)
 label(1.04, 6.29, 5.05, 0.37, "一次计算调用一套完整专家权重", 16, NAVY, True)
 
 # Right: replace the original expert bank with two parameter banks.
-label(7.04, 1.65, 5.42, 0.26, "原专家库被两套新参数取代，模型需重新训练", 13, GRAY)
+label(7.04, 1.65, 5.42, 0.26, "旧专家被新结构替代；需要重新训练", 13, GRAY)
 node(7.05, 2.13, 1.00, 0.50, "输入 x", WHITE, LINE, NAVY, 16)
 node(8.47, 1.98, 1.20, 0.47, "路由 A", BLUE_PALE, BLUE, NAVY, 15)
 node(8.47, 2.69, 1.20, 0.47, "路由 B", ORANGE_PALE, ORANGE, ORANGE, 15)
@@ -155,29 +155,18 @@ node(10.16, 2.69, 2.26, 0.47, "选择第二段参数", ORANGE_PALE, ORANGE, ORAN
 wire(9.69, 2.215, 10.13, 2.215, BLUE, 1.5)
 wire(9.69, 2.925, 10.13, 2.925, ORANGE, 1.5)
 
-# Large native-shape computation enclosure, with two groups to make exchange visible.
+# One intentionally simple expert path; the routing and group details are omitted.
 box(6.99, 3.44, 5.55, 2.08, WHITE, LINE, 1.35, True)
-label(7.18, 3.53, 5.15, 0.32, "一次新的专家计算：两组示意", 16, NAVY, True)
-label(7.18, 3.95, 1.38, 0.28, "第一段 A", 14, BLUE, True)
-label(9.15, 3.95, 1.35, 0.28, "交换通道", 14, TEAL, True)
-label(11.00, 3.95, 1.35, 0.28, "第二段 B", 14, ORANGE, True)
-node(7.25, 4.31, 1.35, 0.41, "A2 · 组 1", BLUE_PALE, BLUE, NAVY, 14)
-node(7.25, 4.91, 1.35, 0.41, "A5 · 组 2", BLUE_PALE, BLUE, NAVY, 14)
-node(10.96, 4.31, 1.36, 0.41, "B3 · 组 1", ORANGE_PALE, ORANGE, ORANGE, 14)
-node(10.96, 4.91, 1.36, 0.41, "B1 · 组 2", ORANGE_PALE, ORANGE, ORANGE, 14)
-# Two straight and two crossing channel paths.
-wire(8.63, 4.42, 10.91, 4.42, TEAL, 1.45)
-wire(8.63, 4.58, 10.91, 5.17, TEAL, 1.45)
-wire(8.63, 5.02, 10.91, 4.58, TEAL, 1.45)
-wire(8.63, 5.18, 10.91, 5.18, TEAL, 1.45)
+label(7.18, 3.58, 5.15, 0.34, "一条新的专家计算路径", 17, NAVY, True)
+node(7.38, 4.22, 1.39, 0.63, "第一段 A", BLUE_PALE, BLUE, NAVY, 16)
+node(9.09, 4.22, 1.42, 0.63, "信息重组", TEAL_PALE, TEAL, TEAL, 16)
+node(10.83, 4.22, 1.39, 0.63, "第二段 B", ORANGE_PALE, ORANGE, ORANGE, 16)
+wire(8.80, 4.535, 9.06, 4.535, TEAL, 1.6)
+wire(10.54, 4.535, 10.80, 4.535, TEAL, 1.6)
 
 # Output and conceptual overlap; both components are original PPT shapes.
-node(11.02, 5.75, 1.35, 0.47, "输出", PALE, NAVY, NAVY, 15)
-wire(12.34, 4.52, 12.45, 4.52, NAVY, 1.4, False)
-wire(12.34, 5.12, 12.45, 5.12, NAVY, 1.4, False)
-wire(12.45, 4.52, 12.45, 5.55, NAVY, 1.4, False)
-wire(12.45, 5.55, 11.69, 5.55, NAVY, 1.4, False)
-wire(11.69, 5.55, 11.69, 5.72, NAVY, 1.5)
+node(10.85, 5.75, 1.35, 0.47, "输出", PALE, NAVY, NAVY, 15)
+wire(11.53, 4.88, 11.53, 5.72, NAVY, 1.5)
 box(7.10, 6.28, 0.95, 0.34, BLUE_PALE, BLUE, 1.0)
 box(8.09, 6.28, 1.92, 0.34, BLUE, None)
 box(10.05, 6.28, 1.30, 0.34, ORANGE, None)
