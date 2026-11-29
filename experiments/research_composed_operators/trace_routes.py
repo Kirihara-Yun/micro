@@ -71,7 +71,8 @@ def trace(checkpoint, data_path, output, *, rows, length, batch_size, device, bf
         "checkpoint": str(checkpoint), "step": state.get("step"),
         "kind": settings["kind"], "data": str(data_path),
         "token_sha256": hashlib.sha256(tokens.tobytes()).hexdigest(),
-        "rows": rows, "sequence_length": length, "n_layers": cfg.n_layers,
+        "rows": rows, "batch_size": batch_size,
+        "sequence_length": length, "n_layers": cfg.n_layers,
         "n_groups": cfg.n_groups, "n_candidates": cfg.n_candidates,
         "dtype": "bfloat16" if bf16 else "float32",
         "trace_order": ["layer", "stage", "row", "position", "group"],
@@ -79,6 +80,7 @@ def trace(checkpoint, data_path, output, *, rows, length, batch_size, device, bf
         "seed": seed if sampling == "random" else None,
         "row_ids": row_ids.tolist(),
         "forward_mode": "teacher-forced full causal forward",
+        "access_order": "prefill_batch_stage_major",
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(output, choices=choices, scores=scores, tokens=tokens,

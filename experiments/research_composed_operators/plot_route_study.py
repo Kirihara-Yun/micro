@@ -17,8 +17,15 @@ def main():
         swap = json.load(stream)
     with args.no_swap.open(encoding="utf-8") as stream:
         no_swap = json.load(stream)
-    if swap["metadata"]["token_sha256"] != no_swap["metadata"]["token_sha256"]:
-        raise ValueError("Compared traces must use identical tokens")
+    left, right = swap["metadata"], no_swap["metadata"]
+    if "token_sha256" in left and "token_sha256" in right:
+        matching_key = "token_sha256"
+    elif left.get("forward_mode") == right.get("forward_mode") == "fixed-token KV decode":
+        matching_key = "fed_token_sha256"
+    else:
+        matching_key = "prompt_sha256"
+    if left[matching_key] != right[matching_key]:
+        raise ValueError(f"Compared traces must share {matching_key}")
 
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), constrained_layout=True)

@@ -1,5 +1,5 @@
 {
-  "source": "/data/qinzy/micro-tiles.K7DSKT/routes_100m_val_64x128.npz",
+  "source": "D:\\micro\\reports\\2026-11-29\\route_traces\\routes_100m_val_64x128.npz",
   "metadata": {
     "checkpoint": "/data/qinzy/micro-tiles.K7DSKT/train_100m_two/latest.pt",
     "step": 3058,
@@ -19,7 +19,9 @@
       "position",
       "group"
     ],
-    "sampling": "first rows of data, teacher-forced full causal forward"
+    "sampling": "first rows of data, teacher-forced full causal forward",
+    "batch_size": 4,
+    "access_order": "prefill_batch_stage_major"
   },
   "bank_blocks_per_layer": 256,
   "access_count": 786432,
@@ -517,7 +519,7 @@
               "top_candidate_share": 0.637451171875
             },
             {
-              "entropy_bits": 1.46131028663329,
+              "entropy_bits": 1.4613102866332903,
               "active_candidates": 14,
               "top_candidate_share": 0.76171875
             },
@@ -534,9 +536,9 @@
           ]
         }
       ],
-      "a_b_mi_bits_mean": 0.07172183343767663,
+      "a_b_mi_bits_mean": 0.07172183343767666,
       "a_b_mi_bits_max": 0.19022033436970487,
-      "a_b_mi_shuffled_null_bits_mean": 0.009490869895195694,
+      "a_b_mi_shuffled_null_bits_mean": 0.009490869895195726,
       "a_b_mi_excess_bits_mean": 0.062230963542480935
     },
     {
@@ -648,43 +650,155 @@
       "capacity_blocks_per_layer": 0,
       "capacity_fraction": 0.0,
       "lru_miss_rate": 1.0,
-      "best_static_miss_rate": 1.0
+      "best_static_miss_rate": 1.0,
+      "lru_miss_rate_by_layer": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "best_static_miss_rate_by_layer": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
     },
     {
       "capacity_blocks_per_layer": 8,
       "capacity_fraction": 0.03125,
-      "lru_miss_rate": 1.0,
-      "best_static_miss_rate": 0.5643348693847656
+      "lru_miss_rate": 0.31386693318684894,
+      "best_static_miss_rate": 0.5643348693847656,
+      "lru_miss_rate_by_layer": [
+        0.148651123046875,
+        0.241424560546875,
+        0.463226318359375,
+        0.3643341064453125,
+        0.34180450439453125,
+        0.323760986328125
+      ],
+      "best_static_miss_rate_by_layer": [
+        0.5063858032226562,
+        0.5363998413085938,
+        0.6217803955078125,
+        0.58502197265625,
+        0.583160400390625,
+        0.5532608032226562
+      ]
     },
     {
       "capacity_blocks_per_layer": 16,
       "capacity_fraction": 0.0625,
-      "lru_miss_rate": 0.3126080830891927,
-      "best_static_miss_rate": 0.22595087687174478
+      "lru_miss_rate": 0.14034652709960938,
+      "best_static_miss_rate": 0.22595087687174478,
+      "lru_miss_rate_by_layer": [
+        0.008636474609375,
+        0.08300018310546875,
+        0.27227783203125,
+        0.17787933349609375,
+        0.16239166259765625,
+        0.1378936767578125
+      ],
+      "best_static_miss_rate_by_layer": [
+        0.12363433837890625,
+        0.15102386474609375,
+        0.33188629150390625,
+        0.26737213134765625,
+        0.24558258056640625,
+        0.2362060546875
+      ]
     },
     {
       "capacity_blocks_per_layer": 32,
       "capacity_fraction": 0.125,
-      "lru_miss_rate": 0.13615798950195312,
-      "best_static_miss_rate": 0.11644617716471355
+      "lru_miss_rate": 0.06263224283854167,
+      "best_static_miss_rate": 0.11644617716471355,
+      "lru_miss_rate_by_layer": [
+        0.00385284423828125,
+        0.032135009765625,
+        0.14395904541015625,
+        0.0841064453125,
+        0.06573486328125,
+        0.0460052490234375
+      ],
+      "best_static_miss_rate_by_layer": [
+        0.00519561767578125,
+        0.07110595703125,
+        0.22991943359375,
+        0.14965057373046875,
+        0.13227081298828125,
+        0.11053466796875
+      ]
     },
     {
       "capacity_blocks_per_layer": 64,
       "capacity_fraction": 0.25,
-      "lru_miss_rate": 0.058415730794270836,
-      "best_static_miss_rate": 0.053713480631510414
+      "lru_miss_rate": 0.022493998209635418,
+      "best_static_miss_rate": 0.053713480631510414,
+      "lru_miss_rate_by_layer": [
+        0.00046539306640625,
+        0.01413726806640625,
+        0.05356597900390625,
+        0.02883148193359375,
+        0.02172088623046875,
+        0.01624298095703125
+      ],
+      "best_static_miss_rate_by_layer": [
+        0.0,
+        0.02030181884765625,
+        0.13472747802734375,
+        0.067230224609375,
+        0.058624267578125,
+        0.0413970947265625
+      ]
     },
     {
       "capacity_blocks_per_layer": 128,
       "capacity_fraction": 0.5,
-      "lru_miss_rate": 0.013384501139322916,
-      "best_static_miss_rate": 0.010264078776041666
+      "lru_miss_rate": 0.008954366048177084,
+      "best_static_miss_rate": 0.010264078776041666,
+      "lru_miss_rate_by_layer": [
+        0.00046539306640625,
+        0.0029296875,
+        0.0213165283203125,
+        0.01410675048828125,
+        0.0102691650390625,
+        0.004638671875
+      ],
+      "best_static_miss_rate_by_layer": [
+        0.0,
+        0.00130462646484375,
+        0.03582000732421875,
+        0.01308441162109375,
+        0.00836181640625,
+        0.00301361083984375
+      ]
     },
     {
       "capacity_blocks_per_layer": 256,
       "capacity_fraction": 1.0,
       "lru_miss_rate": 0.0014216105143229167,
-      "best_static_miss_rate": 0.0
+      "best_static_miss_rate": 0.0,
+      "lru_miss_rate_by_layer": [
+        0.00046539306640625,
+        0.0013885498046875,
+        0.001800537109375,
+        0.001800537109375,
+        0.0016937255859375,
+        0.00138092041015625
+      ],
+      "best_static_miss_rate_by_layer": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
     }
   ]
 }
