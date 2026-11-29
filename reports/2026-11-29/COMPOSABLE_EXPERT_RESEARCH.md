@@ -89,7 +89,7 @@
 
 **新的系统候选：** 把 B 路由编号留在 GPU，绕开每 token 的编号回传和主存聚拢，直接按编号交付。当前数字只比较权重交付，未包含路由、A/B 计算和互连竞争；整个候选表需要固定在主存。下一步应接入真实 FFN，在固定 pinned 主存与 HBM 预算、相同 checkpoint 下比较完整推理。
 
-## 6. 接入真实 FFN：首次端到端收益
+## 6. 接入真实 FFN：固定 token 的 KV decode
 
 已将 CUDA 映射主存选块接入 [执行层](../../experiments/research_composed_operators/execution_runtime.py) 和 [扩展](../../experiments/research_composed_operators/mapped_bank_extension.cu)。`mapped-pull` 在 GPU 上得到 A/B 路由编号，拷贝流依次按编号拉取两阶段选中权重；计算流先执行共享投影，分别等 A/B 的 ready event 后执行各阶段。没有 GPU→CPU 路由编号回传，也没有 CPU 选块临时缓冲。两个阶段仍保持原模型的算术和固定置换。
 
@@ -102,3 +102,18 @@
 | GPU 路由编号 + 映射主存直接选块 | **5.352** | **5.417** |
 
 映射主存路径相对同一批权重的 CPU 选块路径降低 **12.6% / 9.7%** 的解码 P50；相对常驻权重的执行路径多约 0.16 / 0.29 ms。[首轮原始记录](mapped_model_batch8.jsonl) · [换序复测](mapped_model_batch8_repeat.jsonl) · [冒烟](mapped_model_smoke.jsonl)。候选表不驻留 HBM，但当前小模型总候选表约 6.75 MiB，本身很容易常驻；因此这里的贡献是**把内存受限执行路径的交付开销显著压低**，还需要扩大模型与候选池来检验实际容量受限收益。所有实验边界和风险统一保留在本日志。
+
+## 7. 完整 greedy 生成：TTFT 和 TPOT
+
+新增 [生成对照入口](../../experiments/research_composed_operators/compare_generation.py)：同一 prompt 做 prefill、greedy `argmax`、KV cache 增量生成，计入每步模型执行与同步，不计 checkpoint 加载。TTFT 是从 prompt prefill 开始到首 token 算出；TPOT 是后续 63 步每个**批步**的 P50，因此 batch=8 时每步产出 8 个 token。128-token prompt、生成 64 token、A100 BF16，三轮。四策略生成的完整 token 序列 SHA256 一致。
+
+| batch | 策略 | TTFT P50 | TPOT P50 | 64-token 总时延 P50 |
+|---:|---|---:|---:|---:|
+| 1 | GPU 常驻 | 5.28 ms | 4.56 ms | 293.39 ms |
+| 1 | CPU 选块 + 同步 H2D | 30.93 ms | 5.18 ms | 358.56 ms |
+| 1 | GPU 编号 + 映射主存 | **5.55 ms** | **5.02 ms** | **323.81 ms** |
+| 8 | GPU 常驻 | 6.06 / 5.97 ms | 5.21 / 5.09 ms | 335.05 / 327.16 ms |
+| 8 | CPU 选块 + 同步 H2D | 413.54 / 412.42 ms | 6.12 / 5.94 ms | 799.32 / 789.27 ms |
+| 8 | GPU 编号 + 映射主存 | **9.90 / 10.12 ms** | **5.39 / 5.37 ms** | **349.74 / 348.70 ms** |
+
+batch=8 的两组数字为原顺序与换序复测。[batch=1 原始记录](generation_batch1.jsonl) · [batch=8 原顺序](generation_batch8.jsonl) · [batch=8 换序](generation_batch8_repeat.jsonl)。该路径把 batch=8 的首 token 等待从约 413 ms 降到约 10 ms，完整 64-token 生成从约 0.80 s 降到约 0.35 s。它与原来的固定 token 回放属于不同实验；上述表格才包含真实生成的 TTFT/TPOT。后续研究应扩大候选池和参数规模，并加入更强的主存交付实现；这些实验设计边界只在本地日志维护。
