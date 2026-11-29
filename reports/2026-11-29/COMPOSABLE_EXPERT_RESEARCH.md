@@ -130,3 +130,11 @@ batch=8 的两组数字为原顺序与换序复测。[batch=1 原始记录](gene
 | 256 | 576 MiB | 49.89 ms | 1.983 ms | 6.391 ms | 1.833 ms |
 
 [64 候选原始记录](shape_n64_generation.jsonl) · [256 候选原始记录](shape_n256_generation.jsonl)。在此规模和分布下，扩大候选池四倍没有显著拉长 GPU 按编号交付的 TTFT/TPOT；两次均只读取路由实际选中的权重。候选表固定在主存中的容量随候选数增长，完整模型的质量和更大容量区间仍需单独研究。
+
+## 9. 接入开源推理引擎
+
+新增 [SGLang 外部模型适配](../../integrations/sglang_micro/README.md)，使用 KTransformers 所带 SGLang 的请求调度、KV cache、RadixAttention 和 HTTP 接口；我们的双阶段 FFN 保持原参数和路由语义。将远端 100M-token `two` checkpoint 导出为 `config.json` 和 safetensors，87 个张量在本地小模型上逐项验证导出值与源 checkpoint 相同。远端 SGLang 正确识别 `MicroComposedForCausalLM`，A100 BF16 下 `resident` 和 `mapped-pull` 两策略均启动服务并完成 `/generate` 请求。
+
+固定贪心生成 4 token，三组提示长度 4、5、32，`mapped-pull` 的 `output_ids` 与原 PyTorch `CausalTransformer` 在同一 checkpoint 上全部一致。长度 4 提示的输出为 `[286, 262, 995, 338]`；`resident` 也得到相同输出。服务验证后已停止，A100 显存回到 1 MiB。远端实验文件置于 `/data/qinzy/micro-tiles.K7DSKT/sglang_source`、`sglang_micro` 与 `sglang_export`，没有改写远端仓库。
+
+本次只完成服务级正确性冒烟。首个 `mapped-pull` 请求包含约 27 秒 CUDA 扩展编译，不能用于 TTFT/TPOT。尚未对 SGLang 的并发、连续批处理、前缀缓存及稳态 TTFT/TPOT 建立成对测量；此前第 7、8 节数据来自自建 PyTorch 生成入口，不能直接称为 SGLang 结果。当前模型本身不是传统完整专家 MoE，因此 KTransformers 的现成 Mixtral 专家核不能直接表示该双阶段 FFN；后续可在同一 SGLang 服务框架下比较原模型、标准 MoE 和双阶段模型。
