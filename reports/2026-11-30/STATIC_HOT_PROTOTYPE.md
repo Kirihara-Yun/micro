@@ -39,4 +39,8 @@
 
 这解释了实际模型的 TTFT/TPOT 分化：当前 48×48 单 token 选择几乎没有可节省的时间，但完整 prefill 已有约 0.43 ms/层的 kernel 差距。随着矩阵变宽，单 token 的候选交付成本增加，热点才可能带来可观收益。此扫描只改变合成候选形状，**不构成更大训练模型的质量或端到端加速证据**。下一步应构造容量真正受限、宽候选的同质量模型，验证路由命中率和完整生成时延是否仍成立。
 
+## 与同容量 LRU 的同轨迹对照
+
+用 [对照脚本](../../experiments/research_composed_operators/compare_hot_lru.py)在**相同的两条测量轨迹**上重放每层 64 块的冷启动 LRU，并与此前从独立校准轨迹拟合的固定热点比较。解码逐步访问时，LRU miss 为 **9.40%**，固定热点为 **7.65%**：稳定的热点甚至胜过通用替换策略。完整 prefill 若按阶段、请求、位置把并行选块强行串行化，LRU miss 为 **1.91%**，固定热点为 **6.43%**。后一个结果说明位置之间有很强局部性，但真实 prefill kernel 同时处理整段 token，模拟器的串行 LRU 顺序不能直接转换为可实现的 prefill 时延。两项对照均只是选块 miss，实际执行仍采用固定热点 kernel。
+
 本地与远端测试用相同代码和 checkpoint；远端实验文件放在 `/data/qinzy/micro-tiles.K7DSKT/sglang_source`，未改写远端仓库。第一次远端冒烟因旧 `decode_v2.py` 缺少 `configure` 参数失败；将已在本地的新版放入实验目录后，短生成与完整生成均通过。冒烟原始输出在 [mapped_hot_smoke.log](mapped_hot_smoke.log)。
