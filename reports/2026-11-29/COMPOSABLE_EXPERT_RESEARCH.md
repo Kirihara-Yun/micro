@@ -73,3 +73,18 @@
 ## 4. 当前定位
 
 现有证据支持“跨组置换提高了这个小模型在等 token 条件下的验证质量”，也支持“同源两次路由让两组编号可在 A 计算前获得”。它尚未支持“相比现有 CartesianMoE/BTT-MoE 的单机推理更优”或“搬运与计算已经有效重叠”。投稿级主张需要以上配对对照与真实内存受限系统测量同时成立。
+
+## 5. GPU 按路由编号直接交付权重（后续探针）
+
+逐层 CPU 时间拆分表明：8 组、192 维、batch=8 时，选中权重写入 pinned 缓冲约 1.81 ms；复用缓冲后仍约 1.63 ms，分配本身约 0.01 ms。256 维时写入约 3.40 ms，复用后约 3.24 ms。[新分配](stage_profile_fresh.jsonl) · [复用缓冲](stage_profile_reuse.jsonl)。逐块 NumPy 复制可把 192 维的 CPU 复制降至约 1.05 ms，仍远大于设备重叠所省的 0.07 ms。[主存复制记录](host_gather.jsonl)。
+
+据此实现 [GPU 索引映射主存探针](../../experiments/research_composed_operators/probe_mapped_bank.cu)：候选表用 `cudaHostAllocMapped` 一次分配在 pinned 主存，GPU 保留路由编号，单个 CUDA kernel 从映射的候选表按编号读取选中 BF16 权重并写入 HBM。CPU 对照使用**同一个 pinned 候选表**，聚拢到 pinned 暂存，再做 H2D。CPU 对照预先知道相同编号，因此没有计入 GPU→CPU 路由回传时间。两条路径的整个输出逐字节一致。每组 60 次，前五次预热排除，以下是 CPU wall time 中位数：
+
+| 组宽、batch、候选数/组 | pinned 候选表 | 每批交付 | CPU 聚拢+H2D | GPU 直接读取 | 比值 |
+|---|---:|---:|---:|---:|---:|
+| 192、8、256 | 288 MiB | 9 MiB | 1.534 ms | 0.394 ms | **3.90×** |
+| 256、8、256 | 512 MiB | 16 MiB | 3.037 ms | 0.686 ms | **4.42×** |
+
+[192 维原始记录](mapped_192_clean.jsonl) · [256 维原始记录](mapped_256_clean.jsonl)。独立首次运行分别为 3.77×、4.71×，方向一致。编译命令：`/usr/local/cuda-12.4/bin/nvcc -O3 -std=c++17 -arch=sm_80 -ccbin /usr/bin/g++-12 probe_mapped_bank.cu -o probe_mapped_bank`。[CUDA 官方文档](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html)说明映射的 pinned 主存可由设备访问，但访问仍经过 CPU–GPU 互连。
+
+**新的系统候选：** 把 B 路由编号留在 GPU，绕开每 token 的编号回传和主存聚拢，直接按编号交付。当前数字只比较权重交付，未包含路由、A/B 计算和互连竞争；整个候选表需要固定在主存。下一步应接入真实 FFN，在固定 pinned 主存与 HBM 预算、相同 checkpoint 下比较完整推理。

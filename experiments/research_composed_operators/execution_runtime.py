@@ -21,7 +21,7 @@ GRAPH_POLICY = "resident-graph"
 RESIDENT_POLICIES = ("resident", *FUSED_POLICIES, GRAPH_POLICY)
 
 
-def select_into_staging(bank, ids, *, pin_memory):
+def select_into_staging(bank, ids, *, pin_memory, out=None):
     """Gather one selected block per stage/group into a fresh contiguous buffer.
 
     The decode route indices have shape [stages, batch, 1, groups]. A fresh pinned
@@ -37,10 +37,10 @@ def select_into_staging(bank, ids, *, pin_memory):
         + torch.arange(groups).reshape(1, 1, 1, groups) * candidates
         + ids
     ).reshape(-1)
-    selected = torch.empty(
-        (stages * batch * groups, width, width), dtype=bank.dtype,
-        pin_memory=pin_memory,
-    )
+    shape = (stages * batch * groups, width, width)
+    selected = torch.empty(shape, dtype=bank.dtype, pin_memory=pin_memory) if out is None else out
+    if selected.shape != shape or selected.dtype != bank.dtype or selected.is_pinned() != pin_memory:
+        raise ValueError("Staging output has the wrong shape, dtype or pin state")
     torch.index_select(bank.reshape(-1, width, width), 0, offsets, out=selected)
     return selected.reshape(stages, batch, 1, groups, width, width)
 

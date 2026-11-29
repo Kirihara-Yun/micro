@@ -1,0 +1,2 @@
+{"groups": 8, "width": 192, "batch": 8, "bytes": 9437184, "trials": 80, "median_ms": {"torch_index_select": 4.464476951397955, "numpy_take": 8.336381521075964, "numpy_copyto": 3.1177669297903776}}
+{"groups": 8, "width": 256, "batch": 8, "bytes": 16777216, "trials": 80, "median_ms": {"torch_index_select": 7.970947481226176, "numpy_take": 15.685814549215138, "numpy_copyto": 7.688512036111206}}

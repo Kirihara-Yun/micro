@@ -1,0 +1,1 @@
+{"width":256,"batch":8,"candidates":256,"bank_bytes":536870912,"selected_bytes":16777216,"trials":60,"cpu_gather_h2d_wall_ms":3.036750,"gpu_mapped_wall_ms":0.686397,"speedup":4.424189,"equal":true}
