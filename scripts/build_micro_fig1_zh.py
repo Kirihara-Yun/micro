@@ -160,14 +160,15 @@ path(9.55, 3.05, 10.07, 3.05, AMBER, 1.4, True)
 
 # Sequential conditional computation and explicit fixed permutation.
 text(7.00, 3.52, 5.48, 0.28, "新的专家计算路径", 15, NAVY, True)
-node(7.02, 3.97, 0.91, 0.56, "P(x)", FAINT, LINE, INK, 16)
-node(8.31, 3.97, 1.12, 0.56, "第一段 A", BLUE_PALE, BLUE, NAVY, 14)
-node(9.74, 3.97, 0.83, 0.56, "Π", GREEN_PALE, GREEN, GREEN, 20)
-node(10.90, 3.97, 1.12, 0.56, "第二段 B", AMBER_PALE, AMBER, AMBER, 14)
-node(12.33, 3.97, 0.34, 0.56, "y", FAINT, LINE, INK, 17)
-for start, stop in ((7.96, 8.28), (9.46, 9.71), (10.60, 10.87), (12.05, 12.30)):
+node(7.02, 3.97, 0.83, 0.56, "输入变换", FAINT, LINE, INK, 12)
+node(8.02, 3.97, 1.03, 0.56, "第一段 A", BLUE_PALE, BLUE, NAVY, 13)
+node(9.22, 3.97, 0.63, 0.56, "Π", GREEN_PALE, GREEN, GREEN, 20)
+node(10.02, 3.97, 1.03, 0.56, "第二段 B", AMBER_PALE, AMBER, AMBER, 13)
+node(11.22, 3.97, 0.85, 0.56, "输出投影", FAINT, LINE, INK, 12)
+node(12.24, 3.97, 0.31, 0.56, "y", FAINT, LINE, INK, 17)
+for start, stop in ((7.88, 7.99), (9.08, 9.19), (9.88, 9.99), (11.08, 11.19), (12.10, 12.21)):
     path(start, 4.25, stop, 4.25, GREEN, 1.35, True)
-text(9.64, 4.62, 1.03, 0.23, "通道置换", 11, GREEN)
+text(9.10, 4.62, 0.89, 0.23, "通道置换", 11, GREEN)
 
 # Equal-width aligned bars show a possible overlap without implying a measured gain.
 text(7.01, 4.98, 5.45, 0.23, "交付与计算可以重叠", 12, MUTED, False, PP_ALIGN.LEFT)
@@ -181,14 +182,16 @@ text(9.87, 5.28, 1.43, 0.27, "计算 B", 11, WHITE, True)
 text(8.14, 5.60, 1.67, 0.27, "准备 B 权重", 11, AMBER, True)
 
 # Formula is a shorthand for the new model, not an exact factorization of E3.
-rect(0.55, 6.24, 12.23, 0.99, FAINT, LINE, 0.9)
-rect(0.55, 6.24, 0.055, 0.99, GREEN, None)
-text(0.84, 6.37, 2.16, 0.35, "新专家计算", 16, NAVY, True, PP_ALIGN.LEFT)
-text(3.08, 6.29, 7.08, 0.46, "E(x) = Q B(x) Π A(x) P(x)", 26,
+rect(0.55, 6.20, 12.23, 1.08, FAINT, LINE, 0.9)
+rect(0.55, 6.20, 0.055, 1.08, GREEN, None)
+text(0.84, 6.40, 2.16, 0.35, "新专家计算", 16, NAVY, True, PP_ALIGN.LEFT)
+text(3.05, 6.23, 8.30, 0.37, "h(x) = SwiGLU(W_gate x, W_up x)", 20,
      INK, False, PP_ALIGN.CENTER, "Cambria Math")
-text(2.61, 6.81, 8.57, 0.26,
-     "A(x)、B(x)：根据 x 选择的参数     Π：固定通道置换     P、Q：共享变换",
-     11, MUTED)
+text(3.05, 6.59, 8.30, 0.37, "E_new(x) = W_out B(x) Π A(x) h(x)", 21,
+     INK, False, PP_ALIGN.CENTER, "Cambria Math")
+text(1.04, 7.02, 11.30, 0.20,
+     "x：当前 token 在本层的隐藏向量     A(x)、B(x)：由 x 选出的参数     Π：固定通道置换",
+     10, MUTED)
 
 prs.save(OUT)
 print(OUT)
