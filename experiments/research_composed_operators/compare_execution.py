@@ -37,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_decode_arguments(parser)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--decode-batch-size", type=int, default=1)
     parser.add_argument("--policies", nargs="+", choices=(*POLICIES, *CUDA_POLICIES, *FUSED_POLICIES, GRAPH_POLICY))
     parser.add_argument("--atol", type=float)
     parser.add_argument("--rtol", type=float)
@@ -47,7 +48,9 @@ def main():
     cuda = device.type == "cuda"
     if args.policies is None:
         args.policies = ("resident", "stage-copy", "joint-copy") if cuda else POLICIES
-    if args.rounds < 1 or len(set(args.policies)) != len(args.policies):
+    if (args.rounds < 1 or args.decode_batch_size < 1 or
+            args.requests % args.decode_batch_size or
+            len(set(args.policies)) != len(args.policies)):
         parser.error("Use positive rounds and distinct policies")
     if not cuda and set(args.policies).intersection((*CUDA_POLICIES, EXCHANGE_POLICY, GRAPH_POLICY)):
         parser.error("Pinned, fused exchange and graph comparisons require CUDA")
@@ -62,7 +65,7 @@ def main():
         model, rows, kind = load_decode_inputs(args, parser, configure=configure, fixed_stream=True)
         if kind not in ("single", "two", "two_no_swap"):
             parser.error("Execution comparison requires a composed FFN checkpoint")
-        rows = rows.unsqueeze(1)
+        rows = rows.reshape(-1, args.decode_batch_size, rows.shape[-1])
         # Check all incremental logits on the same batch of fixed sequences.
         _, logits = replay(model, rows, args.prompt_len, synchronize, capture=True)
         if base_logits is None:
@@ -91,6 +94,7 @@ def main():
         measured = np.asarray(rounds)
         result = dict(
             kind=kind, policy=policy, device=str(device), dtype=str(dtype), requests=args.requests,
+            decode_batch_size=args.decode_batch_size,
             prompt_tokens=args.prompt_len, decode_tokens_per_request=args.new_tokens - 1,
             p50_ms_by_round=np.median(measured, axis=1).tolist(),
             p95_ms_by_round=np.percentile(measured, 95, axis=1).tolist(),
@@ -100,6 +104,9 @@ def main():
         if cuda:
             result["peak_allocated_bytes"] = torch.cuda.max_memory_allocated(device)
             result["logical_transfer_bytes_per_token"] = logical_transfer_bytes(model, dtype, policy)
+            result["logical_transfer_bytes_per_step"] = logical_transfer_bytes(
+                model, dtype, policy, batch=args.decode_batch_size,
+            )
         print(json.dumps(result), flush=True)
         del model
 

@@ -10,11 +10,39 @@ from model import _router_top1, _swiglu
 
 
 POLICIES = ("resident", "stage-copy", "cpu-blocks", "joint-copy")
-CUDA_POLICIES = ("stage-pinned", "joint-pinned", "async-copy")
+CUDA_POLICIES = (
+    "stage-pinned", "joint-pinned", "async-copy",
+    "staged-joint-pinned", "staged-async-copy",
+)
+STAGED_POLICIES = ("staged-joint-pinned", "staged-async-copy")
 EXCHANGE_POLICY = "resident-fused-exchange"
 FUSED_POLICIES = ("resident-fused-router", "resident-fused-projections", EXCHANGE_POLICY)
 GRAPH_POLICY = "resident-graph"
 RESIDENT_POLICIES = ("resident", *FUSED_POLICIES, GRAPH_POLICY)
+
+
+def select_into_staging(bank, ids, *, pin_memory):
+    """Gather one selected block per stage/group into a fresh contiguous buffer.
+
+    The decode route indices have shape [stages, batch, 1, groups]. A fresh pinned
+    buffer keeps its contents stable while an asynchronous H2D copy is in flight.
+    """
+    stages, groups, candidates, width, _ = bank.shape
+    if (ids.ndim != 4 or ids.shape[0] != stages or ids.shape[2:] != (1, groups)
+            or ids.device.type != "cpu"):
+        raise ValueError("Staged selection requires CPU decode indices")
+    batch = ids.shape[1]
+    offsets = (
+        torch.arange(stages).reshape(stages, 1, 1, 1) * groups * candidates
+        + torch.arange(groups).reshape(1, 1, 1, groups) * candidates
+        + ids
+    ).reshape(-1)
+    selected = torch.empty(
+        (stages * batch * groups, width, width), dtype=bank.dtype,
+        pin_memory=pin_memory,
+    )
+    torch.index_select(bank.reshape(-1, width, width), 0, offsets, out=selected)
+    return selected.reshape(stages, batch, 1, groups, width, width)
 
 
 class RoutedFFN(nn.Module):
@@ -80,6 +108,16 @@ class RoutedFFN(nn.Module):
         return torch.einsum("bsgi,bsgio->bsgo", h, selected)
 
     def forward(self, x):
+        jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
+        pinned_decode = self.policy in CUDA_POLICIES and x.is_cuda and x.ndim == 3 and x.size(1) == 1
+        early_async = pinned_decode and self.policy == "staged-async-copy"
+        if early_async:
+            # Both routes depend on x, so issue the copies before the shared
+            # projections. They can now overlap those projections and stage A.
+            routes = [self.route(x, router) for router in self.routers]
+            ids = torch.stack([route[0] for route in routes]).to("cpu")
+            selected = select_into_staging(self.bank, ids, pin_memory=True)
+            in_flight = self.enqueue_stages(selected, x.device)
         if self.fused_projections:
             gate, up = F.linear(x, self.input_weight).chunk(2, dim=-1)
         else:
@@ -91,17 +129,18 @@ class RoutedFFN(nn.Module):
             scores = torch.stack([route[1] for route in routes], dim=-3)
             h = self.project_exchange(h, self.bank, ids, scores, self.swap_idx)
             return self.w_out(h.flatten(-2))
-        jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
-        pinned_decode = self.policy in CUDA_POLICIES and x.is_cuda and x.numel() == x.shape[-1]
-        if jointly_routed:
+        if jointly_routed and not early_async:
             routes = [self.route(x, router) for router in self.routers]
             ids = torch.stack([route[0] for route in routes]).to("cpu")
-            selected = self.bank[self.host_stages, self.host_groups, ids]
-            if pinned_decode:
+            if pinned_decode and self.policy in STAGED_POLICIES:
+                selected = select_into_staging(self.bank, ids, pin_memory=True)
+            else:
+                selected = self.bank[self.host_stages, self.host_groups, ids]
+            if pinned_decode and self.policy not in STAGED_POLICIES:
                 selected = selected.pin_memory()
-            if not pinned_decode or self.policy == "joint-pinned":
+            if not pinned_decode or self.policy in ("joint-pinned", "staged-joint-pinned"):
                 selected = selected.to(x.device)
-            elif self.policy == "async-copy":
+            elif self.policy in ("async-copy", "staged-async-copy"):
                 in_flight = self.enqueue_stages(selected, x.device)
         if self.fused_router:
             logits = F.linear(x, self.router_weight).unflatten(
@@ -113,7 +152,7 @@ class RoutedFFN(nn.Module):
             if stage:
                 h = h.flatten(-2).index_select(-1, self.swap_idx).reshape_as(h)
             if jointly_routed:
-                if pinned_decode and self.policy == "async-copy":
+                if pinned_decode and self.policy in ("async-copy", "staged-async-copy"):
                     weights, ready = in_flight[stage]
                     stream = torch.cuda.current_stream(x.device)
                     stream.wait_event(ready)
@@ -208,14 +247,14 @@ def host_weight_bytes(model):
     )
 
 
-def logical_transfer_bytes(model, dtype, policy):
+def logical_transfer_bytes(model, dtype, policy, batch=1):
     """Explicit FFN payload per incremental token on a CUDA device."""
     if policy in ("reference", *RESIDENT_POLICIES):
         return dict(device_to_host=0, host_to_device=0)
     bytes_per_value = torch.empty((), dtype=dtype).element_size()
-    keys = sum(layer.ffn.stages * layer.ffn.cfg.n_groups for layer in model.layers)
+    keys = batch * sum(layer.ffn.stages * layer.ffn.cfg.n_groups for layer in model.layers)
     elements = sum(
-        layer.ffn.stages * layer.ffn.cfg.n_groups
+        batch * layer.ffn.stages * layer.ffn.cfg.n_groups
         * layer.ffn.cfg.group_dim ** (1 if policy == "cpu-blocks" else 2)
         for layer in model.layers
     )
