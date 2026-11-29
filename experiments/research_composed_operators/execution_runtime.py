@@ -12,8 +12,9 @@ from model import _router_top1, _swiglu
 POLICIES = ("resident", "stage-copy", "cpu-blocks", "joint-copy")
 CUDA_POLICIES = (
     "stage-pinned", "joint-pinned", "async-copy",
-    "staged-joint-pinned", "staged-async-copy",
+    "staged-joint-pinned", "staged-async-copy", "mapped-pull",
 )
+MAPPED_POLICY = "mapped-pull"
 STAGED_POLICIES = ("staged-joint-pinned", "staged-async-copy")
 EXCHANGE_POLICY = "resident-fused-exchange"
 FUSED_POLICIES = ("resident-fused-router", "resident-fused-projections", EXCHANGE_POLICY)
@@ -77,6 +78,8 @@ class RoutedFFN(nn.Module):
         self.register_buffer("swap_idx", ffn.swap_idx if dual else None, persistent=False)
         tables = (ffn.blocks1, ffn.blocks2) if dual else (ffn.blocks,)
         bank = torch.stack(tuple(table.detach().to(device="cpu", dtype=dtype) for table in tables))
+        if policy == MAPPED_POLICY:
+            bank = bank.pin_memory()
         if policy in RESIDENT_POLICIES:
             self.register_buffer("bank", bank, persistent=False)
         else:
@@ -111,6 +114,19 @@ class RoutedFFN(nn.Module):
         jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
         pinned_decode = self.policy in CUDA_POLICIES and x.is_cuda and x.ndim == 3 and x.size(1) == 1
         early_async = pinned_decode and self.policy == "staged-async-copy"
+        mapped_pull = self.policy == MAPPED_POLICY and x.is_cuda
+        if mapped_pull:
+            from mapped_bank import select_mapped
+
+            routes = [self.route(x, router) for router in self.routers]
+            if self.copy_stream is None:
+                self.copy_stream = torch.cuda.Stream(device=x.device)
+            self.copy_stream.wait_stream(torch.cuda.current_stream(x.device))
+            mapped_weights, mapped_ready = [], []
+            with torch.cuda.stream(self.copy_stream):
+                for stage, route in enumerate(routes):
+                    mapped_weights.append(select_mapped(self.bank, route[0], stage))
+                    mapped_ready.append(self.copy_stream.record_event())
         if early_async:
             # Both routes depend on x, so issue the copies before the shared
             # projections. They can now overlap those projections and stage A.
@@ -129,7 +145,7 @@ class RoutedFFN(nn.Module):
             scores = torch.stack([route[1] for route in routes], dim=-3)
             h = self.project_exchange(h, self.bank, ids, scores, self.swap_idx)
             return self.w_out(h.flatten(-2))
-        if jointly_routed and not early_async:
+        if jointly_routed and not early_async and not mapped_pull:
             routes = [self.route(x, router) for router in self.routers]
             ids = torch.stack([route[0] for route in routes]).to("cpu")
             if pinned_decode and self.policy in STAGED_POLICIES:
@@ -151,7 +167,12 @@ class RoutedFFN(nn.Module):
         for stage in range(self.stages):
             if stage:
                 h = h.flatten(-2).index_select(-1, self.swap_idx).reshape_as(h)
-            if jointly_routed:
+            if mapped_pull:
+                stream = torch.cuda.current_stream(x.device)
+                stream.wait_event(mapped_ready[stage])
+                mapped_weights[stage].record_stream(stream)
+                h = self.multiply(h, mapped_weights[stage]) * routes[stage][1]
+            elif jointly_routed:
                 if pinned_decode and self.policy in ("async-copy", "staged-async-copy"):
                     weights, ready = in_flight[stage]
                     stream = torch.cuda.current_stream(x.device)
@@ -259,5 +280,7 @@ def logical_transfer_bytes(model, dtype, policy, batch=1):
         for layer in model.layers
     )
     payload = elements * bytes_per_value
+    if policy == MAPPED_POLICY:
+        return dict(device_to_host=0, host_to_device=0, kernel_read_bytes=payload)
     return dict(device_to_host=8 * keys + (payload if policy == "cpu-blocks" else 0),
                 host_to_device=payload)

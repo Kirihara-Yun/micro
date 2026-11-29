@@ -88,3 +88,17 @@
 [192 维原始记录](mapped_192_clean.jsonl) · [256 维原始记录](mapped_256_clean.jsonl)。独立首次运行分别为 3.77×、4.71×，方向一致。编译命令：`/usr/local/cuda-12.4/bin/nvcc -O3 -std=c++17 -arch=sm_80 -ccbin /usr/bin/g++-12 probe_mapped_bank.cu -o probe_mapped_bank`。[CUDA 官方文档](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html)说明映射的 pinned 主存可由设备访问，但访问仍经过 CPU–GPU 互连。
 
 **新的系统候选：** 把 B 路由编号留在 GPU，绕开每 token 的编号回传和主存聚拢，直接按编号交付。当前数字只比较权重交付，未包含路由、A/B 计算和互连竞争；整个候选表需要固定在主存。下一步应接入真实 FFN，在固定 pinned 主存与 HBM 预算、相同 checkpoint 下比较完整推理。
+
+## 6. 接入真实 FFN：首次端到端收益
+
+已将 CUDA 映射主存选块接入 [执行层](../../experiments/research_composed_operators/execution_runtime.py) 和 [扩展](../../experiments/research_composed_operators/mapped_bank_extension.cu)。`mapped-pull` 在 GPU 上得到 A/B 路由编号，拷贝流依次按编号拉取两阶段选中权重；计算流先执行共享投影，分别等 A/B 的 ready event 后执行各阶段。没有 GPU→CPU 路由编号回传，也没有 CPU 选块临时缓冲。两个阶段仍保持原模型的算术和固定置换。
+
+同一 100M token 双阶段 checkpoint、A100 BF16、8 个固定请求合成 batch=8、128 token 提示和每请求 63 个增量 token，三轮测量。短序列冒烟及两次完整测量均与参考实现的逐次 logits 完全一致。交换策略测量顺序后，结果如下；数值为各次三轮 P50 的中位数，单位 ms/批步：
+
+| 策略 | 第一次 | 换序复测 |
+|---|---:|---:|
+| 候选表 GPU 常驻 | 5.191 | 5.125 |
+| CPU 选块 + pinned 同步 H2D | 6.122 | 6.001 |
+| GPU 路由编号 + 映射主存直接选块 | **5.352** | **5.417** |
+
+映射主存路径相对同一批权重的 CPU 选块路径降低 **12.6% / 9.7%** 的解码 P50；相对常驻权重的执行路径多约 0.16 / 0.29 ms。[首轮原始记录](mapped_model_batch8.jsonl) · [换序复测](mapped_model_batch8_repeat.jsonl) · [冒烟](mapped_model_smoke.jsonl)。候选表不驻留 HBM，但当前小模型总候选表约 6.75 MiB，本身很容易常驻；因此这里的贡献是**把内存受限执行路径的交付开销显著压低**，还需要扩大模型与候选池来检验实际容量受限收益。所有实验边界和风险统一保留在本日志。

@@ -39,3 +39,5 @@ python compare_execution.py --checkpoint logs/v2_swap_ablation_two_20261123/late
 CUDA 默认测全驻留、逐阶段和联合同步。用 `--policies cpu-blocks` 单独检查跨设备路径；此路径在 A100 BF16 先导实验中超出了默认容差。显式传入 `--policies stage-pinned joint-pinned async-copy` 可比较 batch=1 decode 的三个额外对照。三组都一次计算路由、读取同一批选中矩阵并 pin。分别逐阶段同步搬运、整批同步搬运、分阶段异步搬运。异步用一个 copy stream 按阶段提交，计算流只等待当前阶段的数据。Prefill 使用同步联合路径。实验结果与 DAC 接入顺序见 [工作仓方案](DAC27_TO_MICRO.md)。
 
 `staged-joint-pinned` 和 `staged-async-copy` 把选中的 CPU 候选直接写入新 pinned 缓冲，省去对临时 pageable 张量的再次 pin。后一策略还在共享投影前提交两阶段传输。`--decode-batch-size` 将相同数量的固定请求按批执行；它不改变逐请求的提示和目标 token。两种 staged 路径与参考增量 logits 在 A100 BF16 上逐次相同。当前 48 维条件块的端到端异步路径仍慢于同步路径，见 [研究记录](../../reports/2026-11-29/COMPOSABLE_EXPERT_RESEARCH.md)。
+
+`mapped-pull` 把候选表固定在主存，使用 GPU 路由编号和 CUDA 映射主存 kernel 直接交付选中权重。首次运行编译 `mapped_bank_extension.cu`；A100 环境设置 `CUDA_HOME=/usr/local/cuda-12.4`、`CUDAHOSTCXX=/usr/bin/g++-12` 和 `TORCH_CUDA_ARCH_LIST=8.0`。入口沿用 `compare_execution.py --policies mapped-pull staged-joint-pinned`。完整对照及复现条件见同一份[本地研究记录](../../reports/2026-11-29/COMPOSABLE_EXPERT_RESEARCH.md)。
