@@ -185,9 +185,9 @@ text(8.14, 5.60, 1.67, 0.27, "准备 B 权重", 11, AMBER, True)
 rect(0.55, 6.20, 12.23, 1.08, FAINT, LINE, 0.9)
 rect(0.55, 6.20, 0.055, 1.08, GREEN, None)
 text(0.84, 6.40, 2.16, 0.35, "新专家计算", 16, NAVY, True, PP_ALIGN.LEFT)
-text(3.05, 6.23, 8.30, 0.37, "h(x) = SwiGLU(W_gate x, W_up x)", 20,
+text(3.05, 6.23, 8.30, 0.37, "h(x) = SwiGLU(W_gate(x), W_up(x))", 20,
      INK, False, PP_ALIGN.CENTER, "Cambria Math")
-text(3.05, 6.59, 8.30, 0.37, "E_new(x) = W_out B(x) Π A(x) h(x)", 21,
+text(3.05, 6.59, 8.30, 0.37, "E_new(x) = W_out{B(x) Π A(x) h(x)}", 21,
      INK, False, PP_ALIGN.CENTER, "Cambria Math")
 text(1.04, 7.02, 11.30, 0.20,
      "x：当前 token 在本层的隐藏向量     A(x)、B(x)：由 x 选出的参数     Π：固定通道置换",
