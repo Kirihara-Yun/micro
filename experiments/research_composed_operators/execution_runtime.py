@@ -1,6 +1,9 @@
 """Exact routing and placement controls for the composed FFNs."""
 
+import os
 from threading import get_ident
+
+import numpy as np
 
 import torch
 from torch import nn
@@ -12,9 +15,10 @@ from model import _router_top1, _swiglu
 POLICIES = ("resident", "stage-copy", "cpu-blocks", "joint-copy")
 CUDA_POLICIES = (
     "stage-pinned", "joint-pinned", "async-copy",
-    "staged-joint-pinned", "staged-async-copy", "mapped-pull",
+    "staged-joint-pinned", "staged-async-copy", "mapped-pull", "mapped-hot",
 )
 MAPPED_POLICY = "mapped-pull"
+MAPPED_HOT_POLICY = "mapped-hot"
 STAGED_POLICIES = ("staged-joint-pinned", "staged-async-copy")
 EXCHANGE_POLICY = "resident-fused-exchange"
 FUSED_POLICIES = ("resident-fused-router", "resident-fused-projections", EXCHANGE_POLICY)
@@ -47,7 +51,7 @@ def select_into_staging(bank, ids, *, pin_memory, out=None):
 
 
 class RoutedFFN(nn.Module):
-    def __init__(self, ffn, policy, dtype):
+    def __init__(self, ffn, policy, dtype, *, hot_keys=None):
         super().__init__()
         self.cfg = ffn.cfg
         self.policy = policy
@@ -78,13 +82,26 @@ class RoutedFFN(nn.Module):
         self.register_buffer("swap_idx", ffn.swap_idx if dual else None, persistent=False)
         tables = (ffn.blocks1, ffn.blocks2) if dual else (ffn.blocks,)
         bank = torch.stack(tuple(table.detach().to(device="cpu", dtype=dtype) for table in tables))
-        if policy == MAPPED_POLICY:
+        if policy in (MAPPED_POLICY, MAPPED_HOT_POLICY):
             bank = bank.pin_memory()
         if policy in RESIDENT_POLICIES:
             self.register_buffer("bank", bank, persistent=False)
         else:
             # Kept as an ordinary tensor so module.to(cuda) leaves it on the host.
             self.bank = bank
+        if policy == MAPPED_HOT_POLICY:
+            if dtype != torch.bfloat16 or hot_keys is None:
+                raise ValueError("mapped-hot requires BF16 and explicit hot candidate keys")
+            keys = torch.as_tensor(hot_keys, dtype=torch.int64).flatten()
+            bank_blocks = bank.size(0) * bank.size(1) * bank.size(2)
+            if (keys.numel() == 0 or keys.unique().numel() != keys.numel()
+                    or keys.min() < 0 or keys.max() >= bank_blocks):
+                raise ValueError("Invalid hot candidate layout")
+            slots = torch.full(bank.shape[:3], -1, dtype=torch.int32)
+            slots.flatten()[keys] = torch.arange(keys.numel(), dtype=torch.int32)
+            hot = bank.reshape(bank_blocks, *bank.shape[-2:]).index_select(0, keys)
+            self.register_buffer("hot_bank", hot, persistent=False)
+            self.register_buffer("hot_slots", slots, persistent=False)
         groups = torch.arange(self.cfg.n_groups)
         self.register_buffer("groups", groups, persistent=False)
         self.host_groups = groups
@@ -114,9 +131,12 @@ class RoutedFFN(nn.Module):
         jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
         pinned_decode = self.policy in CUDA_POLICIES and x.is_cuda and x.ndim == 3 and x.size(1) == 1
         early_async = pinned_decode and self.policy == "staged-async-copy"
-        mapped_pull = self.policy == MAPPED_POLICY and x.is_cuda
+        mapped_pull = self.policy in (MAPPED_POLICY, MAPPED_HOT_POLICY) and x.is_cuda
         if mapped_pull:
-            from mapped_bank import select_mapped
+            if self.policy == MAPPED_POLICY:
+                from mapped_bank import select_mapped
+            else:
+                from mapped_hot import select_mapped_hot
 
             routes = [self.route(x, router) for router in self.routers]
             if self.copy_stream is None:
@@ -125,7 +145,13 @@ class RoutedFFN(nn.Module):
             mapped_weights, mapped_ready = [], []
             with torch.cuda.stream(self.copy_stream):
                 for stage, route in enumerate(routes):
-                    mapped_weights.append(select_mapped(self.bank, route[0], stage))
+                    if self.policy == MAPPED_HOT_POLICY:
+                        weights = select_mapped_hot(
+                            self.bank, route[0], stage, self.hot_bank, self.hot_slots
+                        )
+                    else:
+                        weights = select_mapped(self.bank, route[0], stage)
+                    mapped_weights.append(weights)
                     mapped_ready.append(self.copy_stream.record_event())
         if early_async:
             # Both routes depend on x, so issue the copies before the shared
@@ -255,8 +281,18 @@ def install_policy(model, kind, dtype, *, policy):
         *POLICIES, *CUDA_POLICIES, *FUSED_POLICIES, GRAPH_POLICY
     ):
         raise ValueError("Unsupported model kind or execution policy")
-    for layer in model.layers:
-        ffn = RoutedFFN(layer.ffn, "resident" if policy == GRAPH_POLICY else policy, dtype)
+    layout = None
+    if policy == MAPPED_HOT_POLICY:
+        path = os.environ.get("MICRO_HOT_LAYOUT")
+        if not path:
+            raise ValueError("Set MICRO_HOT_LAYOUT to a fitted static-hot NPZ")
+        with np.load(path, allow_pickle=False) as archive:
+            layout = archive["selected"].copy()
+        if layout.ndim != 2 or layout.shape[0] != len(model.layers):
+            raise ValueError("Hot layout layer count does not match model")
+    for index, layer in enumerate(model.layers):
+        ffn = RoutedFFN(layer.ffn, "resident" if policy == GRAPH_POLICY else policy,
+                        dtype, hot_keys=None if layout is None else layout[index])
         layer.ffn = GraphDecodeFFN(ffn) if policy == GRAPH_POLICY else ffn
 
 
@@ -280,6 +316,9 @@ def logical_transfer_bytes(model, dtype, policy, batch=1):
         for layer in model.layers
     )
     payload = elements * bytes_per_value
+    if policy == MAPPED_HOT_POLICY:
+        return dict(device_to_host=0, host_to_device=0,
+                    kernel_read_bytes_upper_bound=payload)
     if policy == MAPPED_POLICY:
         return dict(device_to_host=0, host_to_device=0, kernel_read_bytes=payload)
     return dict(device_to_host=8 * keys + (payload if policy == "cpu-blocks" else 0),

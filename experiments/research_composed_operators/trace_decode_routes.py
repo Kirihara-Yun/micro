@@ -13,7 +13,7 @@ from model_v2 import CausalTransformer, KVCache
 
 
 def trace_decode(checkpoint, data_path, output, *, rows, prompt_len, new_tokens,
-                 batch_size, mode, device, bf16, seed):
+                 batch_size, mode, device, bf16, seed, sampling="random"):
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     settings = state["settings"]
     if settings["kind"] not in ("two", "two_no_swap"):
@@ -30,7 +30,12 @@ def trace_decode(checkpoint, data_path, output, *, rows, prompt_len, new_tokens,
     if cfg.n_candidates > np.iinfo(np.uint16).max:
         raise ValueError("uint16 trace cannot represent this many candidates")
 
-    row_ids = np.random.default_rng(seed).choice(len(data), size=rows, replace=False)
+    if sampling == "first":
+        row_ids = np.arange(rows)
+    elif sampling == "random":
+        row_ids = np.random.default_rng(seed).choice(len(data), size=rows, replace=False)
+    else:
+        raise ValueError("sampling must be first or random")
     input_stream = np.asarray(data[row_ids, :total_length], dtype=np.int64)
     model = CausalTransformer(cfg, settings["kind"])
     model.load_state_dict(state["model"])
@@ -94,6 +99,7 @@ def trace_decode(checkpoint, data_path, output, *, rows, prompt_len, new_tokens,
         "n_layers": cfg.n_layers, "n_groups": cfg.n_groups,
         "n_candidates": cfg.n_candidates, "dtype": "bfloat16" if bf16 else "float32",
         "row_ids": row_ids.tolist(), "seed": seed,
+        "sampling": sampling,
         "forward_mode": "greedy KV decode" if mode == "greedy" else "fixed-token KV decode",
         "access_order": "decode_batch_stage_major",
         "trace_order": ["layer", "stage", "row", "generation_step", "group"],
@@ -119,12 +125,13 @@ def main():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--bf16", action="store_true")
     parser.add_argument("--seed", type=int, default=20261129)
+    parser.add_argument("--sampling", choices=("first", "random"), default="random")
     args = parser.parse_args()
     print(json.dumps(trace_decode(
         args.checkpoint, args.data, args.output, rows=args.rows,
         prompt_len=args.prompt_len, new_tokens=args.new_tokens,
         batch_size=args.batch_size, mode=args.mode, device=args.device,
-        bf16=args.bf16, seed=args.seed,
+        bf16=args.bf16, seed=args.seed, sampling=args.sampling,
     )), flush=True)
 
 

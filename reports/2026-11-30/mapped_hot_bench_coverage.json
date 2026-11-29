@@ -1,0 +1,54 @@
+{
+  "layout": "reports\\2026-11-30\\static_hot_64_per_layer.npz",
+  "trace": "reports\\2026-11-30\\mapped_hot_bench_first8_greedy.npz",
+  "layout_sha256": "923e257d34440436103da091347a201e559e44fd1067db53021a56519e3cf20e",
+  "forward_mode": "greedy KV decode",
+  "rows": 8,
+  "steps": 64,
+  "block_bytes": 4608,
+  "hot_capacity_bytes": 1769472,
+  "full_bank_bytes": 7077888,
+  "accesses": 49152,
+  "host_reads": 3762,
+  "host_read_fraction": 0.0765380859375,
+  "logical_host_read_bytes": 17335296,
+  "logical_all_mapped_bytes": 226492416,
+  "per_layer": [
+    {
+      "layer": 0,
+      "accesses": 8192,
+      "hot_hits": 8167,
+      "host_reads": 25
+    },
+    {
+      "layer": 1,
+      "accesses": 8192,
+      "hot_hits": 8006,
+      "host_reads": 186
+    },
+    {
+      "layer": 2,
+      "accesses": 8192,
+      "hot_hits": 6980,
+      "host_reads": 1212
+    },
+    {
+      "layer": 3,
+      "accesses": 8192,
+      "hot_hits": 7300,
+      "host_reads": 892
+    },
+    {
+      "layer": 4,
+      "accesses": 8192,
+      "hot_hits": 7450,
+      "host_reads": 742
+    },
+    {
+      "layer": 5,
+      "accesses": 8192,
+      "hot_hits": 7487,
+      "host_reads": 705
+    }
+  ]
+}
