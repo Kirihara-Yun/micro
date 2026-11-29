@@ -117,3 +117,16 @@
 | 8 | GPU 编号 + 映射主存 | **9.90 / 10.12 ms** | **5.39 / 5.37 ms** | **349.74 / 348.70 ms** |
 
 batch=8 的两组数字为原顺序与换序复测。[batch=1 原始记录](generation_batch1.jsonl) · [batch=8 原顺序](generation_batch8.jsonl) · [batch=8 换序](generation_batch8_repeat.jsonl)。该路径把 batch=8 的首 token 等待从约 413 ms 降到约 10 ms，完整 64-token 生成从约 0.80 s 降到约 0.35 s。它与原来的固定 token 回放属于不同实验；上述表格才包含真实生成的 TTFT/TPOT。后续研究应扩大候选池和参数规模，并加入更强的主存交付实现；这些实验设计边界只在本地日志维护。
+
+## 8. 更强主存基线与候选池扩容
+
+先把 CPU 路径的 prefill 选块也改为直接写入 pinned 缓冲，避免先分配大型 pageable 选中张量再 pin。对已训练 29.83M 参数 checkpoint，batch=8、128-token prompt、生成 64 token，强 CPU 路径的 TTFT 为 **110.59 ms**、TPOT 为 **6.097 ms/批步**、总生成时延 **495.50 ms**；同场 GPU 映射主存路径分别为 **9.18 ms、5.320 ms、344.69 ms**，常驻路径为 **5.89 ms、5.031 ms、323.15 ms**。输出 token 哈希一致。先前 413 ms 的 CPU TTFT 是较弱 prefill 实现的结果，后续对照采用此更强实现。[强基线原始记录](generation_batch8_strong.jsonl)。
+
+再用 [确定性形状检查点生成器](../../experiments/research_composed_operators/make_shape_checkpoint.py)构造 1536 维、8 组、组宽 192、两层的同结构模型，只改每组候选数 64→256。这里使用未训练参数，目的仅是查看执行成本随候选池容量如何变化，不用于质量结论。两个模型在每种执行策略内完成相同的 greedy 生成和参考输出核对。batch=8、64-token prompt、生成 32 token、两轮结果如下：
+
+| 候选数/组 | BF16 候选表 | GPU 映射主存 TTFT | GPU 映射主存 TPOT | CPU 交付 TPOT | 常驻 TPOT |
+|---:|---:|---:|---:|---:|---:|
+| 64 | 144 MiB | 49.47 ms | 2.015 ms | 6.299 ms | 1.888 ms |
+| 256 | 576 MiB | 49.89 ms | 1.983 ms | 6.391 ms | 1.833 ms |
+
+[64 候选原始记录](shape_n64_generation.jsonl) · [256 候选原始记录](shape_n256_generation.jsonl)。在此规模和分布下，扩大候选池四倍没有显著拉长 GPU 按编号交付的 TTFT/TPOT；两次均只读取路由实际选中的权重。候选表固定在主存中的容量随候选数增长，完整模型的质量和更大容量区间仍需单独研究。
