@@ -203,7 +203,7 @@ class TwoStageFFN(nn.Module):
         sel = blocks[torch.arange(G, device=x.device)[None, None, :], ids]
         out = torch.einsum("bsgi,bsgio->bsgo", h, sel)
         p = prob.gather(-1, ids.unsqueeze(-1)).unsqueeze(-1).squeeze(-1)
-        out = out * p
+        out = out * p.to(out.dtype)
         return out.view(B, S, G * gd)
 
     def forward(self, x: torch.Tensor):

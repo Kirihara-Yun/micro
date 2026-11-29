@@ -5,10 +5,23 @@ import json
 
 import numpy as np
 import torch
+from torch import nn
+from torch.nn import functional as F
 
 from model import ModelConfig
 from model_v2 import CausalTransformer, KVCache
 from streaminfer_single_gpu import Request, SingleGPUQueueExecutor
+
+
+class FP32Router(nn.Module):
+    """Keep expert arithmetic BF16 while evaluating router logits in FP32."""
+
+    def __init__(self, router):
+        super().__init__()
+        self.router = router.float()
+
+    def forward(self, x):
+        return F.linear(x.float(), self.router.weight, self.router.bias)
 
 
 @torch.inference_mode()
@@ -18,6 +31,7 @@ def main():
     parser.add_argument("--data", required=True)
     parser.add_argument("--steps", type=int, default=8)
     parser.add_argument("--fp32", action="store_true")
+    parser.add_argument("--fp32-router", action="store_true")
     args = parser.parse_args()
     state = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     settings = state["settings"]
@@ -27,6 +41,10 @@ def main():
     model = CausalTransformer(cfg, "two")
     model.load_state_dict(state["model"])
     model = model.to(device="cuda", dtype=torch.float32 if args.fp32 else torch.bfloat16).eval()
+    if args.fp32_router:
+        for layer in model.layers:
+            layer.ffn.router1 = FP32Router(layer.ffn.router1)
+            layer.ffn.router2 = FP32Router(layer.ffn.router2)
     data = np.load(args.data, mmap_mode="r")
     lengths = (32, 48, 64)
     if data.shape[0] < len(lengths) or cfg.context < max(lengths) + args.steps:
@@ -97,6 +115,7 @@ def main():
     for hook in hooks:
         hook.remove()
     print(json.dumps({"requests": len(requests), "steps": args.steps,
+                      "fp32_router": args.fp32_router,
                       "prefix_lengths": lengths, "max_abs_logit_error": maximum,
                       "argmax_mismatches": total_mismatch,
                       "route_mismatches": route_mismatch,
