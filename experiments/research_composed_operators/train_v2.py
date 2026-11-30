@@ -54,6 +54,20 @@ def run(args, *, candidates=None):
                           n_candidates=4, n_experts=4, moe_intermediate=32, seed=args.seed)
     if candidates is not None:
         cfg = replace(cfg, n_candidates=candidates)
+    if args.d_model is not None:
+        cfg = replace(cfg, d_model=args.d_model)
+    if args.n_groups is not None:
+        cfg = replace(cfg, n_groups=args.n_groups)
+    if args.group_dim is not None:
+        cfg = replace(cfg, group_dim=args.group_dim)
+    if args.n_heads is not None:
+        cfg = replace(cfg, n_heads=args.n_heads)
+    if args.moe_intermediate is not None:
+        cfg = replace(cfg, moe_intermediate=args.moe_intermediate)
+    if cfg.d_model != cfg.n_groups * cfg.group_dim:
+        raise ValueError("d_model must equal n_groups * group_dim")
+    if cfg.d_model % cfg.n_heads or cfg.group_dim % cfg.n_groups:
+        raise ValueError("heads must divide d_model and groups must divide group_dim")
     model = CausalTransformer(cfg, args.kind).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=0.1)
     precision = torch.bfloat16 if args.bf16 else torch.float32
@@ -140,6 +154,11 @@ def main():
     parser.add_argument("--bf16", action="store_true")
     parser.add_argument("--tiny", action="store_true", help="Use 64-token vocabulary for smoke checks")
     parser.add_argument("--candidates", type=int, help="Override the number of candidates per conditional group")
+    parser.add_argument("--d-model", type=int)
+    parser.add_argument("--n-groups", type=int)
+    parser.add_argument("--group-dim", type=int)
+    parser.add_argument("--n-heads", type=int)
+    parser.add_argument("--moe-intermediate", type=int)
     args = parser.parse_args()
     if min(args.steps, args.batch, args.accum, args.eval_every, args.eval_batches) < 1 or args.warmup < 0:
         parser.error("Steps, batch, accumulation and evaluation sizes must be positive")
