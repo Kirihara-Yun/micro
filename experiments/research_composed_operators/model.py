@@ -34,6 +34,8 @@ class ModelConfig:
     # 标准 MoE
     n_experts: int = 8
     moe_intermediate: int = 384
+    moe_gate_scale: float = 1.0
+    moe_down_init_scale: float = 1.0
     # 门控
     router_temp: float = 1.0
     load_balance_coef: float = 0.0
@@ -97,14 +99,15 @@ class StandardMoEFFN(nn.Module):
         std = 0.02
         nn.init.normal_(self.gate, std=std)
         nn.init.normal_(self.up, std=std)
-        nn.init.normal_(self.down, std=std / math.sqrt(2 * self.cfg.n_experts))
+        nn.init.normal_(self.down, std=(std / math.sqrt(2 * self.cfg.n_experts))
+                        * self.cfg.moe_down_init_scale)
         nn.init.normal_(self.router.weight, std=0.02)
 
     def forward(self, x: torch.Tensor):
         # x: [B, S, d]
         logits = self.router(x)                     # [B, S, E]
         prob, ids = _router_top1(logits, self.cfg.router_temp)  # prob [B,S,E], ids [B,S]
-        p = prob.gather(-1, ids.unsqueeze(-1))       # [B, S, 1]
+        p = prob.gather(-1, ids.unsqueeze(-1)) * self.cfg.moe_gate_scale
         # 只计算选中的专家
         B, S, d = x.shape
         g = torch.einsum("bsd,edm->bsem", x, self.gate)   # [B,S,E,m]

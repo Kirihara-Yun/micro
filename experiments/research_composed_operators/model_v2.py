@@ -19,7 +19,7 @@ class Top1MoE(Top1MoEReference):
         gate = self.gate.index_select(0, index).squeeze(0)
         up = self.up.index_select(0, index).squeeze(0)
         down = self.down.index_select(0, index).squeeze(0)
-        weight = probabilities.gather(-1, ids.unsqueeze(-1))
+        weight = probabilities.gather(-1, ids.unsqueeze(-1)) * self.cfg.moe_gate_scale
         return ((_swiglu(x @ gate, x @ up) @ down) * weight).to(x.dtype)
 
 

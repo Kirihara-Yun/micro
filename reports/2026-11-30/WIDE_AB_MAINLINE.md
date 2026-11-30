@@ -28,3 +28,9 @@ BF16 一步训练和验证两变体均通过。batch 8、4 步校准的稳态结
 1. 50M tokens 后比较 NLL 曲线与终点；若 A/B 明显差于标准 MoE，先优化模型/训练，不用系统速度掩盖质量损失。
 2. 若质量接近，测 192 维真实 checkpoint 的顺序交付与 B 预取；强系统基线必须包含“联合路由/交付”和常驻路径。
 3. 若局部重叠仍未转化为端到端收益，拆分路由回传、主机选块、DMA、A/B 核与框架提交开销；再决定是否实现单卡请求队列。
+
+## 进行中的对照修正（同日）
+
+原始 MoE 到 3,270 万 tokens 的验证 NLL 仍约 6.477；同预算 A/B 为 5.305。检查发现当前 top-1 MoE 的所选专家输出乘以约 `1/8` 的 softmax 概率，`down` 矩阵又按 `1/sqrt(2E)` 缩小初始化；而 A/B 初始化特意用候选数补偿了门控缩放。因此这条参数匹配 MoE 可能被初始化和门控幅度削弱，不能直接把质量差距归因于 A/B 结构。
+
+为保留原始跑次，新增可选的 `moe_gate_scale` 与 `moe_down_init_scale`，默认值都是 1、不改变既有 checkpoint。新增对照取 8 与 4，在相同初始随机权重下将 MoE FFN 初始输出放大 32 倍，同时保留 router 梯度；[CPU 审计](../../experiments/research_composed_operators/audit_moe_scale.py)通过。该对照脚本[排队运行](../../experiments/research_composed_operators/run_wide192_moe_scaled.sh)：等待原始 MoE 完成后，再按同样的 50M tokens、数据和 seed 重训。这个幅度修正是更强对照的第一步，仍需看完整 NLL 曲线和与常见 MoE 门控实现的关系。

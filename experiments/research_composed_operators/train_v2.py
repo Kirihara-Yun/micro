@@ -64,6 +64,10 @@ def run(args, *, candidates=None):
         cfg = replace(cfg, n_heads=args.n_heads)
     if args.moe_intermediate is not None:
         cfg = replace(cfg, moe_intermediate=args.moe_intermediate)
+    if args.moe_gate_scale is not None:
+        cfg = replace(cfg, moe_gate_scale=args.moe_gate_scale)
+    if args.moe_down_init_scale is not None:
+        cfg = replace(cfg, moe_down_init_scale=args.moe_down_init_scale)
     if cfg.d_model != cfg.n_groups * cfg.group_dim:
         raise ValueError("d_model must equal n_groups * group_dim")
     if cfg.d_model % cfg.n_heads or cfg.group_dim % cfg.n_groups:
@@ -159,11 +163,16 @@ def main():
     parser.add_argument("--group-dim", type=int)
     parser.add_argument("--n-heads", type=int)
     parser.add_argument("--moe-intermediate", type=int)
+    parser.add_argument("--moe-gate-scale", type=float)
+    parser.add_argument("--moe-down-init-scale", type=float)
     args = parser.parse_args()
     if min(args.steps, args.batch, args.accum, args.eval_every, args.eval_batches) < 1 or args.warmup < 0:
         parser.error("Steps, batch, accumulation and evaluation sizes must be positive")
     if args.candidates is not None and (args.candidates < 1 or args.kind == "moe"):
         parser.error("Candidate overrides require a composed variant and a positive count")
+    if (args.moe_gate_scale is not None and args.moe_gate_scale <= 0) or (
+            args.moe_down_init_scale is not None and args.moe_down_init_scale <= 0):
+        parser.error("MoE scaling factors must be positive")
     run(args, candidates=args.candidates)
 
 

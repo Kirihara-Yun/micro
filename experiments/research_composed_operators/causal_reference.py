@@ -22,7 +22,8 @@ class Top1MoEReference(StandardMoEFFN):
     def forward(self, x):
         flat = x.reshape(-1, x.size(-1))
         probabilities, ids = _router_top1(self.router(flat), self.cfg.router_temp)
-        selected_probability = probabilities.gather(1, ids[:, None])
+        selected_probability = (probabilities.gather(1, ids[:, None])
+                                * self.cfg.moe_gate_scale)
         output = torch.zeros_like(flat)
         for expert_id in range(self.cfg.n_experts):
             rows = (ids == expert_id).nonzero(as_tuple=True)[0]
