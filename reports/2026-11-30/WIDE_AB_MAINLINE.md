@@ -47,6 +47,8 @@ BF16 一步训练和验证两变体均通过。batch 8、4 步校准的稳态结
 
 同一 256 维 A/B checkpoint 的隔离 GPU 贪心生成：batch 8、prompt 32、new 32、3 rounds，四路径生成 token 哈希完全相同。resident TTFT/TPOT P50 = **17.47/5.14 ms**，staged-joint-pinned = **730.81/29.64 ms**，staged-async-copy = **728.34/26.72 ms**。异步搬运相对联合同步搬运 TPOT 降约 9.9%，但现有 host 选块/交付原型仍是主要障碍。这只是同模型的执行策略测量，尚未与同显存预算的强卸载基线比较。
 
+为隔离有效 batch 的影响，远端已启动 `wide256_batch8_probe`：256 维 A/B、`batch=4, accum=2`，保持原数据与 seed，采用与 192 维相同的每步 4,088 target tokens、12,231 步 LR 日程及 500 步 warmup；先在第 1,000 步（4.088M tokens）停止并验证。与原 256 维 batch 4 实验在同 token 点比较，判断 batch/更新次数是否是质量差距的重要来源。启动时确认进程运行、显存足够；结果尚待返回。
+
 ## 进行中的对照修正（同日）
 
 原始 MoE 到 3,270 万 tokens 的验证 NLL 仍约 6.477；同预算 A/B 为 5.305。检查发现当前 top-1 MoE 的所选专家输出乘以约 `1/8` 的 softmax 概率，`down` 矩阵又按 `1/sqrt(2E)` 缩小初始化；而 A/B 初始化特意用候选数补偿了门控缩放。因此这条参数匹配 MoE 可能被初始化和门控幅度削弱，不能直接把质量差距归因于 A/B 结构。
