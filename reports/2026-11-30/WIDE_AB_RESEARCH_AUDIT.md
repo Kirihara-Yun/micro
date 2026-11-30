@@ -12,6 +12,8 @@
 
 原始 MoE 50M tokens 终点验证 NLL 6.320，A/B 为 5.137。幅度修正 MoE 12.264M tokens 的验证 NLL 6.271；同预算原始 MoE 6.482，A/B 5.744。这个修正改善了 MoE，尚不能说明差距最终是否还在。激活匹配对照[任务脚本](../../experiments/research_composed_operators/run_wide192_moe_active_matched.sh)已排队：幅度修正 MoE 结束后先做一步显存/反向冒烟，再跑同样 50M tokens。两条新增 MoE 都采用单 seed，作用是筛选质量前沿，不是显著性结论。
 
+实现审查确认 `train_v2.py` 实例化 `model_v2.CausalTransformer`，其 MoE 被替换为 `Top1MoEReference`，训练时逐专家只执行所选项；`model.py` 中历史 `StandardMoEFFN.forward` 是另一条未用于本次训练的稠密路径，不能拿它的代码直接解释本次质量曲线。
+
 ## 访存执行入口的正确性
 
 用 A/B 的 50M checkpoint、batch 2、prompt 16、固定 token 流 7 步，对 `compare_execution.py` 的 resident、`staged-joint-pinned` 和 `staged-async-copy` 做了 A100 BF16 冒烟。三策略的所有增量 logits 与参考**逐值相同**，argmax agreement 为 1。CPU 线程数需限为 1：默认 72 线程在当前 pinned 选块路径引起极重主机开销，短冒烟运行超过两分钟仍无结果，故终止并用 `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` 重跑。batch 2 的逻辑 H2D 为 14,155,776 bytes/步，常驻为零。
