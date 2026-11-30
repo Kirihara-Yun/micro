@@ -15,9 +15,10 @@ from model import _router_top1, _swiglu
 POLICIES = ("resident", "stage-copy", "cpu-blocks", "joint-copy")
 CUDA_POLICIES = (
     "stage-pinned", "joint-pinned", "async-copy",
-    "staged-joint-pinned", "staged-async-copy", "mapped-pull", "mapped-hot",
+    "staged-joint-pinned", "staged-async-copy", "mapped-pull", "mapped-serial", "mapped-hot",
 )
 MAPPED_POLICY = "mapped-pull"
+MAPPED_SERIAL_POLICY = "mapped-serial"
 MAPPED_HOT_POLICY = "mapped-hot"
 STAGED_POLICIES = ("staged-joint-pinned", "staged-async-copy")
 EXCHANGE_POLICY = "resident-fused-exchange"
@@ -82,7 +83,7 @@ class RoutedFFN(nn.Module):
         self.register_buffer("swap_idx", ffn.swap_idx if dual else None, persistent=False)
         tables = (ffn.blocks1, ffn.blocks2) if dual else (ffn.blocks,)
         bank = torch.stack(tuple(table.detach().to(device="cpu", dtype=dtype) for table in tables))
-        if policy in (MAPPED_POLICY, MAPPED_HOT_POLICY):
+        if policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY):
             bank = bank.pin_memory()
         if policy in RESIDENT_POLICIES:
             self.register_buffer("bank", bank, persistent=False)
@@ -131,7 +132,7 @@ class RoutedFFN(nn.Module):
         jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
         pinned_decode = self.policy in CUDA_POLICIES and x.is_cuda and x.ndim == 3 and x.size(1) == 1
         early_async = pinned_decode and self.policy == "staged-async-copy"
-        mapped_pull = self.policy in (MAPPED_POLICY, MAPPED_HOT_POLICY) and x.is_cuda
+        mapped_pull = self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY) and x.is_cuda
         if mapped_pull:
             if self.policy == MAPPED_POLICY:
                 from mapped_bank import select_mapped
@@ -144,7 +145,7 @@ class RoutedFFN(nn.Module):
             self.copy_stream.wait_stream(torch.cuda.current_stream(x.device))
             mapped_weights, mapped_ready = [], []
             with torch.cuda.stream(self.copy_stream):
-                for stage, route in enumerate(routes):
+                for stage, route in enumerate(routes[:1] if self.policy == MAPPED_SERIAL_POLICY else routes):
                     if self.policy == MAPPED_HOT_POLICY:
                         weights = select_mapped_hot(
                             self.bank, route[0], stage, self.hot_bank, self.hot_slots
@@ -195,6 +196,15 @@ class RoutedFFN(nn.Module):
                 h = h.flatten(-2).index_select(-1, self.swap_idx).reshape_as(h)
             if mapped_pull:
                 stream = torch.cuda.current_stream(x.device)
+                if stage == 1 and self.policy == MAPPED_SERIAL_POLICY:
+                    # Causal control: issue B only after A compute has been
+                    # submitted. Both policies route the same IDs and read
+                    # the same bytes; only the B delivery deadline differs.
+                    self.copy_stream.wait_stream(stream)
+                    with torch.cuda.stream(self.copy_stream):
+                        weights = select_mapped(self.bank, routes[stage][0], stage)
+                        mapped_weights.append(weights)
+                        mapped_ready.append(self.copy_stream.record_event())
                 stream.wait_event(mapped_ready[stage])
                 mapped_weights[stage].record_stream(stream)
                 h = self.multiply(h, mapped_weights[stage]) * routes[stage][1]
@@ -319,7 +329,7 @@ def logical_transfer_bytes(model, dtype, policy, batch=1):
     if policy == MAPPED_HOT_POLICY:
         return dict(device_to_host=0, host_to_device=0,
                     kernel_read_bytes_upper_bound=payload)
-    if policy == MAPPED_POLICY:
+    if policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY):
         return dict(device_to_host=0, host_to_device=0, kernel_read_bytes=payload)
     return dict(device_to_host=8 * keys + (payload if policy == "cpu-blocks" else 0),
                 host_to_device=payload)
