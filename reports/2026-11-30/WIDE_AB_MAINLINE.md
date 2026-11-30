@@ -47,7 +47,13 @@ BF16 一步训练和验证两变体均通过。batch 8、4 步校准的稳态结
 
 同一 256 维 A/B checkpoint 的隔离 GPU 贪心生成：batch 8、prompt 32、new 32、3 rounds，四路径生成 token 哈希完全相同。resident TTFT/TPOT P50 = **17.47/5.14 ms**，staged-joint-pinned = **730.81/29.64 ms**，staged-async-copy = **728.34/26.72 ms**。异步搬运相对联合同步搬运 TPOT 降约 9.9%，但现有 host 选块/交付原型仍是主要障碍。这只是同模型的执行策略测量，尚未与同显存预算的强卸载基线比较。
 
-为隔离有效 batch 的影响，远端已启动 `wide256_batch8_probe`：256 维 A/B、`batch=4, accum=2`，保持原数据与 seed，采用与 192 维相同的每步 4,088 target tokens、12,231 步 LR 日程及 500 步 warmup；先在第 1,000 步（4.088M tokens）停止并验证。与原 256 维 batch 4 实验在同 token 点比较，判断 batch/更新次数是否是质量差距的重要来源。启动时确认进程运行、显存足够；结果尚待返回。
+为隔离有效 batch 的影响，远端运行 `wide256_batch8_probe`：256 维 A/B、`batch=4, accum=2`，保持原数据与 seed，采用与 192 维相同的每步 4,088 target tokens、12,231 步 LR 日程及 500 步 warmup；先在第 1,000 步（4.088M tokens）停止并验证，再从 checkpoint 续训。
+
+### 有效 batch 对照和 GPU 选取路径
+
+第 1,000 步结果：256 维有效 batch 8 (`batch=4, accum=2`) 的 val NLL **6.3346**；原 256 维 batch 4 在同 4.088M tokens 点为 **6.6058**；192 维有效 batch 8 同点为 **6.3293**。当前证据将早期质量差距指向有效 batch/更新日程，而非单纯的宽度；已从第 1,000 步 checkpoint 续训到原定 50M tokens，最终结果待回收。此对照同时改变了每 token 的优化器更新次数，因此尚不能将差距单独归因于梯度噪声。
+
+同一旧 256 维 checkpoint 的第二组隔离生成（batch 8, prompt 32, new 32, 3 rounds）：`staged-async-copy` TTFT/TPOT P50 **734.16/26.86 ms**，`mapped-pull` **131.23/6.12 ms**。映射主存路径保持候选表在 CPU，GPU 按路由直接选取所需矩阵，免去 CPU 索引回传与主机 gather；两路径生成哈希一致。此前 256 维阶段 profiler 中主机 gather 占约 **3.24 ms/层**，解释了大量端到端差距。`mapped-pull` 已提前提交 B 交付，因此新增 `mapped-serial`：相同路由与读取字节，仅在 A 计算提交后才发 B。该成对测量已排在 batch 8 续训之后，以隔离 GPU 测架构的重叠收益。
 
 ## 进行中的对照修正（同日）
 
