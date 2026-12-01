@@ -1,0 +1,43 @@
+{
+  "source": "/data/qinzy/micro-tiles.K7DSKT/ab_open_sweep_20261201/parallel_unique_010_routes.jsonl",
+  "requests": 16,
+  "positions": 31,
+  "layers": 6,
+  "groups": 8,
+  "block_bytes": 131072,
+  "baseline_reads_per_stage": 23808,
+  "baseline_host_bytes_per_stage": 3120562176,
+  "uniform_expected_unique_per_group_step": 10.302813912771315,
+  "uniform_expected_duplicate_fraction": 0.3560741304517928,
+  "unique_AB_pairs_per_group_step": 1.0618279569892473,
+  "AB_pair_count_histogram": {
+    "1": 1405,
+    "2": 75,
+    "3": 7,
+    "4": 1
+  },
+  "stage": {
+    "0": {
+      "unique_reads": 1514,
+      "unique_host_bytes": 198443008,
+      "duplicate_fraction": 0.9364079301075269,
+      "unique_per_group_step": 1.01747311827957,
+      "unique_count_histogram": {
+        "1": 1463,
+        "2": 24,
+        "3": 1
+      }
+    },
+    "1": {
+      "unique_reads": 1558,
+      "unique_host_bytes": 204210176,
+      "duplicate_fraction": 0.934559811827957,
+      "unique_per_group_step": 1.0470430107526882,
+      "unique_count_histogram": {
+        "1": 1426,
+        "2": 54,
+        "3": 8
+      }
+    }
+  }
+}

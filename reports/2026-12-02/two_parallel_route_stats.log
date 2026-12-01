@@ -1,0 +1,68 @@
+{
+  "source": "/data/qinzy/micro-tiles.K7DSKT/ab_open_sweep_20261201/two_parallel_routes.jsonl",
+  "requests": 16,
+  "positions": 31,
+  "layers": 6,
+  "groups": 8,
+  "block_bytes": 131072,
+  "baseline_reads_per_stage": 23808,
+  "baseline_host_bytes_per_stage": 3120562176,
+  "uniform_expected_unique_per_group_step": 10.302813912771315,
+  "uniform_expected_duplicate_fraction": 0.3560741304517928,
+  "unique_AB_pairs_per_group_step": 7.845430107526882,
+  "AB_pair_count_histogram": {
+    "1": 4,
+    "2": 24,
+    "3": 48,
+    "4": 96,
+    "5": 127,
+    "6": 180,
+    "7": 190,
+    "8": 187,
+    "9": 195,
+    "10": 190,
+    "11": 120,
+    "12": 82,
+    "13": 37,
+    "14": 7,
+    "15": 1
+  },
+  "stage": {
+    "0": {
+      "unique_reads": 6596,
+      "unique_host_bytes": 864550912,
+      "duplicate_fraction": 0.7229502688172043,
+      "unique_per_group_step": 4.432795698924731,
+      "unique_count_histogram": {
+        "1": 70,
+        "2": 116,
+        "3": 241,
+        "4": 358,
+        "5": 301,
+        "6": 238,
+        "7": 120,
+        "8": 31,
+        "9": 12,
+        "10": 1
+      }
+    },
+    "1": {
+      "unique_reads": 6340,
+      "unique_host_bytes": 830996480,
+      "duplicate_fraction": 0.7337029569892473,
+      "unique_per_group_step": 4.260752688172043,
+      "unique_count_histogram": {
+        "1": 47,
+        "2": 159,
+        "3": 291,
+        "4": 347,
+        "5": 303,
+        "6": 216,
+        "7": 100,
+        "8": 23,
+        "9": 1,
+        "10": 1
+      }
+    }
+  }
+}

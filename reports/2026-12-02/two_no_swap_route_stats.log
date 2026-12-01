@@ -1,0 +1,71 @@
+{
+  "source": "/data/qinzy/micro-tiles.K7DSKT/ab_open_sweep_20261201/two_no_swap_routes.jsonl",
+  "requests": 16,
+  "positions": 31,
+  "layers": 6,
+  "groups": 8,
+  "block_bytes": 131072,
+  "baseline_reads_per_stage": 23808,
+  "baseline_host_bytes_per_stage": 3120562176,
+  "uniform_expected_unique_per_group_step": 10.302813912771315,
+  "uniform_expected_duplicate_fraction": 0.3560741304517928,
+  "unique_AB_pairs_per_group_step": 9.461693548387096,
+  "AB_pair_count_histogram": {
+    "1": 51,
+    "2": 146,
+    "3": 97,
+    "4": 32,
+    "5": 27,
+    "6": 19,
+    "7": 35,
+    "8": 56,
+    "9": 61,
+    "10": 129,
+    "11": 198,
+    "12": 206,
+    "13": 221,
+    "14": 145,
+    "15": 57,
+    "16": 8
+  },
+  "stage": {
+    "0": {
+      "unique_reads": 8115,
+      "unique_host_bytes": 1063649280,
+      "duplicate_fraction": 0.659148185483871,
+      "unique_per_group_step": 5.453629032258065,
+      "unique_count_histogram": {
+        "1": 120,
+        "2": 158,
+        "3": 93,
+        "4": 104,
+        "5": 143,
+        "6": 276,
+        "7": 277,
+        "8": 208,
+        "9": 84,
+        "10": 21,
+        "11": 4
+      }
+    },
+    "1": {
+      "unique_reads": 8487,
+      "unique_host_bytes": 1112408064,
+      "duplicate_fraction": 0.643523185483871,
+      "unique_per_group_step": 5.703629032258065,
+      "unique_count_histogram": {
+        "1": 164,
+        "2": 122,
+        "3": 56,
+        "4": 56,
+        "5": 145,
+        "6": 271,
+        "7": 294,
+        "8": 209,
+        "9": 118,
+        "10": 39,
+        "11": 14
+      }
+    }
+  }
+}
