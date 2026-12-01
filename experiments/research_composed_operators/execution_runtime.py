@@ -15,11 +15,12 @@ from model import _router_top1, _swiglu
 POLICIES = ("resident", "stage-copy", "cpu-blocks", "joint-copy")
 CUDA_POLICIES = (
     "stage-pinned", "joint-pinned", "async-copy",
-    "staged-joint-pinned", "staged-async-copy", "mapped-pull", "mapped-serial", "mapped-hot",
+    "staged-joint-pinned", "staged-async-copy", "mapped-pull", "mapped-serial", "mapped-hot", "mapped-dedup",
 )
 MAPPED_POLICY = "mapped-pull"
 MAPPED_SERIAL_POLICY = "mapped-serial"
 MAPPED_HOT_POLICY = "mapped-hot"
+MAPPED_DEDUP_POLICY = "mapped-dedup"
 STAGED_POLICIES = ("staged-joint-pinned", "staged-async-copy")
 EXCHANGE_POLICY = "resident-fused-exchange"
 FUSED_POLICIES = ("resident-fused-router", "resident-fused-projections", EXCHANGE_POLICY)
@@ -83,7 +84,7 @@ class RoutedFFN(nn.Module):
         self.register_buffer("swap_idx", ffn.swap_idx if dual else None, persistent=False)
         tables = (ffn.blocks1, ffn.blocks2) if dual else (ffn.blocks,)
         bank = torch.stack(tuple(table.detach().to(device="cpu", dtype=dtype) for table in tables))
-        if policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY):
+        if policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY, MAPPED_DEDUP_POLICY):
             bank = bank.pin_memory()
         if policy in RESIDENT_POLICIES:
             self.register_buffer("bank", bank, persistent=False)
@@ -132,10 +133,10 @@ class RoutedFFN(nn.Module):
         jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
         pinned_decode = self.policy in CUDA_POLICIES and x.is_cuda and x.ndim == 3 and x.size(1) == 1
         early_async = pinned_decode and self.policy == "staged-async-copy"
-        mapped_pull = self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY) and x.is_cuda
+        mapped_pull = self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY, MAPPED_DEDUP_POLICY) and x.is_cuda
         if mapped_pull:
-            if self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY):
-                from mapped_bank import select_mapped
+            if self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_DEDUP_POLICY):
+                from mapped_bank import select_mapped, select_mapped_dedup
             else:
                 from mapped_hot import select_mapped_hot
 
@@ -150,6 +151,8 @@ class RoutedFFN(nn.Module):
                         weights = select_mapped_hot(
                             self.bank, route[0], stage, self.hot_bank, self.hot_slots
                         )
+                    elif self.policy == MAPPED_DEDUP_POLICY:
+                        weights = select_mapped_dedup(self.bank, route[0], stage)
                     else:
                         weights = select_mapped(self.bank, route[0], stage)
                     mapped_weights.append(weights)

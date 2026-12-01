@@ -18,3 +18,7 @@ def _extension():
 
 def select_mapped(bank, ids, stage):
     return _extension().select_mapped(bank, ids.contiguous(), stage)
+
+
+def select_mapped_dedup(bank, ids, stage):
+    return _extension().select_mapped_dedup(bank, ids.contiguous(), stage)
