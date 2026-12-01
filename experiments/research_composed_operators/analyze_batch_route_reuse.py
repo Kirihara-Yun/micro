@@ -36,6 +36,18 @@ def analyze(path):
         unique[stage] += count
         hist[stage][count] += 1
 
+    pair_unique_total = 0
+    pair_hist = Counter()
+    if stages == 2:
+        for position in range(metadata["prompt_len"], metadata["prompt_len"] + metadata["decode_steps"]):
+            for layer in range(metadata["num_layers"]):
+                for group in range(groups):
+                    first = by_key[position, layer, 0, group]
+                    second = by_key[position, layer, 1, group]
+                    count = len({(first[request], second[request]) for request in range(requests)})
+                    pair_unique_total += count
+                    pair_hist[count] += 1
+
     units = metadata["decode_steps"] * metadata["num_layers"] * groups
     baseline = units * requests
     uniform_expected_unique = candidates * (1 - (1 - 1 / candidates) ** requests)
@@ -50,6 +62,8 @@ def analyze(path):
         "baseline_host_bytes_per_stage": baseline * block_bytes,
         "uniform_expected_unique_per_group_step": uniform_expected_unique,
         "uniform_expected_duplicate_fraction": 1 - uniform_expected_unique / requests,
+        "unique_AB_pairs_per_group_step": pair_unique_total / units if stages == 2 else None,
+        "AB_pair_count_histogram": dict(sorted(pair_hist.items())),
         "stage": {},
     }
     for stage in range(stages):
