@@ -1,0 +1,3 @@
+{"groups": 8, "width": 256, "batch": 1, "selected_b_bytes": 1048576, "trials": 60, "device_ms_median": {"serial": 0.25651200115680695, "early": 0.2303999960422516}, "device_ms_p95": {"serial": 0.2672640085220337, "early": 0.24268800020217896}}
+{"groups": 8, "width": 256, "batch": 8, "selected_b_bytes": 8388608, "trials": 60, "device_ms_median": {"serial": 0.7802879810333252, "early": 0.7680000066757202}, "device_ms_p95": {"serial": 0.7874559760093689, "early": 0.7731199860572815}}
+{"groups": 8, "width": 384, "batch": 8, "selected_b_bytes": 18874368, "trials": 60, "device_ms_median": {"serial": 1.6455680131912231, "early": 1.6394239664077759}, "device_ms_p95": {"serial": 1.652735948562622, "early": 1.6476160287857056}}
