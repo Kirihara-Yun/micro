@@ -30,3 +30,7 @@
 训练入口：[`train_v2.py`](../../experiments/research_composed_operators/train_v2.py)；并行结构：[`model_v2.py`](../../experiments/research_composed_operators/model_v2.py)；任务脚本：[`run_ab_open_sweep.sh`](../../experiments/research_composed_operators/run_ab_open_sweep.sh)。每阶段在远端 `ab_open_sweep_20261201/status.log` 留时间戳，日志、checkpoint、路由轨迹在同目录。CPU FP32 和 A100 BF16 冒烟已通过；100 步先导若失败，自动停止该实验族并保留日志。
 
 这是一组探索实验。训练质量、组合路由、实际权重交付和生成延迟会一起决定后续方向；目前不预先把任何一个结构或系数当成最终方案。
+
+## 启动记录
+
+北京时间 2026-12-01 11:32:16，远端后台脚本启动。首组 `two_no_swap` 100 步先导在 11:34:19 完成并自动续入正式训练；随后查到第 143 步，约 4.59k target token/s，峰值显存约 67.7 GB，未见错误。后续进度以远端 `ab_open_sweep_20261201/status.log` 和各组 `metrics.jsonl` 为准。
