@@ -134,7 +134,7 @@ class RoutedFFN(nn.Module):
         early_async = pinned_decode and self.policy == "staged-async-copy"
         mapped_pull = self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY) and x.is_cuda
         if mapped_pull:
-            if self.policy == MAPPED_POLICY:
+            if self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY):
                 from mapped_bank import select_mapped
             else:
                 from mapped_hot import select_mapped_hot
