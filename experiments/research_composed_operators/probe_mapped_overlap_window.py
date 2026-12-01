@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import statistics
 
 import torch
@@ -21,6 +22,9 @@ def measure(groups, width, batch, trials):
     transfer = torch.cuda.Stream()
 
     def run(early):
+        trace = bool(os.environ.get("MICRO_NVTX"))
+        if trace:
+            torch.cuda.nvtx.range_push(f"mapped_{'early' if early else 'serial'}_b{batch}_w{width}")
         start = torch.cuda.Event(enable_timing=True)
         done = torch.cuda.Event(enable_timing=True)
         start.record(main)
@@ -46,6 +50,8 @@ def measure(groups, width, batch, trials):
         out = torch.einsum("bsgi,bsgio->bsgo", h, b)
         done.record(main)
         done.synchronize()
+        if trace:
+            torch.cuda.nvtx.range_pop()
         return out, start.elapsed_time(done)
 
     for _ in range(10):

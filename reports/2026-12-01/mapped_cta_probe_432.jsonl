@@ -1,0 +1,1 @@
+{"groups": 8, "width": 256, "batch": 8, "selected_b_bytes": 8388608, "trials": 60, "device_ms_median": {"serial": 0.7751680016517639, "early": 0.7618560194969177}, "device_ms_p95": {"serial": 0.7813119888305664, "early": 0.7700480222702026}}

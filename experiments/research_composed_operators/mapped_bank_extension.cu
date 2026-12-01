@@ -1,17 +1,20 @@
 #include <torch/extension.h>
 #include <ATen/cuda/CUDAContext.h>
 #include <cuda_runtime.h>
+#include <algorithm>
+#include <cstdlib>
 
 __global__ void pull_bf16(const uint4* bank, const int64_t* ids, uint4* out,
                           int tokens, int groups, int candidates, int vectors, int stage) {
-  int index = blockIdx.x * blockDim.x + threadIdx.x;
   int total = tokens * groups * vectors;
-  if (index >= total) return;
-  int block = index / vectors;
-  int group = block % groups;
-  int choice = (int)ids[block];
-  out[index] = bank[((stage * groups + group) * candidates + choice) * vectors
-                    + index % vectors];
+  for (int index = blockIdx.x * blockDim.x + threadIdx.x; index < total;
+       index += gridDim.x * blockDim.x) {
+    int block = index / vectors;
+    int group = block % groups;
+    int choice = (int)ids[block];
+    out[index] = bank[((stage * groups + group) * candidates + choice) * vectors
+                      + index % vectors];
+  }
 }
 
 torch::Tensor select_mapped(torch::Tensor bank, torch::Tensor ids, int64_t stage) {
@@ -30,7 +33,12 @@ torch::Tensor select_mapped(torch::Tensor bank, torch::Tensor ids, int64_t stage
   int tokens = (int)(ids.size(0) * ids.size(1));
   int total = tokens * groups * vectors;
   auto stream = at::cuda::getCurrentCUDAStream().stream();
-  pull_bf16<<<(total + 255) / 256, 256, 0, stream>>>(
+  int blocks = (total + 255) / 256;
+  if (const char* cap = std::getenv("MICRO_MAPPED_CTA_CAP")) {
+    int limit = std::atoi(cap);
+    if (limit > 0) blocks = std::min(blocks, limit);
+  }
+  pull_bf16<<<blocks, 256, 0, stream>>>(
       static_cast<const uint4*>(mapped), ids.data_ptr<int64_t>(),
       reinterpret_cast<uint4*>(out.data_ptr()), tokens, groups, candidates, vectors, (int)stage);
   error = cudaGetLastError();

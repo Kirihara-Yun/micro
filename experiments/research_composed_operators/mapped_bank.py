@@ -9,7 +9,7 @@ from torch.utils.cpp_extension import load
 @lru_cache(maxsize=1)
 def _extension():
     return load(
-        name="micro_mapped_bank_v1",
+        name="micro_mapped_bank_v2",
         sources=[str(Path(__file__).with_name("mapped_bank_extension.cu"))],
         extra_cuda_cflags=["-O3"],
         verbose=False,
