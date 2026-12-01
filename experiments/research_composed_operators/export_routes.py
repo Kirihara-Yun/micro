@@ -114,7 +114,7 @@ def main():
     model, rows, kind = load_decode_inputs(
         args, parser, configure, fixed_stream=not args.greedy_batch, row_offset=args.row_offset
     )
-    if kind not in ("single", "two", "two_no_swap"):
+    if kind not in ("single", "two", "two_no_swap", "two_parallel"):
         parser.error("Expected a composed FFN checkpoint")
     cfg = model.layers[0].ffn.cfg
     revision = subprocess.check_output(

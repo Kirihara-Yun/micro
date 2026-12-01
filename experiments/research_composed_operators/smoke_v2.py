@@ -1,6 +1,8 @@
 """Verify v2 training, resumption, and incremental decoding on CPU or CUDA."""
 
 import argparse
+import json
+import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -35,7 +37,9 @@ def check_ablation_initialization():
 def check(kind, root, device, bf16):
     settings = dict(kind=kind, data=root, steps=4, seed=20261123, device=device,
                     lr=6e-4, warmup=2, batch=2, accum=2, eval_every=2,
-                    eval_batches=2, bf16=bf16, tiny=True)
+                    eval_batches=2, bf16=bf16, tiny=True,
+                    d_model=None, n_groups=None, group_dim=None, n_heads=None,
+                    moe_intermediate=None, moe_gate_scale=None, moe_down_init_scale=None)
     continuous = root / f"{kind}-continuous"
     interrupted = root / f"{kind}-interrupted"
     run(SimpleNamespace(**settings, out=continuous, stop_after=None, resume=None))
@@ -79,6 +83,23 @@ def check(kind, root, device, bf16):
     print(f"{kind}: resume, causal prefix and incremental decode checks passed", flush=True)
 
 
+def check_unique_objective(root, device, bf16):
+    settings = dict(kind="two", data=root, out=root / "two-unique", steps=2,
+                    seed=20261123, device=device, lr=6e-4, warmup=1,
+                    batch=2, accum=1, eval_every=1, eval_batches=1,
+                    bf16=bf16, tiny=True, route_unique_coef=0.2,
+                    d_model=None, n_groups=None, group_dim=None, n_heads=None,
+                    moe_intermediate=None, moe_gate_scale=None, moe_down_init_scale=None,
+                    stop_after=None, resume=None)
+    run(SimpleNamespace(**settings))
+    with (settings["out"] / "metrics.jsonl").open(encoding="utf-8") as stream:
+        rows = [json.loads(line) for line in stream]
+    assert len(rows) == 2
+    assert all(math.isfinite(row["val_nll"]) and
+               0 < row["expected_unique_fraction"] <= 1 for row in rows)
+    print("two: unique-set objective produces finite updates", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", default="cpu")
@@ -91,8 +112,9 @@ def main():
         rng = np.random.default_rng(123)
         for name in ("train", "val"):
             np.save(root / f"{name}.npy", rng.integers(64, size=(16, 12), dtype=np.uint32))
-        for kind in ("moe", "single", "two", "two_no_swap"):
+        for kind in ("moe", "single", "two", "two_no_swap", "two_parallel"):
             check(kind, root, args.device, args.bf16)
+        check_unique_objective(root, args.device, args.bf16)
 
 
 if __name__ == "__main__":

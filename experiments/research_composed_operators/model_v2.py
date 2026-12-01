@@ -7,7 +7,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from causal_reference import CausalTransformerReference, Top1MoEReference
-from model import _router_top1, _swiglu
+from model import TwoStageFFN, _router_top1, _swiglu
 
 
 class Top1MoE(Top1MoEReference):
@@ -23,10 +23,24 @@ class Top1MoE(Top1MoEReference):
         return ((_swiglu(x @ gate, x @ up) @ down) * weight).to(x.dtype)
 
 
+class TwoStageParallelFFN(TwoStageFFN):
+    """Same A/B parameters and routes, with two independent conditional paths."""
+
+    def forward(self, x):
+        batch, length, _ = x.shape
+        hidden = _swiglu(self.w_gate(x), self.w_up(x))
+        hidden = hidden.reshape(batch, length, self.cfg.n_groups, self.cfg.group_dim)
+        first = self._stage(hidden, x, self.blocks1, self.router1)
+        permuted = hidden.flatten(-2).index_select(-1, self.swap_idx).reshape_as(hidden)
+        second = self._stage(permuted, x, self.blocks2, self.router2)
+        return self.w_out((first.index_select(-1, self.swap_idx) + second) * 0.5)
+
+
 class CausalTransformer(CausalTransformerReference):
     def __init__(self, cfg, kind):
         no_swap = kind == "two_no_swap"
-        if no_swap:
+        parallel = kind == "two_parallel"
+        if no_swap or parallel:
             kind = "two"
         super().__init__(cfg, kind)
         # Isolate shared backbone initialization from the size of the FFN.
@@ -42,6 +56,11 @@ class CausalTransformer(CausalTransformerReference):
                 top1 = Top1MoE(cfg)
                 top1.load_state_dict(layer.ffn.state_dict())
                 layer.ffn = top1
+        if parallel:
+            for layer in self.layers:
+                ffn = TwoStageParallelFFN(cfg)
+                ffn.load_state_dict(layer.ffn.state_dict())
+                layer.ffn = ffn
         if kind in ("single", "two"):
             # Keep each initial block near identity and preserve top-1 router
             # gradients. Multiplying by the candidate count offsets uniform p.

@@ -37,6 +37,19 @@ def lr_at(step, total, warmup, lr):
     return lr * (0.1 + 0.45 * (1 + math.cos(math.pi * progress)))
 
 
+def expected_unique_fraction(router_outputs, cfg, batch):
+    """Differentiable expected distinct candidate count per group and position."""
+    if not router_outputs:
+        raise RuntimeError("No router outputs captured for the unique-set objective")
+    fractions = []
+    for logits in router_outputs:
+        probabilities = logits.float().unflatten(-1, (cfg.n_groups, cfg.n_candidates))
+        probabilities = probabilities.div(cfg.router_temp).softmax(dim=-1)
+        distinct = 1 - (1 - probabilities).prod(dim=0)
+        fractions.append(distinct.sum(dim=-1).mean() / batch)
+    return torch.stack(fractions).mean()
+
+
 def run(args, *, candidates=None):
     device = torch.device(args.device)
     torch.manual_seed(args.seed)
@@ -74,6 +87,19 @@ def run(args, *, candidates=None):
         raise ValueError("heads must divide d_model and groups must divide group_dim")
     model = CausalTransformer(cfg, args.kind).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=0.1)
+    unique_coef = getattr(args, "route_unique_coef", 0.0)
+    if unique_coef and args.kind == "moe":
+        raise ValueError("Unique-set objective currently requires a composed A/B model")
+    route_outputs = []
+    handles = []
+    if unique_coef:
+        def capture(_module, _inputs, output):
+            route_outputs.append(output)
+
+        for layer in model.layers:
+            ffn = layer.ffn
+            routers = (ffn.router1, ffn.router2) if hasattr(ffn, "router2") else (ffn.router,)
+            handles.extend(router.register_forward_hook(capture) for router in routers)
     precision = torch.bfloat16 if args.bf16 else torch.float32
     settings = {
         "kind": args.kind, "config": asdict(cfg), "steps": args.steps,
@@ -81,6 +107,8 @@ def run(args, *, candidates=None):
         "bf16": args.bf16, "device": str(device),
         "data": [str(p.resolve()) for p in (train_path, val_path)],
     }
+    if unique_coef:
+        settings["route_unique_coef"] = unique_coef
     start = 0
     if args.resume:
         state = torch.load(args.resume, map_location="cpu", weights_only=True)
@@ -109,18 +137,27 @@ def run(args, *, candidates=None):
                 group["lr"] = lr
             optimizer.zero_grad(set_to_none=True)
             losses = []
+            unique_losses = []
             for _ in range(args.accum):
+                route_outputs.clear()
                 batch = batch_at(train, rng, args.batch, device)
                 with torch.autocast(device.type, dtype=precision, enabled=args.bf16):
-                    loss = loss_for(model, batch)
+                    language_loss = loss_for(model, batch)
+                    unique_loss = (expected_unique_fraction(route_outputs, cfg, args.batch)
+                                   if unique_coef else language_loss.new_zeros(()))
+                    loss = language_loss + unique_coef * unique_loss
                 (loss / args.accum).backward()
-                losses.append(loss.detach())
+                losses.append(language_loss.detach())
+                if unique_coef:
+                    unique_losses.append(unique_loss.detach())
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
             synchronize()
             seconds = time.perf_counter() - began
             metrics = dict(step=step, target_tokens=step * targets_per_step, lr=lr,
                            loss=torch.stack(losses).mean().item(), tokens_per_s=targets_per_step / seconds)
+            if unique_losses:
+                metrics["expected_unique_fraction"] = torch.stack(unique_losses).mean().item()
             if step % args.eval_every == 0 or step == end:
                 model.eval()
                 val_rng = np.random.default_rng(0)
@@ -141,7 +178,7 @@ def run(args, *, candidates=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", required=True, choices=("moe", "single", "two", "two_no_swap"))
+    parser.add_argument("--kind", required=True, choices=("moe", "single", "two", "two_no_swap", "two_parallel"))
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--steps", required=True, type=int)
@@ -165,6 +202,7 @@ def main():
     parser.add_argument("--moe-intermediate", type=int)
     parser.add_argument("--moe-gate-scale", type=float)
     parser.add_argument("--moe-down-init-scale", type=float)
+    parser.add_argument("--route-unique-coef", type=float, default=0.0)
     args = parser.parse_args()
     if min(args.steps, args.batch, args.accum, args.eval_every, args.eval_batches) < 1 or args.warmup < 0:
         parser.error("Steps, batch, accumulation and evaluation sizes must be positive")
@@ -173,6 +211,8 @@ def main():
     if (args.moe_gate_scale is not None and args.moe_gate_scale <= 0) or (
             args.moe_down_init_scale is not None and args.moe_down_init_scale <= 0):
         parser.error("MoE scaling factors must be positive")
+    if args.route_unique_coef < 0:
+        parser.error("Unique-set coefficient must be nonnegative")
     run(args, candidates=args.candidates)
 
 
