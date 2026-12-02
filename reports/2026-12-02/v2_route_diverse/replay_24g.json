@@ -1,0 +1,17 @@
+{
+  "trace": "/tmp/micro-route-diverse/trace_decode.jsonl",
+  "events": 208,
+  "capacity_gib": 24.0,
+  "capacity_slots": 1489,
+  "allocated_cache_gib": 23.99267578125,
+  "expert_bytes": 17301504,
+  "misses": 1517,
+  "h2d_bytes": 26246381568,
+  "h2d_gib": 24.44384765625,
+  "source": "single_repeated_pinned_payload",
+  "h2d_cuda_event_ms": 1043.696354687214,
+  "replay_wall_ms": 1055.0051040481776,
+  "h2d_effective_gib_s": 23.42045897398539,
+  "replay_effective_gib_s": 23.169411752091158,
+  "cuda_peak_allocated_gib": 23.99267578125
+}
