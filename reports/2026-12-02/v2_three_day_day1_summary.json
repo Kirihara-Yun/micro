@@ -1,0 +1,3012 @@
+{
+  "rows": [
+    {
+      "case": "correlated_b16_long_n128",
+      "events": 3328,
+      "uses": 319488,
+      "unique": 55032,
+      "unique_per_layer_step": 16.536057692307693,
+      "duplicate_fraction": 0.8277493990384616,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 140.36720240255818,
+        "tpot_p50_ms": 10.242761688867922,
+        "throughput_tok_s": 1410.1632610781542
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 49722,
+          "per_pass_misses": [
+            24923,
+            24799
+          ],
+          "h2d_bytes": 860265381888,
+          "h2d_gib": 801.1845703125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 34179.75292557478,
+          "per_pass_h2d_cuda_event_ms": [
+            17131.98103004694,
+            17047.77189552784
+          ],
+          "replay_wall_ms": 34550.14168191701,
+          "h2d_effective_gib_s": 23.440326559909646,
+          "replay_effective_gib_s": 23.189038635167947,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 13030,
+          "per_pass_misses": [
+            6725,
+            6305
+          ],
+          "h2d_bytes": 225438597120,
+          "h2d_gib": 209.9560546875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 9008.939678907394,
+          "per_pass_h2d_cuda_event_ms": [
+            4648.263297200203,
+            4360.6763817071915
+          ],
+          "replay_wall_ms": 9256.530088954605,
+          "h2d_effective_gib_s": 23.30530141955213,
+          "replay_effective_gib_s": 22.681939416804898,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1472,
+          "per_pass_misses": [
+            1472,
+            0
+          ],
+          "h2d_bytes": 25467813888,
+          "h2d_gib": 23.71875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 1015.224385201931,
+          "per_pass_h2d_cuda_event_ms": [
+            1015.224385201931,
+            0.0
+          ],
+          "replay_wall_ms": 1037.750298040919,
+          "h2d_effective_gib_s": 23.363061748445173,
+          "replay_effective_gib_s": 22.85593176390951,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b16_long_n32",
+      "events": 832,
+      "uses": 79872,
+      "unique": 13545,
+      "unique_per_layer_step": 16.280048076923077,
+      "duplicate_fraction": 0.8304161658653846,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 139.29366949014366,
+        "tpot_p50_ms": 10.089978356019504,
+        "throughput_tok_s": 1064.4118165534194
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 10983,
+          "per_pass_misses": [
+            5575,
+            5408
+          ],
+          "h2d_bytes": 190022418432,
+          "h2d_gib": 176.97216796875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 7579.844484269619,
+          "per_pass_h2d_cuda_event_ms": [
+            3847.7680958509445,
+            3732.0763884186745
+          ],
+          "replay_wall_ms": 7667.918208986521,
+          "h2d_effective_gib_s": 23.34773072666843,
+          "replay_effective_gib_s": 23.079558642311163,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 3983,
+          "per_pass_misses": [
+            2257,
+            1726
+          ],
+          "h2d_bytes": 68911890432,
+          "h2d_gib": 64.17919921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 2749.0575369000435,
+          "per_pass_h2d_cuda_event_ms": [
+            1556.740545630455,
+            1192.3169912695885
+          ],
+          "replay_wall_ms": 2817.1803639270365,
+          "h2d_effective_gib_s": 23.345891585492694,
+          "replay_effective_gib_s": 22.78135970296441,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1375,
+          "per_pass_misses": [
+            1375,
+            0
+          ],
+          "h2d_bytes": 23789568000,
+          "h2d_gib": 22.15576171875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 948.2978578209877,
+          "per_pass_h2d_cuda_event_ms": [
+            948.2978578209877,
+            0.0
+          ],
+          "replay_wall_ms": 967.2538450686261,
+          "h2d_effective_gib_s": 23.363715878953712,
+          "replay_effective_gib_s": 22.905839900980762,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b16_short_n128",
+      "events": 3328,
+      "uses": 319488,
+      "unique": 110956,
+      "unique_per_layer_step": 33.34014423076923,
+      "duplicate_fraction": 0.6527068309294872,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 92.97555801458657,
+        "tpot_p50_ms": 10.20683200826399,
+        "throughput_tok_s": 1462.248201067811
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 219399,
+          "per_pass_misses": [
+            109724,
+            109675
+          ],
+          "h2d_bytes": 3795932676096,
+          "h2d_gib": 3535.23779296875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 150713.0844065547,
+          "per_pass_h2d_cuda_event_ms": [
+            75375.914996624,
+            75337.1694099307
+          ],
+          "replay_wall_ms": 151118.22386202402,
+          "h2d_effective_gib_s": 23.456741044674676,
+          "replay_effective_gib_s": 23.39385484173332,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 89657,
+          "per_pass_misses": [
+            45040,
+            44617
+          ],
+          "h2d_bytes": 1551200944128,
+          "h2d_gib": 1444.66845703125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 61500.25700414181,
+          "per_pass_h2d_cuda_event_ms": [
+            30896.9959795475,
+            30603.261024594307
+          ],
+          "replay_wall_ms": 61872.31115298346,
+          "h2d_effective_gib_s": 23.490445851859725,
+          "replay_effective_gib_s": 23.34919174845772,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 10299,
+          "per_pass_misses": [
+            5701,
+            4598
+          ],
+          "h2d_bytes": 178188189696,
+          "h2d_gib": 165.95068359375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 7142.5625218153,
+          "per_pass_h2d_cuda_event_ms": [
+            3955.6555767655373,
+            3186.9069450497627
+          ],
+          "replay_wall_ms": 7342.922711046413,
+          "h2d_effective_gib_s": 23.23405403689392,
+          "replay_effective_gib_s": 22.600085841037128,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b16_short_n32",
+      "events": 832,
+      "uses": 79872,
+      "unique": 21156,
+      "unique_per_layer_step": 25.427884615384617,
+      "duplicate_fraction": 0.7351262019230769,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 95.13319452526048,
+        "tpot_p50_ms": 9.073375322435412,
+        "throughput_tok_s": 1327.756028565547
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 39777,
+          "per_pass_misses": [
+            19924,
+            19853
+          ],
+          "h2d_bytes": 688201924608,
+          "h2d_gib": 640.93798828125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 27278.72319740057,
+          "per_pass_h2d_cuda_event_ms": [
+            13668.995892882347,
+            13609.727304518223
+          ],
+          "replay_wall_ms": 27380.74853294529,
+          "h2d_effective_gib_s": 23.495893984595508,
+          "replay_effective_gib_s": 23.408344279195116,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 9895,
+          "per_pass_misses": [
+            5181,
+            4714
+          ],
+          "h2d_bytes": 171198382080,
+          "h2d_gib": 159.44091796875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 6805.8569226861,
+          "per_pass_h2d_cuda_event_ms": [
+            3563.1909717321396,
+            3242.6659509539604
+          ],
+          "replay_wall_ms": 6891.9823709875345,
+          "h2d_effective_gib_s": 23.42701584532028,
+          "replay_effective_gib_s": 23.134260853587197,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b16_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 2119,
+          "per_pass_misses": [
+            1669,
+            450
+          ],
+          "h2d_bytes": 36661886976,
+          "h2d_gib": 34.14404296875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 1462.9090576171875,
+          "per_pass_h2d_cuda_event_ms": [
+            1151.1698569059372,
+            311.7392007112503
+          ],
+          "replay_wall_ms": 1502.4155100109056,
+          "h2d_effective_gib_s": 23.33982607528894,
+          "replay_effective_gib_s": 22.726098566768762,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b1_long_n128",
+      "events": 3328,
+      "uses": 19968,
+      "unique": 19968,
+      "unique_per_layer_step": 6.0,
+      "duplicate_fraction": 0.0,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 44.76322594564408,
+        "tpot_p50_ms": 5.820486661574737,
+        "throughput_tok_s": 162.95847962499468
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 1397,
+          "per_pass_misses": [
+            811,
+            586
+          ],
+          "h2d_bytes": 24170201088,
+          "h2d_gib": 22.51025390625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 968.8878067135811,
+          "per_pass_h2d_cuda_event_ms": [
+            562.170078754425,
+            406.71772795915604
+          ],
+          "replay_wall_ms": 1016.0894390428439,
+          "h2d_effective_gib_s": 23.233086173933444,
+          "replay_effective_gib_s": 22.153811506450314,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 714,
+          "per_pass_misses": [
+            714,
+            0
+          ],
+          "h2d_bytes": 12353273856,
+          "h2d_gib": 11.5048828125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 502.39833813905716,
+          "per_pass_h2d_cuda_event_ms": [
+            502.39833813905716,
+            0.0
+          ],
+          "replay_wall_ms": 523.6527799861506,
+          "h2d_effective_gib_s": 22.89992211183549,
+          "replay_effective_gib_s": 21.970441583073956,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 714,
+          "per_pass_misses": [
+            714,
+            0
+          ],
+          "h2d_bytes": 12353273856,
+          "h2d_gib": 11.5048828125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 494.7376007437706,
+          "per_pass_h2d_cuda_event_ms": [
+            494.7376007437706,
+            0.0
+          ],
+          "replay_wall_ms": 514.7853159578517,
+          "h2d_effective_gib_s": 23.254514706794016,
+          "replay_effective_gib_s": 22.34889468650261,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b1_long_n32",
+      "events": 832,
+      "uses": 4992,
+      "unique": 4992,
+      "unique_per_layer_step": 6.0,
+      "duplicate_fraction": 0.0,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 43.79664408043027,
+        "tpot_p50_ms": 5.789928029351417,
+        "throughput_tok_s": 142.37517113081506
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 476,
+          "per_pass_misses": [
+            476,
+            0
+          ],
+          "h2d_bytes": 8235515904,
+          "h2d_gib": 7.669921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 329.7008337378502,
+          "per_pass_h2d_cuda_event_ms": [
+            329.7008337378502,
+            0.0
+          ],
+          "replay_wall_ms": 351.01155494339764,
+          "h2d_effective_gib_s": 23.26327715961575,
+          "replay_effective_gib_s": 21.850909940092464,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 476,
+          "per_pass_misses": [
+            476,
+            0
+          ],
+          "h2d_bytes": 8235515904,
+          "h2d_gib": 7.669921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 343.25878369808197,
+          "per_pass_h2d_cuda_event_ms": [
+            343.25878369808197,
+            0.0
+          ],
+          "replay_wall_ms": 354.6770029934123,
+          "h2d_effective_gib_s": 22.344430031384675,
+          "replay_effective_gib_s": 21.625089335556552,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 476,
+          "per_pass_misses": [
+            476,
+            0
+          ],
+          "h2d_bytes": 8235515904,
+          "h2d_gib": 7.669921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 329.70358288288116,
+          "per_pass_h2d_cuda_event_ms": [
+            329.70358288288116,
+            0.0
+          ],
+          "replay_wall_ms": 341.1467190599069,
+          "h2d_effective_gib_s": 23.26308318500908,
+          "replay_effective_gib_s": 22.48276605483967,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b1_short_n128",
+      "events": 3328,
+      "uses": 19968,
+      "unique": 19968,
+      "unique_per_layer_step": 6.0,
+      "duplicate_fraction": 0.0,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 47.11061099078506,
+        "tpot_p50_ms": 5.773348283704634,
+        "throughput_tok_s": 163.66773899588256
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 1310,
+          "per_pass_misses": [
+            750,
+            560
+          ],
+          "h2d_bytes": 22664970240,
+          "h2d_gib": 21.1083984375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 909.0651834607124,
+          "per_pass_h2d_cuda_event_ms": [
+            520.1687996387482,
+            388.89638382196426
+          ],
+          "replay_wall_ms": 949.3387599941343,
+          "h2d_effective_gib_s": 23.21989536233543,
+          "replay_effective_gib_s": 22.234843163498795,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 716,
+          "per_pass_misses": [
+            716,
+            0
+          ],
+          "h2d_bytes": 12387876864,
+          "h2d_gib": 11.537109375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 495.9687678217888,
+          "per_pass_h2d_cuda_event_ms": [
+            495.9687678217888,
+            0.0
+          ],
+          "replay_wall_ms": 525.5498330807313,
+          "h2d_effective_gib_s": 23.261765908504763,
+          "replay_effective_gib_s": 21.952455597541306,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 716,
+          "per_pass_misses": [
+            716,
+            0
+          ],
+          "h2d_bytes": 12387876864,
+          "h2d_gib": 11.537109375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 496.2310075163841,
+          "per_pass_h2d_cuda_event_ms": [
+            496.2310075163841,
+            0.0
+          ],
+          "replay_wall_ms": 517.3429149435833,
+          "h2d_effective_gib_s": 23.24947292742298,
+          "replay_effective_gib_s": 22.300700447899498,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b1_short_n32",
+      "events": 832,
+      "uses": 4992,
+      "unique": 4992,
+      "unique_per_layer_step": 6.0,
+      "duplicate_fraction": 0.0,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 46.29636800382286,
+        "tpot_p50_ms": 5.7494247091874,
+        "throughput_tok_s": 141.67614123746606
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 749,
+          "per_pass_misses": [
+            531,
+            218
+          ],
+          "h2d_bytes": 12958826496,
+          "h2d_gib": 12.06884765625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 518.7250580191612,
+          "per_pass_h2d_cuda_event_ms": [
+            367.5005460381508,
+            151.22451198101044
+          ],
+          "replay_wall_ms": 540.0623750174418,
+          "h2d_effective_gib_s": 23.266367162475092,
+          "replay_effective_gib_s": 22.347136580029716,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 530,
+          "per_pass_misses": [
+            530,
+            0
+          ],
+          "h2d_bytes": 9169797120,
+          "h2d_gib": 8.5400390625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 368.74480044841766,
+          "per_pass_h2d_cuda_event_ms": [
+            368.74480044841766,
+            0.0
+          ],
+          "replay_wall_ms": 382.4791720835492,
+          "h2d_effective_gib_s": 23.159754529731014,
+          "replay_effective_gib_s": 22.328115321883473,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b1_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 530,
+          "per_pass_misses": [
+            530,
+            0
+          ],
+          "h2d_bytes": 9169797120,
+          "h2d_gib": 8.5400390625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 366.8140149116516,
+          "per_pass_h2d_cuda_event_ms": [
+            366.8140149116516,
+            0.0
+          ],
+          "replay_wall_ms": 382.79489695560187,
+          "h2d_effective_gib_s": 23.281659684014247,
+          "replay_effective_gib_s": 22.309699346620363,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b4_long_n128",
+      "events": 3328,
+      "uses": 79872,
+      "unique": 51606,
+      "unique_per_layer_step": 15.506610576923077,
+      "duplicate_fraction": 0.35389122596153844,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 87.04214548924938,
+        "tpot_p50_ms": 9.027963137532783,
+        "throughput_tok_s": 412.46350378462176
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 48983,
+          "per_pass_misses": [
+            24547,
+            24436
+          ],
+          "h2d_bytes": 847479570432,
+          "h2d_gib": 789.27685546875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 33673.98798400164,
+          "per_pass_h2d_cuda_event_ms": [
+            16873.04135990143,
+            16800.94662410021
+          ],
+          "replay_wall_ms": 34040.68254400045,
+          "h2d_effective_gib_s": 23.43876988504397,
+          "replay_effective_gib_s": 23.186281721835137,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 12643,
+          "per_pass_misses": [
+            6523,
+            6120
+          ],
+          "h2d_bytes": 218742915072,
+          "h2d_gib": 203.72021484375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 8742.957854926586,
+          "per_pass_h2d_cuda_event_ms": [
+            4515.459936499596,
+            4227.4979184269905
+          ],
+          "replay_wall_ms": 8976.483523030765,
+          "h2d_effective_gib_s": 23.3010633499686,
+          "replay_effective_gib_s": 22.694879829174702,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1453,
+          "per_pass_misses": [
+            1453,
+            0
+          ],
+          "h2d_bytes": 25139085312,
+          "h2d_gib": 23.41259765625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 1002.2576940059662,
+          "per_pass_h2d_cuda_event_ms": [
+            1002.2576940059662,
+            0.0
+          ],
+          "replay_wall_ms": 1024.7471659677103,
+          "h2d_effective_gib_s": 23.359858244311596,
+          "replay_effective_gib_s": 22.847194345876073,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b4_long_n32",
+      "events": 832,
+      "uses": 19968,
+      "unique": 12881,
+      "unique_per_layer_step": 15.481971153846153,
+      "duplicate_fraction": 0.3549178685897436,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 82.50429946929216,
+        "tpot_p50_ms": 9.010097885038704,
+        "throughput_tok_s": 349.59414610039596
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 10662,
+          "per_pass_misses": [
+            5414,
+            5248
+          ],
+          "h2d_bytes": 184468635648,
+          "h2d_gib": 171.7998046875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 7336.185315847397,
+          "per_pass_h2d_cuda_event_ms": [
+            3724.8913289904594,
+            3611.2939868569374
+          ],
+          "replay_wall_ms": 7427.539372001775,
+          "h2d_effective_gib_s": 23.418138622586792,
+          "replay_effective_gib_s": 23.130110267082802,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 3899,
+          "per_pass_misses": [
+            2219,
+            1680
+          ],
+          "h2d_bytes": 67458564096,
+          "h2d_gib": 62.82568359375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 2689.832575440407,
+          "per_pass_h2d_cuda_event_ms": [
+            1529.909536242485,
+            1159.9230391979218
+          ],
+          "replay_wall_ms": 2751.8951640231535,
+          "h2d_effective_gib_s": 23.35672642505028,
+          "replay_effective_gib_s": 22.829969838640775,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1350,
+          "per_pass_misses": [
+            1350,
+            0
+          ],
+          "h2d_bytes": 23357030400,
+          "h2d_gib": 21.7529296875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 931.2398402690887,
+          "per_pass_h2d_cuda_event_ms": [
+            931.2398402690887,
+            0.0
+          ],
+          "replay_wall_ms": 953.8472100393847,
+          "h2d_effective_gib_s": 23.359105513800102,
+          "replay_effective_gib_s": 22.805465548934,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b4_short_n128",
+      "events": 3328,
+      "uses": 79872,
+      "unique": 52862,
+      "unique_per_layer_step": 15.884014423076923,
+      "duplicate_fraction": 0.3381660657051282,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 84.15871154284105,
+        "tpot_p50_ms": 6.416622397588845,
+        "throughput_tok_s": 566.1561111681756
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 31921,
+          "per_pass_misses": [
+            16006,
+            15915
+          ],
+          "h2d_bytes": 552281309184,
+          "h2d_gib": 514.35205078125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 21988.849252820015,
+          "per_pass_h2d_cuda_event_ms": [
+            11026.224582612514,
+            10962.6246702075
+          ],
+          "replay_wall_ms": 22324.91454598494,
+          "h2d_effective_gib_s": 23.391494701128376,
+          "replay_effective_gib_s": 23.03937377774888,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 12564,
+          "per_pass_misses": [
+            6518,
+            6046
+          ],
+          "h2d_bytes": 217376096256,
+          "h2d_gib": 202.447265625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 8676.89564794302,
+          "per_pass_h2d_cuda_event_ms": [
+            4500.351582765579,
+            4176.544065177441
+          ],
+          "replay_wall_ms": 8906.064924085513,
+          "h2d_effective_gib_s": 23.331762169226153,
+          "replay_effective_gib_s": 22.731393421296843,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1907,
+          "per_pass_misses": [
+            1588,
+            319
+          ],
+          "h2d_bytes": 32993968128,
+          "h2d_gib": 30.72802734375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 1318.2140467762947,
+          "per_pass_h2d_cuda_event_ms": [
+            1096.7217901945114,
+            221.4922565817833
+          ],
+          "replay_wall_ms": 1357.7495539793745,
+          "h2d_effective_gib_s": 23.31034737408215,
+          "replay_effective_gib_s": 22.631587138946532,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b4_short_n32",
+      "events": 832,
+      "uses": 19968,
+      "unique": 13107,
+      "unique_per_layer_step": 15.75360576923077,
+      "duplicate_fraction": 0.3435997596153846,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 85.71854344336316,
+        "tpot_p50_ms": 6.2423582102412425,
+        "throughput_tok_s": 451.73143558868014
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 7498,
+          "per_pass_misses": [
+            3837,
+            3661
+          ],
+          "h2d_bytes": 129726676992,
+          "h2d_gib": 120.8173828125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 5164.903844058514,
+          "per_pass_h2d_cuda_event_ms": [
+            2642.967006981373,
+            2521.936837077141
+          ],
+          "replay_wall_ms": 5247.850954998285,
+          "h2d_effective_gib_s": 23.39199072437393,
+          "replay_effective_gib_s": 23.02225879670386,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 3447,
+          "per_pass_misses": [
+            1978,
+            1469
+          ],
+          "h2d_bytes": 59638284288,
+          "h2d_gib": 55.54248046875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 2380.756702065468,
+          "per_pass_h2d_cuda_event_ms": [
+            1365.372445821762,
+            1015.3842562437057
+          ],
+          "replay_wall_ms": 2441.775307059288,
+          "h2d_effective_gib_s": 23.32975915622253,
+          "replay_effective_gib_s": 22.74676146825388,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b4_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1385,
+          "per_pass_misses": [
+            1385,
+            0
+          ],
+          "h2d_bytes": 23962583040,
+          "h2d_gib": 22.31689453125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 955.7580180168152,
+          "per_pass_h2d_cuda_event_ms": [
+            955.7580180168152,
+            0.0
+          ],
+          "replay_wall_ms": 979.6420660568401,
+          "h2d_effective_gib_s": 23.349942255841338,
+          "replay_effective_gib_s": 22.78066173809562,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b8_long_n128",
+      "events": 3328,
+      "uses": 159744,
+      "unique": 52189,
+      "unique_per_layer_step": 15.681790865384615,
+      "duplicate_fraction": 0.6732960236378205,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 98.9462049328722,
+        "tpot_p50_ms": 9.469937464390977,
+        "throughput_tok_s": 781.7309060088439
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 49536,
+          "per_pass_misses": [
+            24822,
+            24714
+          ],
+          "h2d_bytes": 857047302144,
+          "h2d_gib": 798.1875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 34067.59746658802,
+          "per_pass_h2d_cuda_event_ms": [
+            17070.36146646738,
+            16997.23600012064
+          ],
+          "replay_wall_ms": 34434.66388899833,
+          "h2d_effective_gib_s": 23.429521285814968,
+          "replay_effective_gib_s": 23.179767416141853,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 12791,
+          "per_pass_misses": [
+            6594,
+            6197
+          ],
+          "h2d_bytes": 221303537664,
+          "h2d_gib": 206.10498046875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 8839.301180899143,
+          "per_pass_h2d_cuda_event_ms": [
+            4555.853984177113,
+            4283.447196722031
+          ],
+          "replay_wall_ms": 9078.318224987015,
+          "h2d_effective_gib_s": 23.31688628441833,
+          "replay_effective_gib_s": 22.702991386826472,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1456,
+          "per_pass_misses": [
+            1456,
+            0
+          ],
+          "h2d_bytes": 25190989824,
+          "h2d_gib": 23.4609375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 1004.6480672955513,
+          "per_pass_h2d_cuda_event_ms": [
+            1004.6480672955513,
+            0.0
+          ],
+          "replay_wall_ms": 1033.027195953764,
+          "h2d_effective_gib_s": 23.35239400117033,
+          "replay_effective_gib_s": 22.710861429295864,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b8_long_n32",
+      "events": 832,
+      "uses": 39936,
+      "unique": 12949,
+      "unique_per_layer_step": 15.563701923076923,
+      "duplicate_fraction": 0.6757562099358974,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 100.63540848204866,
+        "tpot_p50_ms": 9.426389548612097,
+        "throughput_tok_s": 639.6593605154475
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 10754,
+          "per_pass_misses": [
+            5455,
+            5299
+          ],
+          "h2d_bytes": 186060374016,
+          "h2d_gib": 173.2822265625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 7397.5208676457405,
+          "per_pass_h2d_cuda_event_ms": [
+            3752.0234290361404,
+            3645.4974386096
+          ],
+          "replay_wall_ms": 7490.066525992006,
+          "h2d_effective_gib_s": 23.42436468417115,
+          "replay_effective_gib_s": 23.134938249370222,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 3885,
+          "per_pass_misses": [
+            2213,
+            1672
+          ],
+          "h2d_bytes": 67216343040,
+          "h2d_gib": 62.60009765625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 2685.3234271407127,
+          "per_pass_h2d_cuda_event_ms": [
+            1530.33376121521,
+            1154.9896659255028
+          ],
+          "replay_wall_ms": 2749.8895830940455,
+          "h2d_effective_gib_s": 23.311939643302306,
+          "replay_effective_gib_s": 22.7645859095969,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1355,
+          "per_pass_misses": [
+            1355,
+            0
+          ],
+          "h2d_bytes": 23443537920,
+          "h2d_gib": 21.83349609375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 934.3219847679138,
+          "per_pass_h2d_cuda_event_ms": [
+            934.3219847679138,
+            0.0
+          ],
+          "replay_wall_ms": 955.8870319742709,
+          "h2d_effective_gib_s": 23.368278227096898,
+          "replay_effective_gib_s": 22.84108410661824,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b8_short_n128",
+      "events": 3328,
+      "uses": 159744,
+      "unique": 75144,
+      "unique_per_layer_step": 22.579326923076923,
+      "duplicate_fraction": 0.5295973557692308,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 90.21615301026031,
+        "tpot_p50_ms": 9.569757523594468,
+        "throughput_tok_s": 780.1953445703755
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 138292,
+          "per_pass_misses": [
+            69193,
+            69099
+          ],
+          "h2d_bytes": 2392659591168,
+          "h2d_gib": 2228.337890625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 94830.4664529562,
+          "per_pass_h2d_cuda_event_ms": [
+            47446.62568461895,
+            47383.84076833725
+          ],
+          "replay_wall_ms": 95227.05389291514,
+          "h2d_effective_gib_s": 23.498122217193153,
+          "replay_effective_gib_s": 23.40026074030195,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 36899,
+          "per_pass_misses": [
+            18715,
+            18184
+          ],
+          "h2d_bytes": 638408196096,
+          "h2d_gib": 594.56396484375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 25393.330909371376,
+          "per_pass_h2d_cuda_event_ms": [
+            12878.813508570194,
+            12514.517400801182
+          ],
+          "replay_wall_ms": 25734.57413597498,
+          "h2d_effective_gib_s": 23.41417779990127,
+          "replay_effective_gib_s": 23.103703278796235,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 5739,
+          "per_pass_misses": [
+            3439,
+            2300
+          ],
+          "h2d_bytes": 99293331456,
+          "h2d_gib": 92.47412109375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 3971.808737695217,
+          "per_pass_h2d_cuda_event_ms": [
+            2378.306626677513,
+            1593.502111017704
+          ],
+          "replay_wall_ms": 4109.222857980058,
+          "h2d_effective_gib_s": 23.282621898709902,
+          "replay_effective_gib_s": 22.504041345473986,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "correlated_b8_short_n32",
+      "events": 832,
+      "uses": 39936,
+      "unique": 12780,
+      "unique_per_layer_step": 15.360576923076923,
+      "duplicate_fraction": 0.6799879807692308,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 90.0677070603706,
+        "tpot_p50_ms": 8.62648706477616,
+        "throughput_tok_s": 701.8228867918427
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 14386,
+          "per_pass_misses": [
+            7248,
+            7138
+          ],
+          "h2d_bytes": 248899436544,
+          "h2d_gib": 231.8056640625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 9881.50857001543,
+          "per_pass_h2d_cuda_event_ms": [
+            4977.835005521774,
+            4903.673564493656
+          ],
+          "replay_wall_ms": 9969.965988071635,
+          "h2d_effective_gib_s": 23.458529881347662,
+          "replay_effective_gib_s": 23.250396675358694,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 5255,
+          "per_pass_misses": [
+            2898,
+            2357
+          ],
+          "h2d_bytes": 90919403520,
+          "h2d_gib": 84.67529296875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 3624.348317205906,
+          "per_pass_h2d_cuda_event_ms": [
+            1998.2202841043472,
+            1626.1280331015587
+          ],
+          "replay_wall_ms": 3696.587563958019,
+          "h2d_effective_gib_s": 23.36290156406053,
+          "replay_effective_gib_s": 22.906340375740015,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/correlated_b8_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1681,
+          "per_pass_misses": [
+            1501,
+            180
+          ],
+          "h2d_bytes": 29083828224,
+          "h2d_gib": 27.08642578125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 1160.634592115879,
+          "per_pass_h2d_cuda_event_ms": [
+            1035.7964799404144,
+            124.83811217546463
+          ],
+          "replay_wall_ms": 1190.9147930564359,
+          "h2d_effective_gib_s": 23.337599934765393,
+          "replay_effective_gib_s": 22.744218091148028,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b16_long_n128",
+      "events": 3328,
+      "uses": 319488,
+      "unique": 140155,
+      "unique_per_layer_step": 42.11388221153846,
+      "duplicate_fraction": 0.561313726963141,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 148.27634702669457,
+        "tpot_p50_ms": 17.319494185558572,
+        "throughput_tok_s": 865.6346044617783
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 280094,
+          "per_pass_misses": [
+            140057,
+            140037
+          ],
+          "h2d_bytes": 4846047461376,
+          "h2d_gib": 4513.2333984375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 191870.0678486824,
+          "per_pass_h2d_cuda_event_ms": [
+            95941.50852298737,
+            95928.55932569504
+          ],
+          "replay_wall_ms": 192302.6675300207,
+          "h2d_effective_gib_s": 23.522342223784715,
+          "replay_effective_gib_s": 23.469426900866736,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 261604,
+          "per_pass_misses": [
+            130966,
+            130638
+          ],
+          "h2d_bytes": 4526142652416,
+          "h2d_gib": 4215.298828125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 179208.74996119738,
+          "per_pass_h2d_cuda_event_ms": [
+            89714.88366013765,
+            89493.86630105972
+          ],
+          "replay_wall_ms": 179627.85687902942,
+          "h2d_effective_gib_s": 23.521724408198285,
+          "replay_effective_gib_s": 23.466843625283563,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 25996,
+          "per_pass_misses": [
+            13552,
+            12444
+          ],
+          "h2d_bytes": 449769897984,
+          "h2d_gib": 418.880859375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 17922.983427345753,
+          "per_pass_h2d_cuda_event_ms": [
+            9342.19660794735,
+            8580.786819398403
+          ],
+          "replay_wall_ms": 18249.476493918337,
+          "h2d_effective_gib_s": 23.371156988065845,
+          "replay_effective_gib_s": 22.953034270029203,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b16_long_n32",
+      "events": 832,
+      "uses": 79872,
+      "unique": 31306,
+      "unique_per_layer_step": 37.62740384615385,
+      "duplicate_fraction": 0.6080478766025641,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 141.08294300967827,
+        "tpot_p50_ms": 15.836805952036933,
+        "throughput_tok_s": 793.0964560774532
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 62394,
+          "per_pass_misses": [
+            31208,
+            31186
+          ],
+          "h2d_bytes": 1079510040576,
+          "h2d_gib": 1005.3720703125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 42733.71712040901,
+          "per_pass_h2d_cuda_event_ms": [
+            21373.91117477417,
+            21359.805945634842
+          ],
+          "replay_wall_ms": 42838.41099892743,
+          "h2d_effective_gib_s": 23.526436220834828,
+          "replay_effective_gib_s": 23.46893936700108,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 44758,
+          "per_pass_misses": [
+            22585,
+            22173
+          ],
+          "h2d_bytes": 774380716032,
+          "h2d_gib": 721.1982421875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 30671.34466522932,
+          "per_pass_h2d_cuda_event_ms": [
+            15476.302906036377,
+            15195.041759192944
+          ],
+          "replay_wall_ms": 30772.93241303414,
+          "h2d_effective_gib_s": 23.51374711670496,
+          "replay_effective_gib_s": 23.436123425209562,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 5782,
+          "per_pass_misses": [
+            3488,
+            2294
+          ],
+          "h2d_bytes": 100037296128,
+          "h2d_gib": 93.1669921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 3997.9132472276688,
+          "per_pass_h2d_cuda_event_ms": [
+            2416.1481266617775,
+            1581.7651205658913
+          ],
+          "replay_wall_ms": 4070.1895529637113,
+          "h2d_effective_gib_s": 23.303905419184908,
+          "replay_effective_gib_s": 22.89008680680741,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b16_short_n128",
+      "events": 3328,
+      "uses": 319488,
+      "unique": 157256,
+      "unique_per_layer_step": 47.25240384615385,
+      "duplicate_fraction": 0.5077874599358974,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 99.21042149653658,
+        "tpot_p50_ms": 18.26836207907236,
+        "throughput_tok_s": 840.6748735086543
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 314512,
+          "per_pass_misses": [
+            157256,
+            157256
+          ],
+          "h2d_bytes": 5441530626048,
+          "h2d_gib": 5067.8203125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 215528.68455982208,
+          "per_pass_h2d_cuda_event_ms": [
+            107767.68956565857,
+            107760.99499416351
+          ],
+          "replay_wall_ms": 215971.7100179987,
+          "h2d_effective_gib_s": 23.513437772100247,
+          "replay_effective_gib_s": 23.4652043643941,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 308622,
+          "per_pass_misses": [
+            154512,
+            154110
+          ],
+          "h2d_bytes": 5339624767488,
+          "h2d_gib": 4972.9130859375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 211384.44343155622,
+          "per_pass_h2d_cuda_event_ms": [
+            105829.14050114155,
+            105555.30293041468
+          ],
+          "replay_wall_ms": 211819.50940703973,
+          "h2d_effective_gib_s": 23.525444943859693,
+          "replay_effective_gib_s": 23.477124934612974,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 48387,
+          "per_pass_misses": [
+            24764,
+            23623
+          ],
+          "h2d_bytes": 837167874048,
+          "h2d_gib": 779.67333984375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 33266.32734256983,
+          "per_pass_h2d_cuda_event_ms": [
+            17024.83471095562,
+            16241.492631614208
+          ],
+          "replay_wall_ms": 33642.56914705038,
+          "h2d_effective_gib_s": 23.437313407483593,
+          "replay_effective_gib_s": 23.17520212073661,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b16_short_n32",
+      "events": 832,
+      "uses": 79872,
+      "unique": 35907,
+      "unique_per_layer_step": 43.15745192307692,
+      "duplicate_fraction": 0.5504432091346154,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 94.76298798108473,
+        "tpot_p50_ms": 17.09546100145446,
+        "throughput_tok_s": 794.7428085544076
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 71814,
+          "per_pass_misses": [
+            35907,
+            35907
+          ],
+          "h2d_bytes": 1242490208256,
+          "h2d_gib": 1157.1591796875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 49202.373200416565,
+          "per_pass_h2d_cuda_event_ms": [
+            24599.770809173584,
+            24602.60239124298
+          ],
+          "replay_wall_ms": 49318.40013200417,
+          "h2d_effective_gib_s": 23.5183610955925,
+          "replay_effective_gib_s": 23.463031578280763,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 65882,
+          "per_pass_misses": [
+            33163,
+            32719
+          ],
+          "h2d_bytes": 1139857686528,
+          "h2d_gib": 1061.5751953125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 45127.958823502064,
+          "per_pass_h2d_cuda_event_ms": [
+            22716.90706706047,
+            22411.051756441593
+          ],
+          "replay_wall_ms": 45243.1124499999,
+          "h2d_effective_gib_s": 23.523669649327132,
+          "replay_effective_gib_s": 23.463796759908863,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b16_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 7928,
+          "per_pass_misses": [
+            4569,
+            3359
+          ],
+          "h2d_bytes": 137166323712,
+          "h2d_gib": 127.74609375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 5457.758876025677,
+          "per_pass_h2d_cuda_event_ms": [
+            3144.0423350930214,
+            2313.7165409326553
+          ],
+          "replay_wall_ms": 5537.066319026053,
+          "h2d_effective_gib_s": 23.406327881422328,
+          "replay_effective_gib_s": 23.071078869156477,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b1_long_n128",
+      "events": 3328,
+      "uses": 19968,
+      "unique": 19968,
+      "unique_per_layer_step": 6.0,
+      "duplicate_fraction": 0.0,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 45.681198011152446,
+        "tpot_p50_ms": 5.821271707839149,
+        "throughput_tok_s": 162.74870892185507
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 1397,
+          "per_pass_misses": [
+            811,
+            586
+          ],
+          "h2d_bytes": 24170201088,
+          "h2d_gib": 22.51025390625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 970.3741760253906,
+          "per_pass_h2d_cuda_event_ms": [
+            563.1076491475105,
+            407.2665268778801
+          ],
+          "replay_wall_ms": 1015.8154050586745,
+          "h2d_effective_gib_s": 23.197498926085395,
+          "replay_effective_gib_s": 22.159787884836994,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 714,
+          "per_pass_misses": [
+            714,
+            0
+          ],
+          "h2d_bytes": 12353273856,
+          "h2d_gib": 11.5048828125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 494.95535880327225,
+          "per_pass_h2d_cuda_event_ms": [
+            494.95535880327225,
+            0.0
+          ],
+          "replay_wall_ms": 516.6358619462699,
+          "h2d_effective_gib_s": 23.24428376796865,
+          "replay_effective_gib_s": 22.26884283479436,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 714,
+          "per_pass_misses": [
+            714,
+            0
+          ],
+          "h2d_bytes": 12353273856,
+          "h2d_gib": 11.5048828125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 494.5484495162964,
+          "per_pass_h2d_cuda_event_ms": [
+            494.5484495162964,
+            0.0
+          ],
+          "replay_wall_ms": 516.4956190856174,
+          "h2d_effective_gib_s": 23.263408921315182,
+          "replay_effective_gib_s": 22.274889442175272,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b1_long_n32",
+      "events": 832,
+      "uses": 4992,
+      "unique": 4992,
+      "unique_per_layer_step": 6.0,
+      "duplicate_fraction": 0.0,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 44.64487999211997,
+        "tpot_p50_ms": 5.78528354995914,
+        "throughput_tok_s": 141.91432238766387
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 476,
+          "per_pass_misses": [
+            476,
+            0
+          ],
+          "h2d_bytes": 8235515904,
+          "h2d_gib": 7.669921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 330.05900782346725,
+          "per_pass_h2d_cuda_event_ms": [
+            330.05900782346725,
+            0.0
+          ],
+          "replay_wall_ms": 349.2844880092889,
+          "h2d_effective_gib_s": 23.238032270588032,
+          "replay_effective_gib_s": 21.958953627496978,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 476,
+          "per_pass_misses": [
+            476,
+            0
+          ],
+          "h2d_bytes": 8235515904,
+          "h2d_gib": 7.669921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 329.6961287856102,
+          "per_pass_h2d_cuda_event_ms": [
+            329.6961287856102,
+            0.0
+          ],
+          "replay_wall_ms": 341.18530491832644,
+          "h2d_effective_gib_s": 23.263609139880074,
+          "replay_effective_gib_s": 22.48022339894164,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 476,
+          "per_pass_misses": [
+            476,
+            0
+          ],
+          "h2d_bytes": 8235515904,
+          "h2d_gib": 7.669921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 329.71980607509613,
+          "per_pass_h2d_cuda_event_ms": [
+            329.71980607509613,
+            0.0
+          ],
+          "replay_wall_ms": 341.19678498245776,
+          "h2d_effective_gib_s": 23.26193857233168,
+          "replay_effective_gib_s": 22.479467018994157,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b1_short_n128",
+      "events": 3328,
+      "uses": 19968,
+      "unique": 19968,
+      "unique_per_layer_step": 6.0,
+      "duplicate_fraction": 0.0,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 48.654153011739254,
+        "tpot_p50_ms": 5.7753854097549135,
+        "throughput_tok_s": 163.31072296188742
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 1310,
+          "per_pass_misses": [
+            750,
+            560
+          ],
+          "h2d_bytes": 22664970240,
+          "h2d_gib": 21.1083984375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 909.24464148283,
+          "per_pass_h2d_cuda_event_ms": [
+            520.2556486129761,
+            388.988992869854
+          ],
+          "replay_wall_ms": 946.6325839748606,
+          "h2d_effective_gib_s": 23.215312441188146,
+          "replay_effective_gib_s": 22.298406789323625,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 716,
+          "per_pass_misses": [
+            716,
+            0
+          ],
+          "h2d_bytes": 12387876864,
+          "h2d_gib": 11.537109375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 496.07807993888855,
+          "per_pass_h2d_cuda_event_ms": [
+            496.07807993888855,
+            0.0
+          ],
+          "replay_wall_ms": 515.0207120459527,
+          "h2d_effective_gib_s": 23.2566401168567,
+          "replay_effective_gib_s": 22.401253202357815,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 716,
+          "per_pass_misses": [
+            716,
+            0
+          ],
+          "h2d_bytes": 12387876864,
+          "h2d_gib": 11.537109375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 496.49520099163055,
+          "per_pass_h2d_cuda_event_ms": [
+            496.49520099163055,
+            0.0
+          ],
+          "replay_wall_ms": 518.1887759827077,
+          "h2d_effective_gib_s": 23.237101490522726,
+          "replay_effective_gib_s": 22.264298089283585,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b1_short_n32",
+      "events": 832,
+      "uses": 4992,
+      "unique": 4992,
+      "unique_per_layer_step": 6.0,
+      "duplicate_fraction": 0.0,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 49.749362049624324,
+        "tpot_p50_ms": 5.752354740135131,
+        "throughput_tok_s": 139.43475415015845
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 749,
+          "per_pass_misses": [
+            531,
+            218
+          ],
+          "h2d_bytes": 12958826496,
+          "h2d_gib": 12.06884765625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 519.1357750892639,
+          "per_pass_h2d_cuda_event_ms": [
+            367.8104627132416,
+            151.32531237602234
+          ],
+          "replay_wall_ms": 538.0119109759107,
+          "h2d_effective_gib_s": 23.247959850531966,
+          "replay_effective_gib_s": 22.432305698136073,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 530,
+          "per_pass_misses": [
+            530,
+            0
+          ],
+          "h2d_bytes": 9169797120,
+          "h2d_gib": 8.5400390625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 366.8155526518822,
+          "per_pass_h2d_cuda_event_ms": [
+            366.8155526518822,
+            0.0
+          ],
+          "replay_wall_ms": 378.7509968969971,
+          "h2d_effective_gib_s": 23.281562084159305,
+          "replay_effective_gib_s": 22.547898573115834,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b1_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 530,
+          "per_pass_misses": [
+            530,
+            0
+          ],
+          "h2d_bytes": 9169797120,
+          "h2d_gib": 8.5400390625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 368.99632012844086,
+          "per_pass_h2d_cuda_event_ms": [
+            368.99632012844086,
+            0.0
+          ],
+          "replay_wall_ms": 381.26530998852104,
+          "h2d_effective_gib_s": 23.14396810116526,
+          "replay_effective_gib_s": 22.399202966451682,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b4_long_n128",
+      "events": 3328,
+      "uses": 79872,
+      "unique": 57551,
+      "unique_per_layer_step": 17.29296875,
+      "duplicate_fraction": 0.27945963541666663,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 83.8157199905254,
+        "tpot_p50_ms": 9.451245527446828,
+        "throughput_tok_s": 394.7123397438864
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 55072,
+          "per_pass_misses": [
+            27581,
+            27491
+          ],
+          "h2d_bytes": 952828428288,
+          "h2d_gib": 887.390625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 37852.7338796854,
+          "per_pass_h2d_cuda_event_ms": [
+            18961.204322218895,
+            18891.529557466507
+          ],
+          "replay_wall_ms": 38223.718959023245,
+          "h2d_effective_gib_s": 23.4432373582464,
+          "replay_effective_gib_s": 23.2157060894913,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 26602,
+          "per_pass_misses": [
+            13474,
+            13128
+          ],
+          "h2d_bytes": 460254609408,
+          "h2d_gib": 428.6455078125,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 18330.30847352743,
+          "per_pass_h2d_cuda_event_ms": [
+            9283.558718025684,
+            9046.749755501747
+          ],
+          "replay_wall_ms": 18648.61167303752,
+          "h2d_effective_gib_s": 23.384522329864136,
+          "replay_effective_gib_s": 22.9853843990029,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 3139,
+          "per_pass_misses": [
+            2168,
+            971
+          ],
+          "h2d_bytes": 54309421056,
+          "h2d_gib": 50.57958984375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 2172.8437747359276,
+          "per_pass_h2d_cuda_event_ms": [
+            1498.690846979618,
+            674.1529277563095
+          ],
+          "replay_wall_ms": 2246.668489999138,
+          "h2d_effective_gib_s": 23.27806095948941,
+          "replay_effective_gib_s": 22.513152282546773,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b4_long_n32",
+      "events": 832,
+      "uses": 19968,
+      "unique": 14345,
+      "unique_per_layer_step": 17.24158653846154,
+      "duplicate_fraction": 0.2816005608974359,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 82.8084004460834,
+        "tpot_p50_ms": 10.327489017659136,
+        "throughput_tok_s": 315.7028322774339
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 12918,
+          "per_pass_misses": [
+            6522,
+            6396
+          ],
+          "h2d_bytes": 223500828672,
+          "h2d_gib": 208.1513671875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 8882.107139885426,
+          "per_pass_h2d_cuda_event_ms": [
+            4483.920419812202,
+            4398.186720073223
+          ],
+          "replay_wall_ms": 8977.788010961376,
+          "h2d_effective_gib_s": 23.434908396093164,
+          "replay_effective_gib_s": 23.185150610969966,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 6366,
+          "per_pass_misses": [
+            3432,
+            2934
+          ],
+          "h2d_bytes": 110141374464,
+          "h2d_gib": 102.5771484375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 4389.409479081631,
+          "per_pass_h2d_cuda_event_ms": [
+            2365.6049005389214,
+            2023.8045785427094
+          ],
+          "replay_wall_ms": 4469.865581952035,
+          "h2d_effective_gib_s": 23.369236551373554,
+          "replay_effective_gib_s": 22.94859801862398,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 1846,
+          "per_pass_misses": [
+            1559,
+            287
+          ],
+          "h2d_bytes": 31938576384,
+          "h2d_gib": 29.7451171875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 1274.9176617264748,
+          "per_pass_h2d_cuda_event_ms": [
+            1075.7355820536613,
+            199.18207967281342
+          ],
+          "replay_wall_ms": 1306.8372519919649,
+          "h2d_effective_gib_s": 23.33101037067727,
+          "replay_effective_gib_s": 22.7611488287165,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b4_short_n128",
+      "events": 3328,
+      "uses": 79872,
+      "unique": 67259,
+      "unique_per_layer_step": 20.210036057692307,
+      "duplicate_fraction": 0.15791516426282048,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 86.67387400055304,
+        "tpot_p50_ms": 10.42748393681575,
+        "throughput_tok_s": 361.14641583304143
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 122672,
+          "per_pass_misses": [
+            61385,
+            61287
+          ],
+          "h2d_bytes": 2122410098688,
+          "h2d_gib": 1976.6484375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 84162.20216363668,
+          "per_pass_h2d_cuda_event_ms": [
+            42113.27092427015,
+            42048.93123936653
+          ],
+          "replay_wall_ms": 84557.5993679231,
+          "h2d_effective_gib_s": 23.486177722118057,
+          "replay_effective_gib_s": 23.376354724775226,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 35247,
+          "per_pass_misses": [
+            17793,
+            17454
+          ],
+          "h2d_bytes": 609826111488,
+          "h2d_gib": 567.94482421875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 24263.373999655247,
+          "per_pass_h2d_cuda_event_ms": [
+            12248.062793016434,
+            12015.311206638813
+          ],
+          "replay_wall_ms": 24599.56111293286,
+          "h2d_effective_gib_s": 23.40749576818211,
+          "replay_effective_gib_s": 23.087599880802802,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 6863,
+          "per_pass_misses": [
+            3968,
+            2895
+          ],
+          "h2d_bytes": 118740221952,
+          "h2d_gib": 110.58544921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 4751.03292787075,
+          "per_pass_h2d_cuda_event_ms": [
+            2744.1101749539375,
+            2006.922752916813
+          ],
+          "replay_wall_ms": 4907.266124966554,
+          "h2d_effective_gib_s": 23.276085621303114,
+          "replay_effective_gib_s": 22.535042201222314,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b4_short_n32",
+      "events": 832,
+      "uses": 19968,
+      "unique": 16313,
+      "unique_per_layer_step": 19.606971153846153,
+      "duplicate_fraction": 0.1830428685897436,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 84.45087954169139,
+        "tpot_p50_ms": 10.067911694697553,
+        "throughput_tok_s": 318.9551014251194
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 25669,
+          "per_pass_misses": [
+            12919,
+            12750
+          ],
+          "h2d_bytes": 444112306176,
+          "h2d_gib": 413.61181640625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 17611.81989276409,
+          "per_pass_h2d_cuda_event_ms": [
+            8863.767594873905,
+            8748.052297890186
+          ],
+          "replay_wall_ms": 17711.66953095235,
+          "h2d_effective_gib_s": 23.484899284950362,
+          "replay_effective_gib_s": 23.35250303103472,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 8047,
+          "per_pass_misses": [
+            4253,
+            3794
+          ],
+          "h2d_bytes": 139225202688,
+          "h2d_gib": 129.66357421875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 5541.909051418304,
+          "per_pass_h2d_cuda_event_ms": [
+            2928.4080300331116,
+            2613.501021385193
+          ],
+          "replay_wall_ms": 5627.361721009947,
+          "h2d_effective_gib_s": 23.396914856544974,
+          "replay_effective_gib_s": 23.041627790629953,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b4_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 2482,
+          "per_pass_misses": [
+            1833,
+            649
+          ],
+          "h2d_bytes": 42942332928,
+          "h2d_gib": 39.9931640625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 1712.5836496949196,
+          "per_pass_h2d_cuda_event_ms": [
+            1263.2372810840607,
+            449.3463686108589
+          ],
+          "replay_wall_ms": 1757.0985649945214,
+          "h2d_effective_gib_s": 23.352531754944874,
+          "replay_effective_gib_s": 22.76091100366057,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b8_long_n128",
+      "events": 3328,
+      "uses": 159744,
+      "unique": 99893,
+      "unique_per_layer_step": 30.01592548076923,
+      "duplicate_fraction": 0.3746682191506411,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 97.89367899065837,
+        "tpot_p50_ms": 13.51305753163128,
+        "throughput_tok_s": 561.5752282604197
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 199253,
+          "per_pass_misses": [
+            99645,
+            99608
+          ],
+          "h2d_bytes": 3447376576512,
+          "h2d_gib": 3210.61962890625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 136590.6101706028,
+          "per_pass_h2d_cuda_event_ms": [
+            68321.82525134087,
+            68268.78491926193
+          ],
+          "replay_wall_ms": 137018.237299053,
+          "h2d_effective_gib_s": 23.505419771506695,
+          "replay_effective_gib_s": 23.432060521248875,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 75166,
+          "per_pass_misses": [
+            37771,
+            37395
+          ],
+          "h2d_bytes": 1300484849664,
+          "h2d_gib": 1211.1708984375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 51617.438966333866,
+          "per_pass_h2d_cuda_event_ms": [
+            25938.07555216551,
+            25679.363414168358
+          ],
+          "replay_wall_ms": 52011.12723594997,
+          "h2d_effective_gib_s": 23.464374108670032,
+          "replay_effective_gib_s": 23.28676502131916,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_long_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 14046,
+          "per_pass_misses": [
+            7607,
+            6439
+          ],
+          "h2d_bytes": 243016925184,
+          "h2d_gib": 226.3271484375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 9698.058914601803,
+          "per_pass_h2d_cuda_event_ms": [
+            5250.170691847801,
+            4447.888222754002
+          ],
+          "replay_wall_ms": 9945.746819023043,
+          "h2d_effective_gib_s": 23.33736579974085,
+          "replay_effective_gib_s": 22.75617432816692,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b8_long_n32",
+      "events": 832,
+      "uses": 39936,
+      "unique": 23221,
+      "unique_per_layer_step": 27.90985576923077,
+      "duplicate_fraction": 0.4185446714743589,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 97.82624698709697,
+        "tpot_p50_ms": 12.826204483938074,
+        "throughput_tok_s": 507.8511868619653
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 45896,
+          "per_pass_misses": [
+            22973,
+            22923
+          ],
+          "h2d_bytes": 794069827584,
+          "h2d_gib": 739.53515625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 31450.798219442368,
+          "per_pass_h2d_cuda_event_ms": [
+            15745.019079446793,
+            15705.779139995575
+          ],
+          "replay_wall_ms": 31564.80244989507,
+          "h2d_effective_gib_s": 23.514034559314666,
+          "replay_effective_gib_s": 23.429107703870912,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 15778,
+          "per_pass_misses": [
+            8154,
+            7624
+          ],
+          "h2d_bytes": 272983130112,
+          "h2d_gib": 254.2353515625,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 10847.158886611462,
+          "per_pass_h2d_cuda_event_ms": [
+            5605.390465736389,
+            5241.7684208750725
+          ],
+          "replay_wall_ms": 10953.662401996553,
+          "h2d_effective_gib_s": 23.437966957071136,
+          "replay_effective_gib_s": 23.210077345104214,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_long_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 3820,
+          "per_pass_misses": [
+            2520,
+            1300
+          ],
+          "h2d_bytes": 66091745280,
+          "h2d_gib": 61.552734375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 2636.617346227169,
+          "per_pass_h2d_cuda_event_ms": [
+            1737.8470752239227,
+            898.7702710032463
+          ],
+          "replay_wall_ms": 2694.4951090263203,
+          "h2d_effective_gib_s": 23.345342267082493,
+          "replay_effective_gib_s": 22.843884247109518,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b8_short_n128",
+      "events": 3328,
+      "uses": 159744,
+      "unique": 110161,
+      "unique_per_layer_step": 33.10126201923077,
+      "duplicate_fraction": 0.3103903745993589,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 92.37611899152398,
+        "tpot_p50_ms": 14.184079724217316,
+        "throughput_tok_s": 538.2902647572398
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 220311,
+          "per_pass_misses": [
+            110158,
+            110153
+          ],
+          "h2d_bytes": 3811711647744,
+          "h2d_gib": 3549.93310546875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 150992.95154571533,
+          "per_pass_h2d_cuda_event_ms": [
+            75500.45688819885,
+            75492.49465751648
+          ],
+          "replay_wall_ms": 151409.6902970923,
+          "h2d_effective_gib_s": 23.51058820380735,
+          "replay_effective_gib_s": 23.445877859621532,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 78739,
+          "per_pass_misses": [
+            39579,
+            39160
+          ],
+          "h2d_bytes": 1362303123456,
+          "h2d_gib": 1268.74365234375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 54050.04250639677,
+          "per_pass_h2d_cuda_event_ms": [
+            27171.73363226652,
+            26878.30887413025
+          ],
+          "replay_wall_ms": 54482.506394037046,
+          "h2d_effective_gib_s": 23.47349962201409,
+          "replay_effective_gib_s": 23.287174844118596,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_short_n128/routes.jsonl",
+          "events": 3328,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 16886,
+          "per_pass_misses": [
+            9016,
+            7870
+          ],
+          "h2d_bytes": 292153196544,
+          "h2d_gib": 272.0888671875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 11682.507342517376,
+          "per_pass_h2d_cuda_event_ms": [
+            6236.529194295406,
+            5445.97814822197
+          ],
+          "replay_wall_ms": 11930.246755946428,
+          "h2d_effective_gib_s": 23.290280006695003,
+          "replay_effective_gib_s": 22.80664203796807,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    },
+    {
+      "case": "diverse_b8_short_n32",
+      "events": 832,
+      "uses": 39936,
+      "unique": 25679,
+      "unique_per_layer_step": 30.864182692307693,
+      "duplicate_fraction": 0.3569961939102564,
+      "timing": {
+        "rounds": 3,
+        "ttft_p50_ms": 90.61709645902738,
+        "tpot_p50_ms": 13.410416516220018,
+        "throughput_tok_s": 497.89196820269916
+      },
+      "replay": {
+        "8": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 8.0,
+          "capacity_slots": 496,
+          "allocated_cache_gib": 7.9921875,
+          "expert_bytes": 17301504,
+          "misses": 51352,
+          "per_pass_misses": [
+            25676,
+            25676
+          ],
+          "h2d_bytes": 888466833408,
+          "h2d_gib": 827.44921875,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 35193.45916080475,
+          "per_pass_h2d_cuda_event_ms": [
+            17596.766344070435,
+            17596.692816734314
+          ],
+          "replay_wall_ms": 35302.83539602533,
+          "h2d_effective_gib_s": 23.511448959002504,
+          "replay_effective_gib_s": 23.438605128107096,
+          "cuda_peak_allocated_gib": 7.9921875
+        },
+        "16": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 16.0,
+          "capacity_slots": 992,
+          "allocated_cache_gib": 15.984375,
+          "expert_bytes": 17301504,
+          "misses": 18014,
+          "per_pass_misses": [
+            9258,
+            8756
+          ],
+          "h2d_bytes": 311669293056,
+          "h2d_gib": 290.2646484375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 12371.55735039711,
+          "per_pass_h2d_cuda_event_ms": [
+            6358.016100049019,
+            6013.541250348091
+          ],
+          "replay_wall_ms": 12471.7056149384,
+          "h2d_effective_gib_s": 23.462256223399628,
+          "replay_effective_gib_s": 23.273853424653147,
+          "cuda_peak_allocated_gib": 15.984375
+        },
+        "24": {
+          "trace": "/home/qinzy/micro_v2_3day_20261202/day1/cases/diverse_b8_short_n32/routes.jsonl",
+          "events": 832,
+          "repeat": 2,
+          "capacity_gib": 24.0,
+          "capacity_slots": 1489,
+          "allocated_cache_gib": 23.99267578125,
+          "expert_bytes": 17301504,
+          "misses": 4179,
+          "per_pass_misses": [
+            2711,
+            1468
+          ],
+          "h2d_bytes": 72302985216,
+          "h2d_gib": 67.33740234375,
+          "source": "single_repeated_pinned_payload",
+          "h2d_cuda_event_ms": 2882.34710586071,
+          "per_pass_h2d_cuda_event_ms": [
+            1868.142144560814,
+            1014.2049612998962
+          ],
+          "replay_wall_ms": 2948.020908050239,
+          "h2d_effective_gib_s": 23.362003211491103,
+          "replay_effective_gib_s": 22.841561998379987,
+          "cuda_peak_allocated_gib": 23.99267578125
+        }
+      }
+    }
+  ]
+}
