@@ -1,0 +1,142 @@
+{
+  "events": 208,
+  "token_expert_uses": 9984,
+  "batch_unique_expert_uses": 2156,
+  "batch_duplicate_fraction": 0.7840544871794872,
+  "naive_payload_gib": 160.875,
+  "batch_unique_payload_gib": 34.740234375,
+  "max_batch_unique_experts": 14,
+  "by_phase": {
+    "decode": {
+      "events": 208,
+      "token_expert_uses": 9984,
+      "batch_unique_expert_uses": 2156,
+      "batch_duplicate_fraction": 0.7840544871794872
+    }
+  },
+  "ideal_lru": {
+    "8": {
+      "capacity_experts": 496,
+      "event_capacity_violations": 0,
+      "misses": 1229,
+      "transfer_gib": 19.80322265625,
+      "miss_fraction_of_batch_unique": 0.5700371057513914
+    },
+    "16": {
+      "capacity_experts": 992,
+      "event_capacity_violations": 0,
+      "misses": 925,
+      "transfer_gib": 14.90478515625,
+      "miss_fraction_of_batch_unique": 0.4290352504638219
+    },
+    "24": {
+      "capacity_experts": 1489,
+      "event_capacity_violations": 0,
+      "misses": 925,
+      "transfer_gib": 14.90478515625,
+      "miss_fraction_of_batch_unique": 0.4290352504638219
+    }
+  },
+  "top_routes": [
+    {
+      "layer": 8,
+      "expert": 33,
+      "uses": 57
+    },
+    {
+      "layer": 5,
+      "expert": 38,
+      "uses": 55
+    },
+    {
+      "layer": 5,
+      "expert": 41,
+      "uses": 50
+    },
+    {
+      "layer": 6,
+      "expert": 37,
+      "uses": 50
+    },
+    {
+      "layer": 6,
+      "expert": 46,
+      "uses": 50
+    },
+    {
+      "layer": 11,
+      "expert": 43,
+      "uses": 50
+    },
+    {
+      "layer": 3,
+      "expert": 0,
+      "uses": 49
+    },
+    {
+      "layer": 6,
+      "expert": 56,
+      "uses": 49
+    },
+    {
+      "layer": 24,
+      "expert": 22,
+      "uses": 48
+    },
+    {
+      "layer": 3,
+      "expert": 5,
+      "uses": 43
+    },
+    {
+      "layer": 12,
+      "expert": 29,
+      "uses": 43
+    },
+    {
+      "layer": 4,
+      "expert": 34,
+      "uses": 42
+    },
+    {
+      "layer": 3,
+      "expert": 48,
+      "uses": 41
+    },
+    {
+      "layer": 4,
+      "expert": 29,
+      "uses": 41
+    },
+    {
+      "layer": 7,
+      "expert": 38,
+      "uses": 41
+    },
+    {
+      "layer": 7,
+      "expert": 50,
+      "uses": 41
+    },
+    {
+      "layer": 14,
+      "expert": 28,
+      "uses": 41
+    },
+    {
+      "layer": 5,
+      "expert": 18,
+      "uses": 39
+    },
+    {
+      "layer": 7,
+      "expert": 6,
+      "uses": 38
+    },
+    {
+      "layer": 4,
+      "expert": 25,
+      "uses": 38
+    }
+  ]
+}
