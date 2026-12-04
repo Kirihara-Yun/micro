@@ -112,6 +112,7 @@ def stream_one(url, prompt, new_tokens, barrier):
     start = time.perf_counter()
     event_times = []
     final_ids = []
+    first_event_tokens = 0
     with urlopen(req, timeout=600) as response:
         for line in response:
             if not line.startswith(b"data: ") or line.strip() == b"data: [DONE]":
@@ -121,12 +122,17 @@ def stream_one(url, prompt, new_tokens, barrier):
             if len(ids) > len(final_ids):
                 final_ids = ids
                 event_times.append(time.perf_counter() - start)
-    if len(event_times) != new_tokens:
-        raise ValueError(f"Expected {new_tokens} streamed tokens, got {len(event_times)}")
+                if len(event_times) == 1:
+                    first_event_tokens = len(ids)
+    if len(final_ids) != new_tokens or not event_times:
+        raise ValueError(f"Expected {new_tokens} output IDs, got {len(final_ids)}")
     return {"ttft_ms": event_times[0] * 1000,
-            "tpot_ms": statistics.mean((b - a) * 1000
-                                        for a, b in zip(event_times, event_times[1:])),
+            # An SSE event may contain more than one newly generated token.
+            # Mean TPOT uses the first-to-last interval and the output ID count.
+            "tpot_ms": (event_times[-1] - event_times[0]) * 1000 / (new_tokens - 1),
             "total_ms": event_times[-1] * 1000,
+            "sse_events": len(event_times),
+            "first_event_tokens": first_event_tokens,
             "output_ids": final_ids}
 
 
@@ -144,6 +150,8 @@ def timing_case(url, output, kind, batch, length, new_tokens, seed, rounds):
             x["ttft_ms"] for x in results), "tpot_p50_ms": statistics.median(
             x["tpot_ms"] for x in results), "throughput_tok_s": batch * new_tokens / wall_s,
             "wall_ms": wall_s * 1000,
+            "coalesced_tokens": sum(new_tokens - x["sse_events"] for x in results),
+            "first_event_max_tokens": max(x["first_event_tokens"] for x in results),
             "output_hash": hashlib.sha256(json.dumps(
                 [x["output_ids"] for x in results]).encode()).hexdigest()})
     output.mkdir(parents=True, exist_ok=True)
