@@ -1,0 +1,83 @@
+[
+  {
+    "round": 0,
+    "policy": "random",
+    "ttft_p50_ms": 169.63857307564467,
+    "tpot_p50_ms": 21.385757904869344,
+    "throughput_tok_s": 279.2484105887308,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  },
+  {
+    "round": 0,
+    "policy": "semantic",
+    "ttft_p50_ms": 141.0722944419831,
+    "tpot_p50_ms": 21.310388396996707,
+    "throughput_tok_s": 343.5600408508098,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  },
+  {
+    "round": 0,
+    "policy": "route_affinity",
+    "ttft_p50_ms": 140.27647045440972,
+    "tpot_p50_ms": 21.116936610760312,
+    "throughput_tok_s": 345.077791777846,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  },
+  {
+    "round": 1,
+    "policy": "semantic",
+    "ttft_p50_ms": 142.33683794736862,
+    "tpot_p50_ms": 21.312749586142008,
+    "throughput_tok_s": 343.4919652176507,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  },
+  {
+    "round": 1,
+    "policy": "route_affinity",
+    "ttft_p50_ms": 141.39833545777947,
+    "tpot_p50_ms": 21.116265149358362,
+    "throughput_tok_s": 345.09572685830005,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  },
+  {
+    "round": 1,
+    "policy": "random",
+    "ttft_p50_ms": 141.9356254627928,
+    "tpot_p50_ms": 21.387233356353903,
+    "throughput_tok_s": 341.6692614630437,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  },
+  {
+    "round": 2,
+    "policy": "route_affinity",
+    "ttft_p50_ms": 142.60559948161244,
+    "tpot_p50_ms": 21.10910448356576,
+    "throughput_tok_s": 344.6975164495122,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  },
+  {
+    "round": 2,
+    "policy": "random",
+    "ttft_p50_ms": 139.62697249371558,
+    "tpot_p50_ms": 21.384677746229702,
+    "throughput_tok_s": 341.84784683409373,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  },
+  {
+    "round": 2,
+    "policy": "semantic",
+    "ttft_p50_ms": 142.6351780537516,
+    "tpot_p50_ms": 21.31286704735387,
+    "throughput_tok_s": 343.3898656457097,
+    "coalesced_tokens": 0,
+    "output_hash": "1f379ad3630bc849982c1d053d948b84b8ccd9ec804f49e1311c75d49b543944"
+  }
+]

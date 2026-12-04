@@ -1,0 +1,40 @@
+{
+  "random": {
+    "ttft_p50_ms": 141.9356254627928,
+    "tpot_p50_ms": 21.385757904869344,
+    "throughput_tok_s": 341.6692614630437
+  },
+  "semantic": {
+    "ttft_p50_ms": 142.33683794736862,
+    "tpot_p50_ms": 21.312749586142008,
+    "throughput_tok_s": 343.4919652176507
+  },
+  "route_affinity": {
+    "ttft_p50_ms": 141.39833545777947,
+    "tpot_p50_ms": 21.116265149358362,
+    "throughput_tok_s": 345.077791777846
+  },
+  "output_hashes_identical": true,
+  "matching_requests_vs_round0_random": {
+    "round0_random": 32,
+    "round0_semantic": 32,
+    "round0_route_affinity": 32,
+    "round1_semantic": 32,
+    "round1_route_affinity": 32,
+    "round1_random": 32,
+    "round2_route_affinity": 32,
+    "round2_random": 32,
+    "round2_semantic": 32
+  },
+  "median_common_prefix_vs_round0_random": {
+    "round0_random": 64.0,
+    "round0_semantic": 64.0,
+    "round0_route_affinity": 64.0,
+    "round1_semantic": 64.0,
+    "round1_route_affinity": 64.0,
+    "round1_random": 64.0,
+    "round2_route_affinity": 64.0,
+    "round2_random": 64.0,
+    "round2_semantic": 64.0
+  }
+}
