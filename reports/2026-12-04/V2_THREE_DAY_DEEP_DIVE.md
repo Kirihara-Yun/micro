@@ -48,10 +48,10 @@ H2D 数字来自**真实 pinned CPU→GPU 专家大小拷贝的独立回放**，
 | 多主题 batch 16，12 条轨迹合计 | 125,468 | 66,175 | 47.3% |
 | 相关 batch 4/8/16，36 条合计 | 11,724 | 8,839 | 24.6% |
 
-它在两遍总 miss 上也改善：多主题 batch 4/8/16 分别减少 10.8%/25.4%/40.4%。这已经从“离线存在空间”推进到“仅凭过去路由可取回一部分空间”。频率策略与独立模拟器在 200 份随机小轨迹上的 miss 逐事件一致。真实 GPU H2D 回放入口已接入 `--policy frequency`，待 A100 空闲时核对时间收益。
+它在两遍总 miss 上也改善：多主题 batch 4/8/16 分别减少 10.8%/25.4%/40.4%。这已经从“离线存在空间”推进到“仅凭过去路由可取回一部分空间”。频率策略与独立模拟器在 200 份随机小轨迹上的 miss 逐事件一致。真实 GPU H2D 回放入口已接入 `--policy frequency`。北京时间 16:36 启动了 GPU 空闲等待探针，PID `1699258`；在 20:30 前取得空闲时，它会对第 2 天多主题 batch 8/16、32 token 跑 LRU 与频率策略的配对 GPU 拷贝；若 GPU 一直被占用则跳过，不影响 22:29 的编组实验第二轮。
 
 ## 当前研究状态与下一步
 
 三天数据已经给出比“再微调分组”更大的系统方向：单卡 MoE 需要随着**专家足迹是否越过 HBM 容量**切换驻留策略，并用近几步路由与已知层次顺序预测专家的下次使用。请求编组可以帮助负载靠近容量边界；缓存策略决定越界后要付出多少搬运。下一步先完成在线频率策略的 GPU H2D 核对，再研究可适应路由阶段变化的在线策略；随后接到真实推理的专家交付路径，测 TTFT、TPOT、吞吐与传输重叠。正在运行的 24 小时编组实验会补充可控请求重排的稳定性数据。
 
-复现材料：[`v2_three_day_summary.json`](v2_three_day_summary.json)、[`v2_three_day_temporal_analysis.json`](v2_three_day_temporal_analysis.json)、[`v2_cache_optimality_8_16g.json`](v2_cache_optimality_8_16g.json)、[`v2_cache_optimality_24g.json`](v2_cache_optimality_24g.json)、[`v2_profile_cache_24g.json`](v2_profile_cache_24g.json)、[`v2_online_frequency_24g.json`](v2_online_frequency_24g.json)，以及 `experiments/deepseek_lite/analyze_three_day_routes.py`、`analyze_cache_optimality.py`、`analyze_profile_cache.py`、`analyze_online_frequency.py`、`plot_three_day_synthesis.py`、`replay_expert_cache.py`。
+复现材料：[`v2_three_day_summary.json`](v2_three_day_summary.json)、[`v2_three_day_temporal_analysis.json`](v2_three_day_temporal_analysis.json)、[`v2_cache_optimality_8_16g.json`](v2_cache_optimality_8_16g.json)、[`v2_cache_optimality_24g.json`](v2_cache_optimality_24g.json)、[`v2_profile_cache_24g.json`](v2_profile_cache_24g.json)、[`v2_online_frequency_24g.json`](v2_online_frequency_24g.json)，以及 `experiments/deepseek_lite/analyze_three_day_routes.py`、`analyze_cache_optimality.py`、`analyze_profile_cache.py`、`analyze_online_frequency.py`、`plot_three_day_synthesis.py`、`replay_expert_cache.py`、`run_frequency_gpu_probe.sh`。
