@@ -1,0 +1,868 @@
+{
+  "rows": [
+    {
+      "day": 1,
+      "case": "correlated_b16_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1472,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b16_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1375,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b16_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        5031,
+        3268
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b16_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1677,
+        220
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b1_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        714,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b1_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        476,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b1_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        716,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b1_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        530,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b4_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1453,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b4_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1350,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b4_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1603,
+        123
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b4_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1385,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b8_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1456,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b8_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1355,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b8_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3229,
+        1587
+      ]
+    },
+    {
+      "day": 1,
+      "case": "correlated_b8_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1501,
+        147
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b16_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        9732,
+        7392
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b16_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3333,
+        1527
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b16_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        13447,
+        11033
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b16_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3719,
+        1862
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b1_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        714,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b1_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        476,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b1_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        716,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b1_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        530,
+        0
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b4_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2408,
+        823
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b4_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1570,
+        128
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b4_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3879,
+        2074
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b4_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1853,
+        334
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b8_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        5861,
+        3873
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b8_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2354,
+        746
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b8_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        7074,
+        5034
+      ]
+    },
+    {
+      "day": 1,
+      "case": "diverse_b8_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2525,
+        843
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b16_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1462,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b16_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1355,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b16_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2301,
+        725
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b16_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1387,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b1_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        730,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b1_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        481,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b1_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        609,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b1_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        363,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b4_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1459,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b4_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1350,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b4_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        642,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b4_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        376,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b8_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1463,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b8_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1357,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b8_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2476,
+        882
+      ]
+    },
+    {
+      "day": 2,
+      "case": "correlated_b8_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1386,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b16_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        9503,
+        7236
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b16_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3187,
+        1438
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b16_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        13526,
+        11023
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b16_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3901,
+        1968
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b1_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        730,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b1_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        481,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b1_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        609,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b1_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        363,
+        0
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b4_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2428,
+        842
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b4_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1564,
+        126
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b4_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3862,
+        2079
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b4_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1869,
+        380
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b8_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        5907,
+        3922
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b8_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2351,
+        746
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b8_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        6488,
+        4576
+      ]
+    },
+    {
+      "day": 2,
+      "case": "diverse_b8_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2397,
+        771
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b16_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1463,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b16_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1354,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b16_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2759,
+        1185
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b16_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1408,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b1_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        727,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b1_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        479,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b1_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        615,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b1_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        368,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b4_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1456,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b4_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1355,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b4_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        643,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b4_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        379,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b8_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1465,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b8_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1361,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b8_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2275,
+        702
+      ]
+    },
+    {
+      "day": 3,
+      "case": "correlated_b8_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1387,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b16_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        9834,
+        7504
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b16_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3360,
+        1542
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b16_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        14161,
+        11508
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b16_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        4042,
+        2142
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b1_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        727,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b1_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        479,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b1_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        615,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b1_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        368,
+        0
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b4_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2957,
+        1277
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b4_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1678,
+        204
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b4_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        3777,
+        1973
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b4_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        1851,
+        367
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b8_long_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        5932,
+        3918
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b8_long_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2367,
+        737
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b8_short_n128",
+      "capacity_gib": 24,
+      "pass_misses": [
+        6687,
+        4821
+      ]
+    },
+    {
+      "day": 3,
+      "case": "diverse_b8_short_n32",
+      "capacity_gib": 24,
+      "pass_misses": [
+        2199,
+        611
+      ]
+    }
+  ]
+}

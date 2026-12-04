@@ -7,9 +7,10 @@ Input is the JSONL schema from analyze_route_workset.py, in execution order.
 """
 
 import argparse
+import heapq
 import json
 import time
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from pathlib import Path
 
 
@@ -47,6 +48,58 @@ def replay_keys(events, slots):
     return batches
 
 
+def replay_frequency_keys(events, slots):
+    """Past-access LFU with recency ties and current-event protection."""
+    if slots < 1:
+        raise ValueError("Cache must hold at least one expert")
+    counts = Counter()
+    resident = {}
+    free = list(range(slots - 1, -1, -1))
+    heap = []
+    tick = 0
+    batches = []
+    for event in events:
+        layer = int(event["layer"])
+        keys = list(dict.fromkeys((layer, int(expert))
+                                  for row in event["expert_ids"] for expert in row))
+        if len(keys) > slots:
+            raise ValueError(f"Event needs {len(keys)} experts but only {slots} slots")
+        needed = set(keys)
+        for key in keys:
+            counts[key] += 1
+            if key in resident:
+                slot, _, _ = resident[key]
+                tick += 1
+                resident[key] = (slot, counts[key], tick)
+                heapq.heappush(heap, (counts[key], tick, key))
+        misses = []
+        held = []
+        for key in keys:
+            if key in resident:
+                continue
+            if free:
+                slot = free.pop()
+            else:
+                while True:
+                    count, last, victim = heapq.heappop(heap)
+                    entry = resident.get(victim)
+                    if entry is None or entry[1:] != (count, last):
+                        continue
+                    if victim in needed:
+                        held.append((count, last, victim))
+                        continue
+                    slot = resident.pop(victim)[0]
+                    break
+            tick += 1
+            resident[key] = (slot, counts[key], tick)
+            heapq.heappush(heap, (counts[key], tick, key))
+            misses.append((key, slot))
+        for entry in held:
+            heapq.heappush(heap, entry)
+        batches.append(misses)
+    return batches
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path)
@@ -54,6 +107,7 @@ def main():
     parser.add_argument("--expert-bytes", type=int, default=17_301_504)
     parser.add_argument("--repeat", type=int, default=1,
                         help="Replay the same trace repeatedly to separate cold fill from steady demand")
+    parser.add_argument("--policy", choices=["lru", "frequency"], default="lru")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -64,12 +118,14 @@ def main():
     if not events:
         parser.error("Trace is empty")
     slots = int(args.capacity_gib * 2**30 // args.expert_bytes)
-    batches = replay_keys(events * args.repeat, slots)
+    batches = (replay_keys if args.policy == "lru" else replay_frequency_keys)(
+        events * args.repeat, slots)
     misses = sum(map(len, batches))
     per_pass_misses = [sum(map(len, batches[i * len(events):(i + 1) * len(events)]))
                        for i in range(args.repeat)]
     result = {
         "trace": str(args.trace), "events": len(events), "repeat": args.repeat,
+        "policy": args.policy,
         "capacity_gib": args.capacity_gib, "capacity_slots": slots,
         "allocated_cache_gib": slots * args.expert_bytes / 2**30,
         "expert_bytes": args.expert_bytes, "misses": misses,

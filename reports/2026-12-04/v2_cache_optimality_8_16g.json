@@ -1,0 +1,2884 @@
+{
+  "rows": [
+    {
+      "case": "correlated_b16_long_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        24923,
+        24799
+      ],
+      "offline_pass_misses": [
+        11133,
+        10842
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6725,
+        6305
+      ],
+      "offline_pass_misses": [
+        2597,
+        1749
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5575,
+        5408
+      ],
+      "offline_pass_misses": [
+        2998,
+        2550
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2257,
+        1726
+      ],
+      "offline_pass_misses": [
+        1461,
+        555
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        109724,
+        109675
+      ],
+      "offline_pass_misses": [
+        51046,
+        50655
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        45040,
+        44617
+      ],
+      "offline_pass_misses": [
+        14251,
+        13356
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        19924,
+        19853
+      ],
+      "offline_pass_misses": [
+        7126,
+        6791
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        5181,
+        4714
+      ],
+      "offline_pass_misses": [
+        2586,
+        1678
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        811,
+        586
+      ],
+      "offline_pass_misses": [
+        714,
+        235
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        714,
+        0
+      ],
+      "offline_pass_misses": [
+        714,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        476,
+        0
+      ],
+      "offline_pass_misses": [
+        476,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        476,
+        0
+      ],
+      "offline_pass_misses": [
+        476,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        750,
+        560
+      ],
+      "offline_pass_misses": [
+        716,
+        220
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        716,
+        0
+      ],
+      "offline_pass_misses": [
+        716,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        531,
+        218
+      ],
+      "offline_pass_misses": [
+        530,
+        34
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        530,
+        0
+      ],
+      "offline_pass_misses": [
+        530,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        24547,
+        24436
+      ],
+      "offline_pass_misses": [
+        10239,
+        9927
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6523,
+        6120
+      ],
+      "offline_pass_misses": [
+        2342,
+        1479
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5414,
+        5248
+      ],
+      "offline_pass_misses": [
+        2845,
+        2390
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2219,
+        1680
+      ],
+      "offline_pass_misses": [
+        1419,
+        514
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        16006,
+        15915
+      ],
+      "offline_pass_misses": [
+        9114,
+        8746
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6518,
+        6046
+      ],
+      "offline_pass_misses": [
+        3025,
+        2221
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        3837,
+        3661
+      ],
+      "offline_pass_misses": [
+        2411,
+        2025
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        1978,
+        1469
+      ],
+      "offline_pass_misses": [
+        1447,
+        471
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        24822,
+        24714
+      ],
+      "offline_pass_misses": [
+        10389,
+        10099
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6594,
+        6197
+      ],
+      "offline_pass_misses": [
+        2402,
+        1537
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5455,
+        5299
+      ],
+      "offline_pass_misses": [
+        2852,
+        2397
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2213,
+        1672
+      ],
+      "offline_pass_misses": [
+        1417,
+        516
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        69193,
+        69099
+      ],
+      "offline_pass_misses": [
+        23918,
+        23543
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        18715,
+        18184
+      ],
+      "offline_pass_misses": [
+        7596,
+        6749
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        7248,
+        7138
+      ],
+      "offline_pass_misses": [
+        3382,
+        2946
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2898,
+        2357
+      ],
+      "offline_pass_misses": [
+        1733,
+        809
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        140057,
+        140037
+      ],
+      "offline_pass_misses": [
+        80425,
+        80037
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        130966,
+        130638
+      ],
+      "offline_pass_misses": [
+        27141,
+        26240
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        31208,
+        31186
+      ],
+      "offline_pass_misses": [
+        16730,
+        16311
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        22585,
+        22173
+      ],
+      "offline_pass_misses": [
+        5973,
+        5041
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        157256,
+        157256
+      ],
+      "offline_pass_misses": [
+        98070,
+        97613
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        154512,
+        154110
+      ],
+      "offline_pass_misses": [
+        35501,
+        34605
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        35907,
+        35907
+      ],
+      "offline_pass_misses": [
+        21337,
+        20891
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        33163,
+        32719
+      ],
+      "offline_pass_misses": [
+        7726,
+        6772
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        811,
+        586
+      ],
+      "offline_pass_misses": [
+        714,
+        235
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        714,
+        0
+      ],
+      "offline_pass_misses": [
+        714,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        476,
+        0
+      ],
+      "offline_pass_misses": [
+        476,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        476,
+        0
+      ],
+      "offline_pass_misses": [
+        476,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        750,
+        560
+      ],
+      "offline_pass_misses": [
+        716,
+        220
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        716,
+        0
+      ],
+      "offline_pass_misses": [
+        716,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        531,
+        218
+      ],
+      "offline_pass_misses": [
+        530,
+        34
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        530,
+        0
+      ],
+      "offline_pass_misses": [
+        530,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        27581,
+        27491
+      ],
+      "offline_pass_misses": [
+        15821,
+        15533
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        13474,
+        13128
+      ],
+      "offline_pass_misses": [
+        5583,
+        4719
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        6522,
+        6396
+      ],
+      "offline_pass_misses": [
+        3965,
+        3544
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        3432,
+        2934
+      ],
+      "offline_pass_misses": [
+        1946,
+        1054
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        61385,
+        61287
+      ],
+      "offline_pass_misses": [
+        20731,
+        20421
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        17793,
+        17454
+      ],
+      "offline_pass_misses": [
+        7050,
+        6267
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        12919,
+        12750
+      ],
+      "offline_pass_misses": [
+        5106,
+        4768
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        4253,
+        3794
+      ],
+      "offline_pass_misses": [
+        2303,
+        1344
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        99645,
+        99608
+      ],
+      "offline_pass_misses": [
+        40268,
+        39949
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        37771,
+        37395
+      ],
+      "offline_pass_misses": [
+        13897,
+        12981
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        22973,
+        22923
+      ],
+      "offline_pass_misses": [
+        8977,
+        8596
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        8154,
+        7624
+      ],
+      "offline_pass_misses": [
+        3596,
+        2652
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n128",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        110158,
+        110153
+      ],
+      "offline_pass_misses": [
+        49527,
+        49179
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n128",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        39579,
+        39160
+      ],
+      "offline_pass_misses": [
+        16484,
+        15584
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n32",
+      "day": 1,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        25676,
+        25676
+      ],
+      "offline_pass_misses": [
+        11005,
+        10596
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n32",
+      "day": 1,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        9258,
+        8756
+      ],
+      "offline_pass_misses": [
+        4087,
+        3204
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        25039,
+        24935
+      ],
+      "offline_pass_misses": [
+        10552,
+        10266
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6588,
+        6180
+      ],
+      "offline_pass_misses": [
+        2423,
+        1563
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5487,
+        5342
+      ],
+      "offline_pass_misses": [
+        2876,
+        2423
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2225,
+        1688
+      ],
+      "offline_pass_misses": [
+        1422,
+        520
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        21743,
+        21678
+      ],
+      "offline_pass_misses": [
+        12881,
+        12453
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        10487,
+        10031
+      ],
+      "offline_pass_misses": [
+        4418,
+        3492
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        3788,
+        3623
+      ],
+      "offline_pass_misses": [
+        2435,
+        2000
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        1941,
+        1365
+      ],
+      "offline_pass_misses": [
+        1443,
+        470
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        841,
+        622
+      ],
+      "offline_pass_misses": [
+        730,
+        252
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        730,
+        0
+      ],
+      "offline_pass_misses": [
+        730,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        481,
+        0
+      ],
+      "offline_pass_misses": [
+        481,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        481,
+        0
+      ],
+      "offline_pass_misses": [
+        481,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        609,
+        392
+      ],
+      "offline_pass_misses": [
+        609,
+        113
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        609,
+        0
+      ],
+      "offline_pass_misses": [
+        609,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        363,
+        0
+      ],
+      "offline_pass_misses": [
+        363,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        363,
+        0
+      ],
+      "offline_pass_misses": [
+        363,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        24630,
+        24523
+      ],
+      "offline_pass_misses": [
+        10275,
+        9964
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6564,
+        6154
+      ],
+      "offline_pass_misses": [
+        2374,
+        1512
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5455,
+        5299
+      ],
+      "offline_pass_misses": [
+        2851,
+        2395
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2211,
+        1673
+      ],
+      "offline_pass_misses": [
+        1415,
+        513
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        642,
+        455
+      ],
+      "offline_pass_misses": [
+        642,
+        146
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        642,
+        0
+      ],
+      "offline_pass_misses": [
+        642,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        376,
+        0
+      ],
+      "offline_pass_misses": [
+        376,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        376,
+        0
+      ],
+      "offline_pass_misses": [
+        376,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        24840,
+        24735
+      ],
+      "offline_pass_misses": [
+        10421,
+        10128
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6633,
+        6235
+      ],
+      "offline_pass_misses": [
+        2419,
+        1557
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5475,
+        5332
+      ],
+      "offline_pass_misses": [
+        2860,
+        2409
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2223,
+        1688
+      ],
+      "offline_pass_misses": [
+        1422,
+        517
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        35954,
+        35859
+      ],
+      "offline_pass_misses": [
+        14571,
+        14122
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        11518,
+        11040
+      ],
+      "offline_pass_misses": [
+        4808,
+        3934
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        3793,
+        3633
+      ],
+      "offline_pass_misses": [
+        2421,
+        1972
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        1924,
+        1349
+      ],
+      "offline_pass_misses": [
+        1442,
+        468
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        137466,
+        137441
+      ],
+      "offline_pass_misses": [
+        77889,
+        77545
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        127216,
+        126875
+      ],
+      "offline_pass_misses": [
+        25982,
+        25063
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        29926,
+        29902
+      ],
+      "offline_pass_misses": [
+        15554,
+        15119
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        19750,
+        19319
+      ],
+      "offline_pass_misses": [
+        5514,
+        4548
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        157468,
+        157468
+      ],
+      "offline_pass_misses": [
+        98277,
+        97875
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        154831,
+        154454
+      ],
+      "offline_pass_misses": [
+        35721,
+        34841
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        36322,
+        36322
+      ],
+      "offline_pass_misses": [
+        21780,
+        21345
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        33685,
+        33264
+      ],
+      "offline_pass_misses": [
+        7943,
+        7053
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        841,
+        622
+      ],
+      "offline_pass_misses": [
+        730,
+        252
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        730,
+        0
+      ],
+      "offline_pass_misses": [
+        730,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        481,
+        0
+      ],
+      "offline_pass_misses": [
+        481,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        481,
+        0
+      ],
+      "offline_pass_misses": [
+        481,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        609,
+        392
+      ],
+      "offline_pass_misses": [
+        609,
+        113
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        609,
+        0
+      ],
+      "offline_pass_misses": [
+        609,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        363,
+        0
+      ],
+      "offline_pass_misses": [
+        363,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        363,
+        0
+      ],
+      "offline_pass_misses": [
+        363,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        27599,
+        27510
+      ],
+      "offline_pass_misses": [
+        15860,
+        15562
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        13566,
+        13218
+      ],
+      "offline_pass_misses": [
+        5578,
+        4723
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        6535,
+        6417
+      ],
+      "offline_pass_misses": [
+        3978,
+        3557
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        3458,
+        2957
+      ],
+      "offline_pass_misses": [
+        1941,
+        1049
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        65061,
+        65001
+      ],
+      "offline_pass_misses": [
+        20684,
+        20431
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        17729,
+        17426
+      ],
+      "offline_pass_misses": [
+        6998,
+        6190
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        14934,
+        14812
+      ],
+      "offline_pass_misses": [
+        5005,
+        4673
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        4244,
+        3790
+      ],
+      "offline_pass_misses": [
+        2255,
+        1372
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        99884,
+        99839
+      ],
+      "offline_pass_misses": [
+        40418,
+        40050
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        37415,
+        37031
+      ],
+      "offline_pass_misses": [
+        13845,
+        12917
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        22977,
+        22928
+      ],
+      "offline_pass_misses": [
+        8956,
+        8575
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        7967,
+        7437
+      ],
+      "offline_pass_misses": [
+        3557,
+        2627
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n128",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        109919,
+        109882
+      ],
+      "offline_pass_misses": [
+        49525,
+        49150
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n128",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        37928,
+        37528
+      ],
+      "offline_pass_misses": [
+        15950,
+        15022
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n32",
+      "day": 2,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        25562,
+        25517
+      ],
+      "offline_pass_misses": [
+        11162,
+        10734
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n32",
+      "day": 2,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        8866,
+        8369
+      ],
+      "offline_pass_misses": [
+        3930,
+        2999
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        25066,
+        24954
+      ],
+      "offline_pass_misses": [
+        10608,
+        10307
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6551,
+        6138
+      ],
+      "offline_pass_misses": [
+        2424,
+        1567
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5504,
+        5353
+      ],
+      "offline_pass_misses": [
+        2881,
+        2428
+      ]
+    },
+    {
+      "case": "correlated_b16_long_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2225,
+        1683
+      ],
+      "offline_pass_misses": [
+        1423,
+        515
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        55676,
+        55543
+      ],
+      "offline_pass_misses": [
+        17632,
+        17230
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        12828,
+        12378
+      ],
+      "offline_pass_misses": [
+        5361,
+        4478
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5369,
+        5175
+      ],
+      "offline_pass_misses": [
+        2626,
+        2160
+      ]
+    },
+    {
+      "case": "correlated_b16_short_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2078,
+        1526
+      ],
+      "offline_pass_misses": [
+        1491,
+        516
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        814,
+        600
+      ],
+      "offline_pass_misses": [
+        727,
+        241
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        727,
+        0
+      ],
+      "offline_pass_misses": [
+        727,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        479,
+        0
+      ],
+      "offline_pass_misses": [
+        479,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_long_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        479,
+        0
+      ],
+      "offline_pass_misses": [
+        479,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        616,
+        403
+      ],
+      "offline_pass_misses": [
+        615,
+        119
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        615,
+        0
+      ],
+      "offline_pass_misses": [
+        615,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        368,
+        0
+      ],
+      "offline_pass_misses": [
+        368,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b1_short_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        368,
+        0
+      ],
+      "offline_pass_misses": [
+        368,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        24576,
+        24465
+      ],
+      "offline_pass_misses": [
+        10284,
+        9968
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6578,
+        6177
+      ],
+      "offline_pass_misses": [
+        2378,
+        1508
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5434,
+        5281
+      ],
+      "offline_pass_misses": [
+        2847,
+        2387
+      ]
+    },
+    {
+      "case": "correlated_b4_long_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2216,
+        1678
+      ],
+      "offline_pass_misses": [
+        1417,
+        507
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        647,
+        455
+      ],
+      "offline_pass_misses": [
+        643,
+        147
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        643,
+        0
+      ],
+      "offline_pass_misses": [
+        643,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        379,
+        0
+      ],
+      "offline_pass_misses": [
+        379,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b4_short_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        379,
+        0
+      ],
+      "offline_pass_misses": [
+        379,
+        0
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        24793,
+        24683
+      ],
+      "offline_pass_misses": [
+        10417,
+        10096
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        6597,
+        6194
+      ],
+      "offline_pass_misses": [
+        2407,
+        1541
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        5460,
+        5309
+      ],
+      "offline_pass_misses": [
+        2858,
+        2396
+      ]
+    },
+    {
+      "case": "correlated_b8_long_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        2232,
+        1687
+      ],
+      "offline_pass_misses": [
+        1427,
+        514
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        21288,
+        21212
+      ],
+      "offline_pass_misses": [
+        12418,
+        11990
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        10161,
+        9673
+      ],
+      "offline_pass_misses": [
+        4317,
+        3379
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        3787,
+        3634
+      ],
+      "offline_pass_misses": [
+        2420,
+        1971
+      ]
+    },
+    {
+      "case": "correlated_b8_short_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        1919,
+        1349
+      ],
+      "offline_pass_misses": [
+        1437,
+        470
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        139222,
+        139197
+      ],
+      "offline_pass_misses": [
+        79714,
+        79364
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        130055,
+        129695
+      ],
+      "offline_pass_misses": [
+        27033,
+        26088
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        30712,
+        30686
+      ],
+      "offline_pass_misses": [
+        16384,
+        15954
+      ]
+    },
+    {
+      "case": "diverse_b16_long_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        21758,
+        21331
+      ],
+      "offline_pass_misses": [
+        5887,
+        4945
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        159163,
+        159163
+      ],
+      "offline_pass_misses": [
+        100071,
+        99614
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        156330,
+        155959
+      ],
+      "offline_pass_misses": [
+        36935,
+        36050
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        37208,
+        37208
+      ],
+      "offline_pass_misses": [
+        22685,
+        22256
+      ]
+    },
+    {
+      "case": "diverse_b16_short_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        34375,
+        33915
+      ],
+      "offline_pass_misses": [
+        8456,
+        7561
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        814,
+        600
+      ],
+      "offline_pass_misses": [
+        727,
+        241
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        727,
+        0
+      ],
+      "offline_pass_misses": [
+        727,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        479,
+        0
+      ],
+      "offline_pass_misses": [
+        479,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_long_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        479,
+        0
+      ],
+      "offline_pass_misses": [
+        479,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        616,
+        403
+      ],
+      "offline_pass_misses": [
+        615,
+        119
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        615,
+        0
+      ],
+      "offline_pass_misses": [
+        615,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        368,
+        0
+      ],
+      "offline_pass_misses": [
+        368,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b1_short_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        368,
+        0
+      ],
+      "offline_pass_misses": [
+        368,
+        0
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        64608,
+        64528
+      ],
+      "offline_pass_misses": [
+        20707,
+        20299
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        17910,
+        17448
+      ],
+      "offline_pass_misses": [
+        7086,
+        6159
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        14296,
+        14160
+      ],
+      "offline_pass_misses": [
+        4906,
+        4484
+      ]
+    },
+    {
+      "case": "diverse_b4_long_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        4070,
+        3490
+      ],
+      "offline_pass_misses": [
+        2218,
+        1255
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        64995,
+        64904
+      ],
+      "offline_pass_misses": [
+        20769,
+        20440
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        17990,
+        17621
+      ],
+      "offline_pass_misses": [
+        7010,
+        6125
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        14879,
+        14754
+      ],
+      "offline_pass_misses": [
+        5006,
+        4671
+      ]
+    },
+    {
+      "case": "diverse_b4_short_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        4223,
+        3765
+      ],
+      "offline_pass_misses": [
+        2259,
+        1365
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        99948,
+        99905
+      ],
+      "offline_pass_misses": [
+        40383,
+        40069
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        37404,
+        37034
+      ],
+      "offline_pass_misses": [
+        13829,
+        12908
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        22923,
+        22876
+      ],
+      "offline_pass_misses": [
+        8892,
+        8507
+      ]
+    },
+    {
+      "case": "diverse_b8_long_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        7930,
+        7406
+      ],
+      "offline_pass_misses": [
+        3546,
+        2600
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n128",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 3328,
+      "lru_pass_misses": [
+        110021,
+        109983
+      ],
+      "offline_pass_misses": [
+        49584,
+        49222
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n128",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 3328,
+      "lru_pass_misses": [
+        37742,
+        37356
+      ],
+      "offline_pass_misses": [
+        15783,
+        14880
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n32",
+      "day": 3,
+      "capacity_gib": 8,
+      "slots": 496,
+      "events": 832,
+      "lru_pass_misses": [
+        25363,
+        25309
+      ],
+      "offline_pass_misses": [
+        10955,
+        10508
+      ]
+    },
+    {
+      "case": "diverse_b8_short_n32",
+      "day": 3,
+      "capacity_gib": 16,
+      "slots": 992,
+      "events": 832,
+      "lru_pass_misses": [
+        8653,
+        8127
+      ],
+      "offline_pass_misses": [
+        3769,
+        2849
+      ]
+    }
+  ]
+}
