@@ -16,7 +16,23 @@ STATUS="$OUT/status.log"
 SERVER_PID=""
 
 note() { echo "$(date -Is) $*" | tee -a "$STATUS"; }
-gpu_busy() { [[ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader 2>/dev/null)" ]]; }
+gpu_busy() {
+    local pid memory state
+    while IFS=, read -r pid memory; do
+        pid="${pid//[[:space:]]/}"
+        [[ -z "$pid" ]] && continue
+        if [[ "$pid" == "${MICRO_IGNORE_STOPPED_GPU_PID:-}" ]]; then
+            state="$(ps -o stat= -p "$pid" 2>/dev/null || true)"
+            # Ignore only the explicitly named, stopped process with a tiny
+            # CUDA context. If it resumes or grows, subsequent trials wait.
+            if [[ "$state" == *T* && "$memory" =~ ([0-9]+)[[:space:]]MiB ]]; then
+                if (( BASH_REMATCH[1] < 1024 )); then continue; fi
+            fi
+        fi
+        return 0
+    done < <(nvidia-smi --query-compute-apps=pid,used_gpu_memory --format=csv,noheader 2>/dev/null)
+    return 1
+}
 wait_idle() {
     while gpu_busy; do
         note "GPU_BUSY waiting 60s"
