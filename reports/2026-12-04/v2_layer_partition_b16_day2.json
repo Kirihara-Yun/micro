@@ -1,0 +1,95 @@
+{
+  "trace": "reports\\2026-12-04\\v2_diverse_b16_day2_routes.jsonl",
+  "rows": [
+    {
+      "quota": 50,
+      "shared_slots": 189,
+      "policy": "lru",
+      "pass_misses": [
+        5853,
+        4275
+      ]
+    },
+    {
+      "quota": 52,
+      "shared_slots": 137,
+      "policy": "lru",
+      "pass_misses": [
+        5403,
+        4191
+      ]
+    },
+    {
+      "quota": 54,
+      "shared_slots": 85,
+      "policy": "lru",
+      "pass_misses": [
+        4681,
+        3581
+      ]
+    },
+    {
+      "quota": 56,
+      "shared_slots": 33,
+      "policy": "lru",
+      "pass_misses": [
+        3959,
+        2803
+      ]
+    },
+    {
+      "quota": 57,
+      "shared_slots": 7,
+      "policy": "lru",
+      "pass_misses": [
+        3601,
+        2391
+      ]
+    },
+    {
+      "quota": 50,
+      "shared_slots": 189,
+      "policy": "frequency",
+      "pass_misses": [
+        4157,
+        2405
+      ]
+    },
+    {
+      "quota": 52,
+      "shared_slots": 137,
+      "policy": "frequency",
+      "pass_misses": [
+        4808,
+        2748
+      ]
+    },
+    {
+      "quota": 54,
+      "shared_slots": 85,
+      "policy": "frequency",
+      "pass_misses": [
+        4681,
+        2860
+      ]
+    },
+    {
+      "quota": 56,
+      "shared_slots": 33,
+      "policy": "frequency",
+      "pass_misses": [
+        4018,
+        2355
+      ]
+    },
+    {
+      "quota": 57,
+      "shared_slots": 7,
+      "policy": "frequency",
+      "pass_misses": [
+        3664,
+        2006
+      ]
+    }
+  ]
+}

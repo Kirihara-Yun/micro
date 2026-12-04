@@ -1,0 +1,27 @@
+{
+  "trace": "/home/qinzy/micro_v2_3day_20261202/day2/cases/diverse_b16_short_n32/routes.jsonl",
+  "events": 832,
+  "repeat": 2,
+  "policy": "frequency",
+  "capacity_gib": 24.0,
+  "capacity_slots": 1489,
+  "allocated_cache_gib": 23.99267578125,
+  "expert_bytes": 17301504,
+  "misses": 5869,
+  "per_pass_misses": [
+    3901,
+    1968
+  ],
+  "h2d_bytes": 101542526976,
+  "h2d_gib": 94.56884765625,
+  "source": "single_repeated_pinned_payload",
+  "h2d_cuda_event_ms": 4939.401603579521,
+  "per_pass_h2d_cuda_event_ms": [
+    3447.6881306171417,
+    1491.7134729623795
+  ],
+  "replay_wall_ms": 4992.8686858620495,
+  "h2d_effective_gib_s": 19.145810615544438,
+  "replay_effective_gib_s": 18.940784067490874,
+  "cuda_peak_allocated_gib": 23.99267578125
+}

@@ -1,0 +1,47 @@
+{
+  "trace": "reports\\2026-12-04\\v2_diverse_b16_day2_routes.jsonl",
+  "rows": [
+    {
+      "decay": 1.0,
+      "pass_misses": [
+        3901,
+        1968
+      ]
+    },
+    {
+      "decay": 0.98,
+      "pass_misses": [
+        3782,
+        2019
+      ]
+    },
+    {
+      "decay": 0.95,
+      "pass_misses": [
+        3835,
+        2196
+      ]
+    },
+    {
+      "decay": 0.9,
+      "pass_misses": [
+        3863,
+        2423
+      ]
+    },
+    {
+      "decay": 0.8,
+      "pass_misses": [
+        4014,
+        2753
+      ]
+    },
+    {
+      "decay": 0.5,
+      "pass_misses": [
+        4184,
+        2989
+      ]
+    }
+  ]
+}

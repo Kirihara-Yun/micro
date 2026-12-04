@@ -14,14 +14,14 @@ from collections import Counter, OrderedDict
 from pathlib import Path
 
 
-def replay_keys(events, slots):
+def replay_keys(events, slots, on_event=None):
     """Return one miss list per event; protect the current batch from eviction."""
     if slots < 1:
         raise ValueError("Cache must hold at least one expert")
     cache = OrderedDict()
     free = list(range(slots - 1, -1, -1))
     batches = []
-    for event in events:
+    for event_index, event in enumerate(events):
         layer = int(event["layer"])
         keys = list(dict.fromkeys((layer, int(expert))
                                   for row in event["expert_ids"] for expert in row))
@@ -45,10 +45,12 @@ def replay_keys(events, slots):
             cache[key] = slot
             misses.append((key, slot))
         batches.append(misses)
+        if on_event is not None:
+            on_event(event_index, cache)
     return batches
 
 
-def replay_frequency_keys(events, slots):
+def replay_frequency_keys(events, slots, on_event=None):
     """Past-access LFU with recency ties and current-event protection."""
     if slots < 1:
         raise ValueError("Cache must hold at least one expert")
@@ -58,7 +60,7 @@ def replay_frequency_keys(events, slots):
     heap = []
     tick = 0
     batches = []
-    for event in events:
+    for event_index, event in enumerate(events):
         layer = int(event["layer"])
         keys = list(dict.fromkeys((layer, int(expert))
                                   for row in event["expert_ids"] for expert in row))
@@ -97,6 +99,8 @@ def replay_frequency_keys(events, slots):
         for entry in held:
             heapq.heappush(heap, entry)
         batches.append(misses)
+        if on_event is not None:
+            on_event(event_index, resident)
     return batches
 
 

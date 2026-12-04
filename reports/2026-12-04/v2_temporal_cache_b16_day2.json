@@ -1,0 +1,101 @@
+{
+  "trace": "reports\\2026-12-04\\v2_diverse_b16_day2_routes.jsonl",
+  "rows": [
+    {
+      "bonus": 0,
+      "horizon": 1,
+      "pass_misses": [
+        3901,
+        1968
+      ]
+    },
+    {
+      "bonus": 2,
+      "horizon": 1,
+      "pass_misses": [
+        3917,
+        1995
+      ]
+    },
+    {
+      "bonus": 4,
+      "horizon": 1,
+      "pass_misses": [
+        4040,
+        2010
+      ]
+    },
+    {
+      "bonus": 8,
+      "horizon": 1,
+      "pass_misses": [
+        4148,
+        2185
+      ]
+    },
+    {
+      "bonus": 16,
+      "horizon": 1,
+      "pass_misses": [
+        4218,
+        2459
+      ]
+    },
+    {
+      "bonus": 32,
+      "horizon": 1,
+      "pass_misses": [
+        4221,
+        2629
+      ]
+    },
+    {
+      "bonus": 0,
+      "horizon": 2,
+      "pass_misses": [
+        3901,
+        1968
+      ]
+    },
+    {
+      "bonus": 2,
+      "horizon": 2,
+      "pass_misses": [
+        3854,
+        1981
+      ]
+    },
+    {
+      "bonus": 4,
+      "horizon": 2,
+      "pass_misses": [
+        3858,
+        2025
+      ]
+    },
+    {
+      "bonus": 8,
+      "horizon": 2,
+      "pass_misses": [
+        3962,
+        2142
+      ]
+    },
+    {
+      "bonus": 16,
+      "horizon": 2,
+      "pass_misses": [
+        4028,
+        2308
+      ]
+    },
+    {
+      "bonus": 32,
+      "horizon": 2,
+      "pass_misses": [
+        4028,
+        2498
+      ]
+    }
+  ]
+}
