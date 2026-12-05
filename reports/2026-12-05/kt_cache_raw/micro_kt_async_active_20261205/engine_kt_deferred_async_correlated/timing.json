@@ -1,0 +1,32 @@
+[
+  {
+    "round": 0,
+    "ttft_p50_ms": 193.42003704514354,
+    "tpot_p50_ms": 56.399370792011425,
+    "throughput_tok_s": 122.03609795995372,
+    "wall_ms": 1048.8699830602854,
+    "coalesced_tokens": 0,
+    "first_event_max_tokens": 1,
+    "output_hash": "8ee87d6aae00e6d9d899d866b7288b1199af75b68232fb204341168b4e807562"
+  },
+  {
+    "round": 1,
+    "ttft_p50_ms": 189.12973697297275,
+    "tpot_p50_ms": 56.417615727211036,
+    "throughput_tok_s": 122.92389511489318,
+    "wall_ms": 1041.2946960423142,
+    "coalesced_tokens": 0,
+    "first_event_max_tokens": 1,
+    "output_hash": "c2683ee53b37d50a1afb8316da1fd804aa68428c516dfc7c366a89450c9a3a93"
+  },
+  {
+    "round": 2,
+    "ttft_p50_ms": 188.26408055610955,
+    "tpot_p50_ms": 55.79674576098721,
+    "throughput_tok_s": 124.14762329158026,
+    "wall_ms": 1031.0306118335575,
+    "coalesced_tokens": 0,
+    "first_event_max_tokens": 1,
+    "output_hash": "bba1a3dfa0ed59c5b2a7b93a7d3ca1513773b59f22340bcf5bb9f71b865fa835"
+  }
+]

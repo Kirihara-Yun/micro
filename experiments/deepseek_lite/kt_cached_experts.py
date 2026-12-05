@@ -35,7 +35,10 @@ class LayerCache:
         self.policy_ms = 0.0
         self.calls = 0
         self.pending = None
-        self.copy_stream = torch.cuda.Stream() if policy == "deferred" else None
+        self.copy_stream = torch.cuda.Stream() if policy in ("deferred", "deferred_async") else None
+        self.observe_stream = torch.cuda.Stream() if policy == "deferred_async" else None
+        self.observation = None
+        self.observations_skipped = 0
         self.admit_after = int(os.environ.get("MICRO_KT_ADMIT_AFTER", "2"))
         self.expert_bytes = sum(t.numel() * t.element_size() for t in masters[0])
         if len(self.slots) != method.num_gpu_experts:
@@ -124,6 +127,34 @@ class LayerCache:
     def schedule_promotion(self, topk_ids):
         start = time.perf_counter()
         requested = [int(x) for x in topk_ids.detach().flatten().cpu().tolist() if int(x) >= 0]
+        self._schedule_promotion_ids(requested, start)
+
+    def observe_routes_async(self, topk_ids):
+        """Observe routes one call later without synchronizing the compute stream."""
+        start = time.perf_counter()
+        if self.observation is not None:
+            buffer, event = self.observation
+            if not event.query():
+                self.observations_skipped += 1
+                self.policy_ms += (time.perf_counter() - start) * 1000
+                return
+            self.observation = None
+            self._schedule_promotion_ids(buffer.flatten().tolist())
+            start = time.perf_counter()
+        buffer = torch.empty(topk_ids.shape, dtype=topk_ids.dtype,
+                             device="cpu", pin_memory=True)
+        self.observe_stream.wait_stream(torch.cuda.current_stream())
+        event = torch.cuda.Event()
+        with torch.cuda.stream(self.observe_stream):
+            buffer.copy_(topk_ids.detach(), non_blocking=True)
+            event.record()
+        self.observation = (buffer, event)
+        self.policy_ms += (time.perf_counter() - start) * 1000
+
+    def _schedule_promotion_ids(self, requested, start=None):
+        if start is None:
+            start = time.perf_counter()
+        requested = [int(x) for x in requested if int(x) >= 0]
         unique = list(dict.fromkeys(requested))
         if any(x >= len(self.masters) for x in unique):
             raise RuntimeError("Invalid routed expert ID")
@@ -169,7 +200,9 @@ class LayerCache:
                 "h2d_and_policy_ms": self.h2d_ms, "policy_ms": self.policy_ms,
                 "expert_bytes": self.expert_bytes,
                 "pending": self.pending is not None,
-                "admit_after": self.admit_after if self.policy == "deferred" else None}
+                "observation_pending": self.observation is not None,
+                "observations_skipped": self.observations_skipped,
+                "admit_after": self.admit_after if self.policy in ("deferred", "deferred_async") else None}
 
 
 class KTExpertCache:
@@ -250,7 +283,7 @@ def install():
     def apply(self, layer, dispatch_output):
         cache = getattr(self, "_micro_kt_cache", None)
         if cache is not None:
-            if cache.policy == "deferred":
+            if cache.policy in ("deferred", "deferred_async"):
                 cache.publish_completed()
             else:
                 cache.ensure(dispatch_output.topk_output.topk_ids)
@@ -258,6 +291,8 @@ def install():
         if cache is not None:
             if cache.policy == "deferred":
                 cache.schedule_promotion(dispatch_output.topk_output.topk_ids)
+            elif cache.policy == "deferred_async":
+                cache.observe_routes_async(dispatch_output.topk_output.topk_ids)
             _ACTIVE_CACHE.global_calls += 1
             if _ACTIVE_CACHE.global_calls % 26 == 0:
                 # Emit approximately once per model token to retain near-final

@@ -79,7 +79,7 @@ start_server() {
         export MICRO_OFFLOAD_GIB=24
         export MICRO_OFFLOAD_REPORT="$OUT/cache_${policy}.json"
         export PYTHONPATH="$ROOT/engine_bootstrap:$ROOT:$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
-    elif [[ "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred ]]; then
+    elif [[ "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred || "$policy" == kt_deferred_async ]]; then
         unset MICRO_OFFLOAD_POLICY MICRO_OFFLOAD_GIB MICRO_OFFLOAD_REPORT || true
         export MICRO_KT_CACHE_POLICY="${policy#kt_}"
         export MICRO_KT_CACHE_REPORT="$OUT/cache_${policy}.json"
@@ -89,10 +89,14 @@ start_server() {
         unset MICRO_KT_CACHE_POLICY MICRO_KT_CACHE_REPORT || true
         export PYTHONPATH="$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
     fi
-    if [[ "$policy" == kt || "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred ]]; then
+    if [[ "$policy" == kt || "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred || "$policy" == kt_deferred_async ]]; then
         extra=(--kt-weight-path "$MODEL" --kt-method BF16 \
-               --kt-num-gpu-experts "${MICRO_KT_GPU_EXPERTS:-55}" --kt-expert-placement-strategy uniform \
+               --kt-num-gpu-experts "${MICRO_KT_GPU_EXPERTS:-55}" \
+               --kt-expert-placement-strategy "${MICRO_KT_PLACEMENT_STRATEGY:-uniform}" \
                --kt-cpuinfer 32 --kt-threadpool-count 2)
+        if [[ -n "${MICRO_KT_INIT_EXPERT_LOCATION:-}" ]]; then
+            extra+=(--init-expert-location "$MICRO_KT_INIT_EXPERT_LOCATION")
+        fi
     fi
     note "ENGINE_START policy=$policy"
     env SGLANG_APPLY_CONFIG_BACKUP=none CUDA_HOME=/usr/local/cuda-12.6 \
