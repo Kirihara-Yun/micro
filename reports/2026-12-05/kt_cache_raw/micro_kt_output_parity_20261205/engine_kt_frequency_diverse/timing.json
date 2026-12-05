@@ -1,0 +1,12 @@
+[
+  {
+    "round": 0,
+    "ttft_p50_ms": 268.10303307138383,
+    "tpot_p50_ms": 92.54459564108402,
+    "throughput_tok_s": 76.84410768714001,
+    "wall_ms": 1665.710018016398,
+    "coalesced_tokens": 0,
+    "first_event_max_tokens": 1,
+    "output_hash": "55786d4a476ac5839fcc5cf028173ec1de980ab64a42d2d92b3f2adf3fbeca84"
+  }
+]
