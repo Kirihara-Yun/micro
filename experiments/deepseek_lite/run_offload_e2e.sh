@@ -79,11 +79,17 @@ start_server() {
         export MICRO_OFFLOAD_GIB=24
         export MICRO_OFFLOAD_REPORT="$OUT/cache_${policy}.json"
         export PYTHONPATH="$ROOT/engine_bootstrap:$ROOT:$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
+    elif [[ "$policy" == kt_lru || "$policy" == kt_frequency ]]; then
+        unset MICRO_OFFLOAD_POLICY MICRO_OFFLOAD_GIB MICRO_OFFLOAD_REPORT || true
+        export MICRO_KT_CACHE_POLICY="${policy#kt_}"
+        export MICRO_KT_CACHE_REPORT="$OUT/cache_${policy}.json"
+        export PYTHONPATH="$ROOT/kt_cache_bootstrap:$ROOT:$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
     else
         unset MICRO_OFFLOAD_POLICY MICRO_OFFLOAD_GIB MICRO_OFFLOAD_REPORT || true
+        unset MICRO_KT_CACHE_POLICY MICRO_KT_CACHE_REPORT || true
         export PYTHONPATH="$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
     fi
-    if [[ "$policy" == kt ]]; then
+    if [[ "$policy" == kt || "$policy" == kt_lru || "$policy" == kt_frequency ]]; then
         extra=(--kt-weight-path "$MODEL" --kt-method BF16 \
                --kt-num-gpu-experts 55 --kt-expert-placement-strategy uniform \
                --kt-cpuinfer 32 --kt-threadpool-count 2)
@@ -112,12 +118,22 @@ start_server() {
 
 for policy in ${MICRO_ENGINE_POLICIES:-resident lru frequency kt}; do
     if start_server "$policy"; then
-        for kind in diverse correlated; do
+        if [[ "${MICRO_CAPTURE_OUTPUTS:-0}" == 1 ]]; then
+            for kind in diverse correlated; do
+                "$ENGINE_PY" "$ROOT/capture_output_ids.py" \
+                    --url "http://127.0.0.1:$PORT" --kind "$kind" \
+                    --output "$OUT/output_ids_${policy}_${kind}.json" \
+                    > "$OUT/output_ids_${policy}_${kind}.log" 2>&1 || \
+                    note "OUTPUT_CAPTURE_FAILED policy=$policy kind=$kind"
+            done
+        fi
+        for kind in ${MICRO_ENGINE_KINDS:-diverse correlated}; do
             output="$OUT/engine_${policy}_${kind}"
             if "$ENGINE_PY" "$ROOT/three_day_workload.py" timing \
                 --url "http://127.0.0.1:$PORT" --output "$output" \
                 --kind "$kind" --batch 8 --length short --new-tokens 16 \
-                --seed 20261203 --rounds 3 > "$OUT/timing_${policy}_${kind}.log" 2>&1; then
+                --seed 20261203 --rounds "${MICRO_TIMING_ROUNDS:-3}" \
+                > "$OUT/timing_${policy}_${kind}.log" 2>&1; then
                 note "ENGINE_MEASURED policy=$policy kind=$kind"
             else
                 note "ENGINE_MEASURE_FAILED policy=$policy kind=$kind"
