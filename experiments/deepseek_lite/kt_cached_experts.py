@@ -34,6 +34,9 @@ class LayerCache:
         self.h2d_ms = 0.0
         self.policy_ms = 0.0
         self.calls = 0
+        self.pending = None
+        self.copy_stream = torch.cuda.Stream() if policy == "deferred" else None
+        self.admit_after = int(os.environ.get("MICRO_KT_ADMIT_AFTER", "2"))
         self.expert_bytes = sum(t.numel() * t.element_size() for t in masters[0])
         if len(self.slots) != method.num_gpu_experts:
             raise RuntimeError("KT GPU slot count does not match its expert mapping")
@@ -81,25 +84,81 @@ class LayerCache:
             self.slots[expert_id] = slot
             copied += self.expert_bytes
         if copied:
-            # C++ holds a pointer to wrapper.gpu_experts_mask: update in place.
-            mask = torch.zeros(len(self.masters), dtype=torch.bool)
-            logical_to_slot = torch.full((len(self.masters),), -1, dtype=torch.int32)
-            slot_to_logical = torch.empty(len(self.slots), dtype=torch.int32)
-            for expert_id, slot in self.slots.items():
-                mask[expert_id] = True
-                logical_to_slot[expert_id] = slot
-                slot_to_logical[slot] = expert_id
-            self.method.gpu_experts_mask.copy_(mask)
-            self.method.gpu_experts_mask_cuda.copy_(mask, non_blocking=True)
-            self.method.logical_to_gpu_index.copy_(logical_to_slot)
-            self.method.logical_to_gpu_index_cuda.copy_(logical_to_slot, non_blocking=True)
-            self.method.gpu_index_to_logical.copy_(slot_to_logical)
-            self.method.wrapper.gpu_experts_mask.copy_(mask)
+            self._publish_mapping()
             torch.cuda.synchronize()
             self.h2d_bytes += copied
             self.h2d_ms += (time.perf_counter() - start) * 1000
         self.policy_ms += (time.perf_counter() - start) * 1000
         self.calls += 1
+
+    def _publish_mapping(self):
+        # C++ holds a pointer to wrapper.gpu_experts_mask: update in place.
+        mask = torch.zeros(len(self.masters), dtype=torch.bool)
+        logical_to_slot = torch.full((len(self.masters),), -1, dtype=torch.int32)
+        slot_to_logical = torch.empty(len(self.slots), dtype=torch.int32)
+        for expert_id, slot in self.slots.items():
+            mask[expert_id] = True
+            logical_to_slot[expert_id] = slot
+            slot_to_logical[slot] = expert_id
+        self.method.gpu_experts_mask.copy_(mask)
+        self.method.gpu_experts_mask_cuda.copy_(mask, non_blocking=True)
+        self.method.logical_to_gpu_index.copy_(logical_to_slot)
+        self.method.logical_to_gpu_index_cuda.copy_(logical_to_slot, non_blocking=True)
+        self.method.gpu_index_to_logical.copy_(slot_to_logical)
+        self.method.wrapper.gpu_experts_mask.copy_(mask)
+
+    def publish_completed(self):
+        if self.pending is None:
+            return
+        victim, new_expert, slot, event = self.pending
+        # The current CUDA stream waits for the background transfer. CPU mask
+        # changes before KT submits CPU work; GPU mapping changes on that same
+        # stream before the fused GPU kernel reads the new slot.
+        torch.cuda.current_stream().wait_event(event)
+        del self.slots[victim]
+        self.slots[new_expert] = slot
+        self._publish_mapping()
+        self.evictions += 1
+        self.pending = None
+
+    def schedule_promotion(self, topk_ids):
+        start = time.perf_counter()
+        requested = [int(x) for x in topk_ids.detach().flatten().cpu().tolist() if int(x) >= 0]
+        unique = list(dict.fromkeys(requested))
+        if any(x >= len(self.masters) for x in unique):
+            raise RuntimeError("Invalid routed expert ID")
+        for expert_id in requested:
+            self.counts[expert_id] += 1
+        self.hits += sum(expert_id in self.slots for expert_id in unique)
+        missing = [expert_id for expert_id in unique if expert_id not in self.slots]
+        self.misses += len(missing)
+        self.calls += 1
+        if len(unique) > len(self.slots) or self.pending is not None:
+            self.deferred += len(missing)
+            self.policy_ms += (time.perf_counter() - start) * 1000
+            return
+        candidates = [old for old in self.slots if old not in unique]
+        if not missing or not candidates:
+            self.policy_ms += (time.perf_counter() - start) * 1000
+            return
+        chosen = max(missing, key=lambda expert_id: self.counts[expert_id])
+        victim = min(candidates, key=lambda expert_id: self.counts[expert_id])
+        if self.counts[chosen] < self.admit_after or self.counts[chosen] <= self.counts[victim]:
+            self.deferred += len(missing)
+            self.policy_ms += (time.perf_counter() - start) * 1000
+            return
+        slot = self.slots[victim]
+        src13, src2 = self.masters[chosen]
+        self.copy_stream.wait_stream(torch.cuda.current_stream())
+        event = torch.cuda.Event()
+        with torch.cuda.stream(self.copy_stream):
+            self.layer.w13_weight[slot].copy_(src13, non_blocking=True)
+            self.layer.w2_weight[slot].copy_(src2, non_blocking=True)
+            event.record()
+        self.pending = (victim, chosen, slot, event)
+        self.h2d_bytes += self.expert_bytes
+        self.deferred += len(missing)
+        self.policy_ms += (time.perf_counter() - start) * 1000
 
     def stats(self):
         return {"layer": int(self.method.kt_config.layer_idx),
@@ -108,7 +167,9 @@ class LayerCache:
                 "deferred": self.deferred,
                 "evictions": self.evictions, "h2d_bytes": self.h2d_bytes,
                 "h2d_and_policy_ms": self.h2d_ms, "policy_ms": self.policy_ms,
-                "expert_bytes": self.expert_bytes}
+                "expert_bytes": self.expert_bytes,
+                "pending": self.pending is not None,
+                "admit_after": self.admit_after if self.policy == "deferred" else None}
 
 
 class KTExpertCache:
@@ -189,13 +250,20 @@ def install():
     def apply(self, layer, dispatch_output):
         cache = getattr(self, "_micro_kt_cache", None)
         if cache is not None:
-            cache.ensure(dispatch_output.topk_output.topk_ids)
+            if cache.policy == "deferred":
+                cache.publish_completed()
+            else:
+                cache.ensure(dispatch_output.topk_output.topk_ids)
+        result = original_apply(self, layer, dispatch_output)
+        if cache is not None:
+            if cache.policy == "deferred":
+                cache.schedule_promotion(dispatch_output.topk_output.topk_ids)
             _ACTIVE_CACHE.global_calls += 1
             if _ACTIVE_CACHE.global_calls % 26 == 0:
                 # Emit approximately once per model token to retain near-final
                 # counters even when the server shuts down via SIGTERM.
                 _ACTIVE_CACHE.write_report()
-        return original_apply(self, layer, dispatch_output)
+        return result
 
     global _ACTIVE_CACHE
     _ACTIVE_CACHE = None

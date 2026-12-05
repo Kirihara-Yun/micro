@@ -79,7 +79,7 @@ start_server() {
         export MICRO_OFFLOAD_GIB=24
         export MICRO_OFFLOAD_REPORT="$OUT/cache_${policy}.json"
         export PYTHONPATH="$ROOT/engine_bootstrap:$ROOT:$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
-    elif [[ "$policy" == kt_lru || "$policy" == kt_frequency ]]; then
+    elif [[ "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred ]]; then
         unset MICRO_OFFLOAD_POLICY MICRO_OFFLOAD_GIB MICRO_OFFLOAD_REPORT || true
         export MICRO_KT_CACHE_POLICY="${policy#kt_}"
         export MICRO_KT_CACHE_REPORT="$OUT/cache_${policy}.json"
@@ -89,7 +89,7 @@ start_server() {
         unset MICRO_KT_CACHE_POLICY MICRO_KT_CACHE_REPORT || true
         export PYTHONPATH="$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
     fi
-    if [[ "$policy" == kt || "$policy" == kt_lru || "$policy" == kt_frequency ]]; then
+    if [[ "$policy" == kt || "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred ]]; then
         extra=(--kt-weight-path "$MODEL" --kt-method BF16 \
                --kt-num-gpu-experts 55 --kt-expert-placement-strategy uniform \
                --kt-cpuinfer 32 --kt-threadpool-count 2)
