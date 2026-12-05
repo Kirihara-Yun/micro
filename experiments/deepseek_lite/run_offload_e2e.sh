@@ -79,17 +79,23 @@ start_server() {
         export MICRO_OFFLOAD_GIB=24
         export MICRO_OFFLOAD_REPORT="$OUT/cache_${policy}.json"
         export PYTHONPATH="$ROOT/engine_bootstrap:$ROOT:$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
+    elif [[ "$policy" == kt_reroute ]]; then
+        unset MICRO_OFFLOAD_POLICY MICRO_OFFLOAD_GIB MICRO_OFFLOAD_REPORT || true
+        unset MICRO_KT_CACHE_POLICY MICRO_KT_CACHE_REPORT || true
+        export MICRO_KT_REROUTE_REPORT="$OUT/reroute_${policy}.json"
+        export PYTHONPATH="$ROOT/kt_reroute_bootstrap:$ROOT:$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
     elif [[ "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred || "$policy" == kt_deferred_async ]]; then
         unset MICRO_OFFLOAD_POLICY MICRO_OFFLOAD_GIB MICRO_OFFLOAD_REPORT || true
+        unset MICRO_KT_REROUTE_REPORT || true
         export MICRO_KT_CACHE_POLICY="${policy#kt_}"
         export MICRO_KT_CACHE_REPORT="$OUT/cache_${policy}.json"
         export PYTHONPATH="$ROOT/kt_cache_bootstrap:$ROOT:$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
     else
         unset MICRO_OFFLOAD_POLICY MICRO_OFFLOAD_GIB MICRO_OFFLOAD_REPORT || true
-        unset MICRO_KT_CACHE_POLICY MICRO_KT_CACHE_REPORT || true
+        unset MICRO_KT_CACHE_POLICY MICRO_KT_CACHE_REPORT MICRO_KT_REROUTE_REPORT || true
         export PYTHONPATH="$SGLANG${PYTHONPATH:+:$PYTHONPATH}"
     fi
-    if [[ "$policy" == kt || "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred || "$policy" == kt_deferred_async ]]; then
+    if [[ "$policy" == kt || "$policy" == kt_reroute || "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred || "$policy" == kt_deferred_async ]]; then
         extra=(--kt-weight-path "$MODEL" --kt-method BF16 \
                --kt-num-gpu-experts "${MICRO_KT_GPU_EXPERTS:-55}" \
                --kt-expert-placement-strategy "${MICRO_KT_PLACEMENT_STRATEGY:-uniform}" \
@@ -131,18 +137,32 @@ for policy in ${MICRO_ENGINE_POLICIES:-resident lru frequency kt}; do
                     note "OUTPUT_CAPTURE_FAILED policy=$policy kind=$kind"
             done
         fi
-        for kind in ${MICRO_ENGINE_KINDS:-diverse correlated}; do
-            output="$OUT/engine_${policy}_${kind}"
-            if "$ENGINE_PY" "$ROOT/three_day_workload.py" timing \
-                --url "http://127.0.0.1:$PORT" --output "$output" \
-                --kind "$kind" --batch 8 --length short --new-tokens 16 \
-                --seed 20261203 --rounds "${MICRO_TIMING_ROUNDS:-3}" \
-                > "$OUT/timing_${policy}_${kind}.log" 2>&1; then
-                note "ENGINE_MEASURED policy=$policy kind=$kind"
-            else
-                note "ENGINE_MEASURE_FAILED policy=$policy kind=$kind"
-            fi
-        done
+        if [[ "${MICRO_CAPTURE_QUALITY:-0}" == 1 ]]; then
+            for kind in diverse correlated; do
+                "$ENGINE_PY" "$ROOT/measure_input_nll.py" \
+                    --url "http://127.0.0.1:$PORT" --kind "$kind" \
+                    --batch "${MICRO_QUALITY_BATCH:-8}" \
+                    --length "${MICRO_QUALITY_LENGTH:-short}" \
+                    --seed "${MICRO_QUALITY_SEED:-20261206}" \
+                    --output "$OUT/quality_${policy}_${kind}.json" \
+                    > "$OUT/quality_${policy}_${kind}.log" 2>&1 || \
+                    note "QUALITY_CAPTURE_FAILED policy=$policy kind=$kind"
+            done
+        fi
+        if [[ "${MICRO_SKIP_TIMING:-0}" != 1 ]]; then
+            for kind in ${MICRO_ENGINE_KINDS:-diverse correlated}; do
+                output="$OUT/engine_${policy}_${kind}"
+                if "$ENGINE_PY" "$ROOT/three_day_workload.py" timing \
+                    --url "http://127.0.0.1:$PORT" --output "$output" \
+                    --kind "$kind" --batch 8 --length short --new-tokens 16 \
+                    --seed 20261203 --rounds "${MICRO_TIMING_ROUNDS:-3}" \
+                    > "$OUT/timing_${policy}_${kind}.log" 2>&1; then
+                    note "ENGINE_MEASURED policy=$policy kind=$kind"
+                else
+                    note "ENGINE_MEASURE_FAILED policy=$policy kind=$kind"
+                fi
+            done
+        fi
     fi
     stop_server
 done
