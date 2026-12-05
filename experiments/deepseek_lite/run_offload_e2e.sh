@@ -55,18 +55,20 @@ if (( $(date +%s) < NOT_BEFORE )); then
 fi
 note "START"
 
-for policy in lru frequency; do
-    wait_idle
-    note "NATIVE_START policy=$policy"
-    if OMP_NUM_THREADS=8 "$NATIVE_PY" "$ROOT/native_offload_e2e.py" \
-        --model "$MODEL" --policy "$policy" --budget-gib 24 \
-        --kind diverse --batch 8 --length short --tokens 16 --rounds 2 \
-        --output "$OUT/native_${policy}.json" > "$OUT/native_${policy}.log" 2>&1; then
-        note "NATIVE_DONE policy=$policy"
-    else
-        note "NATIVE_FAILED policy=$policy log=$OUT/native_${policy}.log"
-    fi
-done
+if [[ "${MICRO_SKIP_NATIVE:-0}" != 1 ]]; then
+    for policy in lru frequency; do
+        wait_idle
+        note "NATIVE_START policy=$policy"
+        if OMP_NUM_THREADS=8 "$NATIVE_PY" "$ROOT/native_offload_e2e.py" \
+            --model "$MODEL" --policy "$policy" --budget-gib 24 \
+            --kind diverse --batch 8 --length short --tokens 16 --rounds 2 \
+            --output "$OUT/native_${policy}.json" > "$OUT/native_${policy}.log" 2>&1; then
+            note "NATIVE_DONE policy=$policy"
+        else
+            note "NATIVE_FAILED policy=$policy log=$OUT/native_${policy}.log"
+        fi
+    done
+fi
 
 start_server() {
     local policy="$1" log="$OUT/server_${policy}.log"
@@ -83,14 +85,16 @@ start_server() {
     fi
     if [[ "$policy" == kt ]]; then
         extra=(--kt-weight-path "$MODEL" --kt-method BF16 \
-               --kt-num-gpu-experts 55 --kt-expert-placement-strategy uniform)
+               --kt-num-gpu-experts 55 --kt-expert-placement-strategy uniform \
+               --kt-cpuinfer 32 --kt-threadpool-count 2)
     fi
     note "ENGINE_START policy=$policy"
     env SGLANG_APPLY_CONFIG_BACKUP=none CUDA_HOME=/usr/local/cuda-12.6 \
         CUDAHOSTCXX=/usr/bin/g++-12 PATH="/usr/local/cuda-12.6/bin:$PATH" \
         "$ENGINE_PY" -m sglang.launch_server --model-path "$MODEL" \
         --trust-remote-code --tp 1 --context-length 2048 \
-        --mem-fraction-static 0.45 --disable-radix-cache --disable-cuda-graph \
+        --mem-fraction-static 0.45 --max-total-tokens 4096 \
+        --max-running-requests 32 --disable-radix-cache --disable-cuda-graph \
         --disable-shared-experts-fusion --moe-runner-backend triton \
         "${extra[@]}" --host 127.0.0.1 --port "$PORT" > "$log" 2>&1 &
     SERVER_PID=$!
@@ -106,7 +110,7 @@ start_server() {
     return 1
 }
 
-for policy in resident lru frequency kt; do
+for policy in ${MICRO_ENGINE_POLICIES:-resident lru frequency kt}; do
     if start_server "$policy"; then
         for kind in diverse correlated; do
             output="$OUT/engine_${policy}_${kind}"

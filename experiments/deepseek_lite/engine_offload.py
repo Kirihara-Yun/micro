@@ -35,6 +35,8 @@ class EngineExpertCache:
         self.h2d_ms = 0.0
         self.calls = 0
         self.modules = []
+        self.parity_probe = None
+        probe = None
         from sglang.srt.models.deepseek_v2 import DeepseekV2MoE
 
         for moe in model.modules():
@@ -50,6 +52,12 @@ class EngineExpertCache:
                 raise RuntimeError(f"Unexpected DeepSeek routed weight shapes: {w13.shape}, {w2.shape}")
             if w13.shape[1] != 2 * w2.shape[2]:
                 raise RuntimeError("Expected gate/up concatenation in w13")
+            if probe is None and os.environ.get("MICRO_OFFLOAD_PARITY_PROBE") == "1":
+                with torch.inference_mode():
+                    x = torch.randn(8, expert.hidden_size, device="cuda", dtype=w13.dtype) * 0.1
+                    routed = moe.topk(x, moe.gate(x))
+                    expected = expert(x.clone(), routed).detach().float().clone()
+                probe = (expert, x, routed, expected)
             layer = int(moe.layer_id)
             master13 = w13.data.detach().cpu().pin_memory()
             master2 = w2.data.detach().cpu().pin_memory()
@@ -64,6 +72,22 @@ class EngineExpertCache:
         self.expert_bytes = sum(x.numel() * x.element_size() for x in next(iter(self.masters.values())))
         if self.capacity < 64 * self.expert_bytes:
             raise RuntimeError("Cache budget must hold one full routed layer")
+        if probe is not None:
+            expert, x, routed, expected = probe
+            with torch.inference_mode():
+                actual = expert(x.clone(), routed).detach().float()
+                diff = (actual - expected).abs()
+                self.parity_probe = {
+                    "max_abs": float(diff.max().item()),
+                    "mean_abs": float(diff.mean().item()),
+                    "ref_abs_mean": float(expected.abs().mean().item()),
+                    "max_rel_to_ref_mean": float(diff.max().item() / (expected.abs().mean().item() + 1e-12)),
+                }
+            self.resident.clear()
+            self.counts.clear()
+            self.used = self.peak = self.hits = self.misses = 0
+            self.evictions = self.h2d_bytes = self.calls = 0
+            self.h2d_ms = 0.0
         torch.cuda.empty_cache()
         self.write_report()
         atexit.register(self.write_report)
@@ -139,7 +163,7 @@ class EngineExpertCache:
                "hits": self.hits, "misses": self.misses, "evictions": self.evictions,
                "h2d_bytes": self.h2d_bytes, "h2d_ms": self.h2d_ms,
                "resident_gib": self.used / 2**30, "peak_cache_gib": self.peak / 2**30,
-               "expert_bytes": self.expert_bytes}
+               "expert_bytes": self.expert_bytes, "parity_probe": self.parity_probe}
         self.report_path.parent.mkdir(parents=True, exist_ok=True)
         temp = self.report_path.with_suffix(".tmp")
         temp.write_text(json.dumps(row, indent=2), encoding="utf-8")
