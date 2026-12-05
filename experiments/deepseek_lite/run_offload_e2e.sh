@@ -91,7 +91,7 @@ start_server() {
     fi
     if [[ "$policy" == kt || "$policy" == kt_lru || "$policy" == kt_frequency || "$policy" == kt_deferred ]]; then
         extra=(--kt-weight-path "$MODEL" --kt-method BF16 \
-               --kt-num-gpu-experts 55 --kt-expert-placement-strategy uniform \
+               --kt-num-gpu-experts "${MICRO_KT_GPU_EXPERTS:-55}" --kt-expert-placement-strategy uniform \
                --kt-cpuinfer 32 --kt-threadpool-count 2)
     fi
     note "ENGINE_START policy=$policy"
