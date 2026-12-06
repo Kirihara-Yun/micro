@@ -243,6 +243,49 @@ class RoutedFFN(nn.Module):
         return pending
 
 
+class SharedARoutedFFN(nn.Module):
+    """Resident shared A with resident or mapped conditional B weights."""
+
+    def __init__(self, ffn, policy, dtype):
+        super().__init__()
+        if policy not in ("resident", "mapped-pull", "mapped-dedup"):
+            raise ValueError("Unsupported shared-A policy")
+        self.policy = policy
+        self.cfg = ffn.cfg
+        self.w_gate, self.w_up, self.w_out = ffn.w_gate, ffn.w_up, ffn.w_out
+        self.router2 = ffn.router2
+        self.register_buffer("swap_idx", ffn.swap_idx, persistent=False)
+        self.register_buffer("blocks1", ffn.blocks1.detach().to(dtype=dtype), persistent=False)
+        if policy == "resident":
+            self.register_buffer("blocks2", ffn.blocks2.detach().to(dtype=dtype), persistent=False)
+        else:
+            if dtype != torch.bfloat16:
+                raise ValueError("Mapped shared-A execution requires BF16")
+            # Ordinary tensor: model.to(cuda) leaves the pinned B bank on CPU.
+            self.blocks2 = ffn.blocks2.detach().to(device="cpu", dtype=dtype).unsqueeze(0).contiguous().pin_memory()
+        self.register_buffer("groups", torch.arange(ffn.cfg.n_groups), persistent=False)
+
+    def forward(self, x):
+        batch, length, _ = x.shape
+        hidden = _swiglu(self.w_gate(x), self.w_up(x))
+        hidden = hidden.reshape(batch, length, self.cfg.n_groups, self.cfg.group_dim)
+        first = torch.einsum("bsgi,gio->bsgo", hidden, self.blocks1)
+        exchanged = first.flatten(-2).index_select(-1, self.swap_idx).reshape_as(first)
+        logits = self.router2(x).unflatten(-1, (self.cfg.n_groups, self.cfg.n_candidates))
+        probabilities, ids = _router_top1(logits, self.cfg.router_temp)
+        if self.policy == "resident":
+            selected = self.blocks2[self.groups, ids]
+        elif self.policy == "mapped-dedup":
+            from mapped_bank import select_mapped_dedup
+            selected = select_mapped_dedup(self.blocks2, ids, 0)
+        else:
+            from mapped_bank import select_mapped
+            selected = select_mapped(self.blocks2, ids, 0)
+        weight = probabilities.gather(-1, ids.unsqueeze(-1))
+        second = torch.einsum("bsgi,bsgio->bsgo", exchanged, selected) * weight
+        return self.w_out(second.flatten(-2))
+
+
 class GraphDecodeFFN(nn.Module):
     """Replay resident FFN operations on one decode stream and shape."""
 
@@ -290,6 +333,10 @@ class GraphDecodeFFN(nn.Module):
 
 
 def install_policy(model, kind, dtype, *, policy):
+    if kind == "two_shared_a":
+        for layer in model.layers:
+            layer.ffn = SharedARoutedFFN(layer.ffn, policy, dtype)
+        return
     if kind not in ("single", "two", "two_no_swap") or policy not in (
         *POLICIES, *CUDA_POLICIES, *FUSED_POLICIES, GRAPH_POLICY
     ):

@@ -36,11 +36,30 @@ class TwoStageParallelFFN(TwoStageFFN):
         return self.w_out((first.index_select(-1, self.swap_idx) + second) * 0.5)
 
 
+class TwoStageSharedAFFN(TwoStageFFN):
+    """Trainable shared A transform followed by routed B and channel exchange."""
+
+    def __init__(self, cfg):
+        super().__init__(cfg)
+        self.blocks1 = nn.Parameter(torch.empty(cfg.n_groups, cfg.group_dim, cfg.group_dim))
+        self.router1 = None
+
+    def forward(self, x):
+        batch, length, _ = x.shape
+        hidden = _swiglu(self.w_gate(x), self.w_up(x))
+        hidden = hidden.reshape(batch, length, self.cfg.n_groups, self.cfg.group_dim)
+        first = torch.einsum("bsgi,gio->bsgo", hidden, self.blocks1)
+        exchanged = first.flatten(-2).index_select(-1, self.swap_idx).reshape_as(first)
+        second = self._stage(exchanged, x, self.blocks2, self.router2)
+        return self.w_out(second)
+
+
 class CausalTransformer(CausalTransformerReference):
     def __init__(self, cfg, kind):
         no_swap = kind == "two_no_swap"
         parallel = kind == "two_parallel"
-        if no_swap or parallel:
+        shared_a = kind == "two_shared_a"
+        if no_swap or parallel or shared_a:
             kind = "two"
         super().__init__(cfg, kind)
         # Isolate shared backbone initialization from the size of the FFN.
@@ -61,6 +80,9 @@ class CausalTransformer(CausalTransformerReference):
                 ffn = TwoStageParallelFFN(cfg)
                 ffn.load_state_dict(layer.ffn.state_dict())
                 layer.ffn = ffn
+        if shared_a:
+            for layer in self.layers:
+                layer.ffn = TwoStageSharedAFFN(cfg)
         if kind in ("single", "two"):
             # Keep each initial block near identity and preserve top-1 router
             # gradients. Multiplying by the candidate count offsets uniform p.
@@ -72,8 +94,10 @@ class CausalTransformer(CausalTransformerReference):
                     routers = (ffn.router,) if kind == "single" else (ffn.router1, ffn.router2)
                     for table, router in zip(tables, routers):
                         table.normal_(std=0.02 / math.sqrt(cfg.group_dim))
-                        table.add_(identity).mul_(cfg.n_candidates)
-                        router.weight.mul_(0.1)
+                        table.add_(identity).mul_(
+                            1 if shared_a and table is ffn.blocks1 else cfg.n_candidates)
+                        if router is not None:
+                            router.weight.mul_(0.1)
                     if no_swap:
                         # Retain the same index_select and change only its mapping.
                         ffn.swap_idx.copy_(torch.arange(cfg.d_model, device=ffn.swap_idx.device))

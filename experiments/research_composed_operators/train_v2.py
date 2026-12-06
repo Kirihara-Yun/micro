@@ -88,8 +88,8 @@ def run(args, *, candidates=None):
     model = CausalTransformer(cfg, args.kind).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=0.1)
     unique_coef = getattr(args, "route_unique_coef", 0.0)
-    if unique_coef and args.kind == "moe":
-        raise ValueError("Unique-set objective currently requires a composed A/B model")
+    if unique_coef and args.kind in ("moe", "two_shared_a"):
+        raise ValueError("Unique-set objective is unavailable for this model kind")
     route_outputs = []
     handles = []
     if unique_coef:
@@ -178,7 +178,7 @@ def run(args, *, candidates=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", required=True, choices=("moe", "single", "two", "two_no_swap", "two_parallel"))
+    parser.add_argument("--kind", required=True, choices=("moe", "single", "two", "two_no_swap", "two_parallel", "two_shared_a"))
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--steps", required=True, type=int)
