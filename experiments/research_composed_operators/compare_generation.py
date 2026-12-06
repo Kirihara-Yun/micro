@@ -60,6 +60,8 @@ def main():
         if kind not in ("single", "two", "two_no_swap", "two_shared_a", "two_a4"):
             parser.error("Expected a composed FFN checkpoint")
         generate(model, prompts, args.new_tokens)
+        if prompts.is_cuda:
+            torch.cuda.reset_peak_memory_stats(prompts.device)
         ttfts, tpots, totals = [], [], []
         for _ in range(args.rounds):
             ttft, steps, tokens = generate(model, prompts, args.new_tokens)
@@ -82,6 +84,8 @@ def main():
                 prompts.size(0) * args.new_tokens * 1000 / np.asarray(totals))),
             generated_sha256=hashlib.sha256(reference.numpy().tobytes()).hexdigest(),
         )
+        if prompts.is_cuda:
+            result["peak_allocated_bytes"] = torch.cuda.max_memory_allocated(prompts.device)
         print(json.dumps(result), flush=True)
 
 
