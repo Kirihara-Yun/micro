@@ -48,6 +48,7 @@ record "A4_FULL_START"
 record "A4_FULL_DONE"
 
 export CUDA_HOME=/usr/local/cuda-12.6 CUDAHOSTCXX=/usr/bin/g++-12
+export MICRO_HOT_LAYOUT="$(dirname "$SHARED_STATUS")/baseline_hot32.npz"
 for batch in 8 16 1; do
     for model in baseline a4 a4 baseline; do
         checkpoint="$BASE"
@@ -55,6 +56,8 @@ for batch in 8 16 1; do
         if [[ "$model" == a4 ]]; then
             checkpoint="$OUT/latest.pt"
             policies+=(mapped-runahead mapped-runahead-dedup)
+        else
+            policies+=(mapped-hot)
         fi
         index="$(find "$ROOT" -maxdepth 1 -name "paired_${model}_b${batch}_*.jsonl" | wc -l)"
         "$PY" compare_generation.py --checkpoint "$checkpoint" \

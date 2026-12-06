@@ -11,6 +11,17 @@ cd "$ROOT"
 
 while ! grep -q 'STUDY_DONE' study.status 2>/dev/null; do sleep 60; done
 
+"$PY" export_routes.py --checkpoint "$BASE" --prompts "$DATA/val.npy" \
+    --prompt-len 32 --requests 16 --row-offset 64 --new-tokens 32 \
+    --bf16 --greedy-batch --source-tree /home/qinzy/micro \
+    --output "$ROOT/baseline_calibration_routes.jsonl" \
+    > "$ROOT/baseline_calibration_routes.log" 2>&1
+"$PY" fit_hot_from_jsonl.py "$ROOT/baseline_calibration_routes.jsonl" \
+    "$ROOT/baseline_hot8.npz" --blocks-per-layer 8
+"$PY" fit_hot_from_jsonl.py "$ROOT/baseline_calibration_routes.jsonl" \
+    "$ROOT/baseline_hot32.npz" --blocks-per-layer 32
+export MICRO_HOT_LAYOUT="$ROOT/baseline_hot8.npz"
+
 for batch in 8 16 1; do
     for model in baseline shared_a shared_a baseline; do
         checkpoint="$BASE"
@@ -19,6 +30,8 @@ for batch in 8 16 1; do
         policies=(resident mapped-pull mapped-dedup)
         if [[ "$model" == shared_a ]]; then
             policies+=(mapped-runahead mapped-runahead-dedup)
+        else
+            policies+=(mapped-hot)
         fi
         "$PY" compare_generation.py --checkpoint "$checkpoint" \
             --prompts "$DATA/val.npy" --prompt-len 32 --requests "$batch" \
