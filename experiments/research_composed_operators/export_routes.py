@@ -31,7 +31,8 @@ def sha256(path):
 
 def capture_router_ids(sink, layer, stage, cfg):
     def hook(_module, _inputs, output):
-        logits = output.unflatten(-1, (cfg.n_groups, cfg.n_candidates))
+        candidates = output.shape[-1] // cfg.n_groups
+        logits = output.unflatten(-1, (cfg.n_groups, candidates))
         _, ids = _router_top1(logits, cfg.router_temp)
         sink[layer, stage] = ids
 
@@ -51,6 +52,8 @@ def export(model, rows, prompt_len, write):
                 routers = (ffn.router1, ffn.router2) if hasattr(ffn, "router2") else (ffn.router,)
             stage_counts.append(len(routers))
             for stage, router in enumerate(routers):
+                if router is None:
+                    continue
                 handle = router.register_forward_hook(
                     capture_router_ids(captured, layer_index, stage, ffn.cfg)
                 )
@@ -61,6 +64,9 @@ def export(model, rows, prompt_len, write):
             for position in range(prompt_len, tokens.numel()):
                 captured.clear()
                 model(tokens[None, position:position + 1], cache)
+                for layer in range(len(model.layers)):
+                    if (layer, 0) not in captured and (layer, 1) in captured:
+                        captured[layer, 0] = torch.zeros_like(captured[layer, 1])
                 if len(captured) != sum(stage_counts):
                     raise RuntimeError("Router observations did not cover all layers and stages")
                 for layer, count in enumerate(stage_counts):
@@ -79,6 +85,8 @@ def export_greedy_batch(model, prompts, new_tokens, write):
             ffn = layer.ffn
             routers = (ffn.router1, ffn.router2) if hasattr(ffn, "router2") else (ffn.router,)
             for stage, router in enumerate(routers):
+                if router is None:
+                    continue
                 handle = router.register_forward_hook(
                     capture_router_ids(captured, layer_index, stage, ffn.cfg)
                 )
@@ -89,6 +97,9 @@ def export_greedy_batch(model, prompts, new_tokens, write):
         for position in range(prompts.size(1), prompts.size(1) + new_tokens - 1):
             captured.clear()
             logits = model(token, cache)
+            for layer in range(len(model.layers)):
+                if (layer, 0) not in captured and (layer, 1) in captured:
+                    captured[layer, 0] = torch.zeros_like(captured[layer, 1])
             for layer in range(len(model.layers)):
                 for request in range(prompts.size(0)):
                     candidates = torch.stack([
@@ -114,7 +125,7 @@ def main():
     model, rows, kind = load_decode_inputs(
         args, parser, configure, fixed_stream=not args.greedy_batch, row_offset=args.row_offset
     )
-    if kind not in ("single", "two", "two_no_swap", "two_parallel"):
+    if kind not in ("single", "two", "two_no_swap", "two_parallel", "two_shared_a", "two_a4"):
         parser.error("Expected a composed FFN checkpoint")
     cfg = model.layers[0].ffn.cfg
     revision = subprocess.check_output(
