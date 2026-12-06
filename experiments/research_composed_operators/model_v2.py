@@ -54,12 +54,32 @@ class TwoStageSharedAFFN(TwoStageFFN):
         return self.w_out(second)
 
 
+class TwoStageFourAFFN(TwoStageFFN):
+    """Four routed, GPU-resident A choices and full conditional B table."""
+
+    def __init__(self, cfg):
+        super().__init__(cfg)
+        self.blocks1 = nn.Parameter(torch.empty(cfg.n_groups, 4, cfg.group_dim, cfg.group_dim))
+        self.router1 = nn.Linear(cfg.d_model, cfg.n_groups * 4, bias=False)
+
+    def _stage(self, h, x, blocks, router):
+        batch, length = h.shape[:2]
+        groups, candidates = blocks.shape[:2]
+        logits = router(x).reshape(batch, length, groups, candidates)
+        probabilities, ids = _router_top1(logits, self.cfg.router_temp)
+        selected = blocks[torch.arange(groups, device=x.device)[None, None, :], ids]
+        result = torch.einsum("bsgi,bsgio->bsgo", h, selected)
+        weight = probabilities.gather(-1, ids.unsqueeze(-1))
+        return (result * weight).flatten(-2)
+
+
 class CausalTransformer(CausalTransformerReference):
     def __init__(self, cfg, kind):
         no_swap = kind == "two_no_swap"
         parallel = kind == "two_parallel"
         shared_a = kind == "two_shared_a"
-        if no_swap or parallel or shared_a:
+        four_a = kind == "two_a4"
+        if no_swap or parallel or shared_a or four_a:
             kind = "two"
         super().__init__(cfg, kind)
         # Isolate shared backbone initialization from the size of the FFN.
@@ -83,6 +103,9 @@ class CausalTransformer(CausalTransformerReference):
         if shared_a:
             for layer in self.layers:
                 layer.ffn = TwoStageSharedAFFN(cfg)
+        if four_a:
+            for layer in self.layers:
+                layer.ffn = TwoStageFourAFFN(cfg)
         if kind in ("single", "two"):
             # Keep each initial block near identity and preserve top-1 router
             # gradients. Multiplying by the candidate count offsets uniform p.
@@ -94,8 +117,9 @@ class CausalTransformer(CausalTransformerReference):
                     routers = (ffn.router,) if kind == "single" else (ffn.router1, ffn.router2)
                     for table, router in zip(tables, routers):
                         table.normal_(std=0.02 / math.sqrt(cfg.group_dim))
+                        a_scale = 1 if shared_a else (4 if four_a else cfg.n_candidates)
                         table.add_(identity).mul_(
-                            1 if shared_a and table is ffn.blocks1 else cfg.n_candidates)
+                            a_scale if table is ffn.blocks1 else cfg.n_candidates)
                         if router is not None:
                             router.weight.mul_(0.1)
                     if no_swap:

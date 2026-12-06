@@ -57,7 +57,7 @@ def main():
     for policy in ("reference", *args.policies):
         configure = None if policy == "reference" else partial(install_policy, policy=policy)
         model, prompts, kind = load_decode_inputs(args, parser, configure=configure)
-        if kind not in ("single", "two", "two_no_swap", "two_shared_a"):
+        if kind not in ("single", "two", "two_no_swap", "two_shared_a", "two_a4"):
             parser.error("Expected a composed FFN checkpoint")
         generate(model, prompts, args.new_tokens)
         ttfts, tpots, totals = [], [], []

@@ -257,6 +257,7 @@ class SharedARoutedFFN(nn.Module):
         self.policy = policy
         self.cfg = ffn.cfg
         self.w_gate, self.w_up, self.w_out = ffn.w_gate, ffn.w_up, ffn.w_out
+        self.router1 = ffn.router1
         self.router2 = ffn.router2
         self.register_buffer("swap_idx", ffn.swap_idx, persistent=False)
         self.register_buffer("blocks1", ffn.blocks1.detach().to(dtype=dtype), persistent=False)
@@ -288,7 +289,15 @@ class SharedARoutedFFN(nn.Module):
                 ready = self.copy_stream.record_event()
         hidden = _swiglu(self.w_gate(x), self.w_up(x))
         hidden = hidden.reshape(batch, length, self.cfg.n_groups, self.cfg.group_dim)
-        first = torch.einsum("bsgi,gio->bsgo", hidden, self.blocks1)
+        if self.router1 is None:
+            first = torch.einsum("bsgi,gio->bsgo", hidden, self.blocks1)
+        else:
+            a_candidates = self.blocks1.shape[1]
+            a_logits = self.router1(x).unflatten(-1, (self.cfg.n_groups, a_candidates))
+            a_probabilities, a_ids = _router_top1(a_logits, self.cfg.router_temp)
+            a_selected = self.blocks1[self.groups, a_ids]
+            a_weight = a_probabilities.gather(-1, a_ids.unsqueeze(-1))
+            first = torch.einsum("bsgi,bsgio->bsgo", hidden, a_selected) * a_weight
         exchanged = first.flatten(-2).index_select(-1, self.swap_idx).reshape_as(first)
         if early:
             current.wait_event(ready)
@@ -356,7 +365,7 @@ class GraphDecodeFFN(nn.Module):
 
 
 def install_policy(model, kind, dtype, *, policy):
-    if kind == "two_shared_a":
+    if kind in ("two_shared_a", "two_a4"):
         for layer in model.layers:
             layer.ffn = SharedARoutedFFN(layer.ffn, policy, dtype)
         return
