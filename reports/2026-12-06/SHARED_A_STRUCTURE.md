@@ -32,6 +32,23 @@ A third point reallocates the saved A-table capacity to B: four A choices and 28
 
 For memory-matched inference comparisons, the full A/B baseline also receives resident GPU blocks: eight per layer (1 MiB) against shared A, and 32 per layer (4 MiB) against four-choice A. [`fit_hot_from_jsonl.py`](../../experiments/research_composed_operators/fit_hot_from_jsonl.py) fits these blocks from a baseline checkpoint's disjoint calibration requests (validation rows 64–79); timing uses rows 0–15. The baseline's `mapped-hot` kernel reads resident hits from GPU and cold blocks from mapped CPU memory. The paired runner alternates baseline and architectural variants to control time drift. Resident A/B and mapped-pull controls remain in the measurements as anchors, but the equal-resident-block comparison is the fair fixed-budget test.
 
-## Pending measurements
+## Next measurements
 
-Record validation NLL as a quality check, then report TTFT, TPOT, throughput-equivalent generation rate, table bytes, and output hash for batch 1/8/16. The decisive comparison is between trained models under the same mapped delivery backend; the serial versus early B controls isolate whether sharing A creates a useful overlap window.
+Complete A4 and A4+B28 training, then report TTFT, TPOT, generation throughput, GPU peak memory, and validation quality at batch 1/8/16. Their decisive comparisons use the same mapped-delivery backend and a baseline with an equal resident-block budget. The original and altered architectures need not produce identical tokens, but each architecture's execution policies must match its own reference output.
+
+## Early-stopped shared-A inference screen
+
+The step-7000 shared-A checkpoint was compared with the 50M-token original A/B checkpoint on the same A100 and fixed validation prompts. Each policy ran three generation rounds in each of two alternating benchmark passes; values below are medians of the two pass-level medians. The original architecture's `mapped-hot` policy holds eight blocks (1 MiB) per layer on GPU, matching shared A's resident A-table budget. `mapped-dedup` is also shown because it gives the original architecture a better TPOT at batch 16 despite using no resident candidate blocks. All policies of a given model generated identical token hashes.
+
+| Batch | Architecture and policy | TTFT (ms) | TPOT (ms) | Generated throughput (tok/s) |
+|---:|---|---:|---:|---:|
+| 8 | Original A/B, mapped-hot 1 MiB/layer | 98.12 | 5.498 | 953.0 |
+| 8 | Original A/B, mapped-dedup | 131.68 | 5.365 | 859.3 |
+| 8 | Shared A, mapped-dedup | **65.81** | **4.036** | **1340.6** |
+| 16 | Original A/B, mapped-hot 1 MiB/layer | 195.84 | 8.109 | 1144.0 |
+| 16 | Original A/B, mapped-dedup | 261.38 | 5.697 | 1168.3 |
+| 16 | Shared A, mapped-dedup | **130.19** | **3.985** | **2017.3** |
+
+At batch 1, TPOT was 4.522 ms for original mapped-dedup and 3.311 ms for shared A. Moving B's mapped pull before the shared projections and A computation did not help: batch-8 TPOT was 4.413 ms with runahead and deduplication versus 4.036 ms for serial mapped-dedup; batch 16 was 4.343 versus 3.985 ms. The extra stream competes with the FFN kernels on this A100.
+
+This is a strong speed mechanism and a weak model-quality point. Shared A lost 0.495 validation NLL at the same 28.6M-token training point; the inference table also compares checkpoints at different training budgets. The next useful outcome is whether A4 or equal-parameter A4+B28 retains the speed while recovering the quality gap. Raw evidence is in [`raw/shared_a`](raw/shared_a/) and the machine-readable aggregate is [`shared_a_summary.json`](shared_a_summary.json).

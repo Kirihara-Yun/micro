@@ -1,0 +1,299 @@
+[
+  {
+    "model": "baseline",
+    "batch": 1,
+    "policy": "mapped-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 18.149529467336833,
+    "tpot_p50_ms": 4.521721391938627,
+    "generated_throughput_p50_tok_s": 201.8596715096965
+  },
+  {
+    "model": "baseline",
+    "batch": 1,
+    "policy": "mapped-hot",
+    "runs": 2,
+    "ttft_p50_ms": 13.902237522415817,
+    "tpot_p50_ms": 4.549130913801491,
+    "generated_throughput_p50_tok_s": 206.3289517542579
+  },
+  {
+    "model": "baseline",
+    "batch": 1,
+    "policy": "mapped-pull",
+    "runs": 2,
+    "ttft_p50_ms": 18.104915507137775,
+    "tpot_p50_ms": 4.5203500194475055,
+    "generated_throughput_p50_tok_s": 202.21724318078108
+  },
+  {
+    "model": "baseline",
+    "batch": 1,
+    "policy": "reference",
+    "runs": 2,
+    "ttft_p50_ms": 5.182083463296294,
+    "tpot_p50_ms": 4.311237949877977,
+    "generated_throughput_p50_tok_s": 230.45723218279113
+  },
+  {
+    "model": "baseline",
+    "batch": 1,
+    "policy": "resident",
+    "runs": 2,
+    "ttft_p50_ms": 5.0695959944278,
+    "tpot_p50_ms": 4.1944789700210094,
+    "generated_throughput_p50_tok_s": 236.72997205545283
+  },
+  {
+    "model": "baseline",
+    "batch": 8,
+    "policy": "mapped-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 131.6832194570452,
+    "tpot_p50_ms": 5.3651995258405805,
+    "generated_throughput_p50_tok_s": 859.2667837331412
+  },
+  {
+    "model": "baseline",
+    "batch": 8,
+    "policy": "mapped-hot",
+    "runs": 2,
+    "ttft_p50_ms": 98.11766748316586,
+    "tpot_p50_ms": 5.498379352502525,
+    "generated_throughput_p50_tok_s": 952.9555986105565
+  },
+  {
+    "model": "baseline",
+    "batch": 8,
+    "policy": "mapped-pull",
+    "runs": 2,
+    "ttft_p50_ms": 132.4215530185029,
+    "tpot_p50_ms": 6.086055072955787,
+    "generated_throughput_p50_tok_s": 797.004872191804
+  },
+  {
+    "model": "baseline",
+    "batch": 8,
+    "policy": "reference",
+    "runs": 2,
+    "ttft_p50_ms": 17.801657086238265,
+    "tpot_p50_ms": 5.080800503492355,
+    "generated_throughput_p50_tok_s": 1459.7064060565233
+  },
+  {
+    "model": "baseline",
+    "batch": 8,
+    "policy": "resident",
+    "runs": 2,
+    "ttft_p50_ms": 17.731365049257874,
+    "tpot_p50_ms": 4.982911515980959,
+    "generated_throughput_p50_tok_s": 1485.8223099948682
+  },
+  {
+    "model": "baseline",
+    "batch": 16,
+    "policy": "mapped-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 261.37888652738184,
+    "tpot_p50_ms": 5.696819978766143,
+    "generated_throughput_p50_tok_s": 1168.277619533209
+  },
+  {
+    "model": "baseline",
+    "batch": 16,
+    "policy": "mapped-hot",
+    "runs": 2,
+    "ttft_p50_ms": 195.84288191981614,
+    "tpot_p50_ms": 8.108520996756852,
+    "generated_throughput_p50_tok_s": 1144.0278422924864
+  },
+  {
+    "model": "baseline",
+    "batch": 16,
+    "policy": "mapped-pull",
+    "runs": 2,
+    "ttft_p50_ms": 262.21535238437355,
+    "tpot_p50_ms": 10.241845506243408,
+    "generated_throughput_p50_tok_s": 883.0401152081404
+  },
+  {
+    "model": "baseline",
+    "batch": 16,
+    "policy": "reference",
+    "runs": 2,
+    "ttft_p50_ms": 34.05047091655433,
+    "tpot_p50_ms": 4.9488290678709745,
+    "generated_throughput_p50_tok_s": 2729.532301519391
+  },
+  {
+    "model": "baseline",
+    "batch": 16,
+    "policy": "resident",
+    "runs": 2,
+    "ttft_p50_ms": 33.98402547463775,
+    "tpot_p50_ms": 4.842008114792407,
+    "generated_throughput_p50_tok_s": 2780.38300346542
+  },
+  {
+    "model": "shared_a",
+    "batch": 1,
+    "policy": "mapped-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 9.919623495079577,
+    "tpot_p50_ms": 3.311185515485704,
+    "generated_throughput_p50_tok_s": 284.07639621792174
+  },
+  {
+    "model": "shared_a",
+    "batch": 1,
+    "policy": "mapped-pull",
+    "runs": 2,
+    "ttft_p50_ms": 9.918571449816227,
+    "tpot_p50_ms": 3.3204135252162814,
+    "generated_throughput_p50_tok_s": 283.4338128990566
+  },
+  {
+    "model": "shared_a",
+    "batch": 1,
+    "policy": "mapped-runahead",
+    "runs": 2,
+    "ttft_p50_ms": 9.941904922015965,
+    "tpot_p50_ms": 3.7725858855992556,
+    "generated_throughput_p50_tok_s": 252.05345399559712
+  },
+  {
+    "model": "shared_a",
+    "batch": 1,
+    "policy": "mapped-runahead-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 9.92619595490396,
+    "tpot_p50_ms": 3.7833269452676177,
+    "generated_throughput_p50_tok_s": 251.3495452328964
+  },
+  {
+    "model": "shared_a",
+    "batch": 1,
+    "policy": "reference",
+    "runs": 2,
+    "ttft_p50_ms": 4.375512478873134,
+    "tpot_p50_ms": 3.562779980711639,
+    "generated_throughput_p50_tok_s": 278.457187703713
+  },
+  {
+    "model": "shared_a",
+    "batch": 1,
+    "policy": "resident",
+    "runs": 2,
+    "ttft_p50_ms": 4.2085264576599,
+    "tpot_p50_ms": 3.43497795984149,
+    "generated_throughput_p50_tok_s": 289.1322490974686
+  },
+  {
+    "model": "shared_a",
+    "batch": 8,
+    "policy": "mapped-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 65.80964510794729,
+    "tpot_p50_ms": 4.03595098759979,
+    "generated_throughput_p50_tok_s": 1340.6002124826707
+  },
+  {
+    "model": "shared_a",
+    "batch": 8,
+    "policy": "mapped-pull",
+    "runs": 2,
+    "ttft_p50_ms": 65.81451301462948,
+    "tpot_p50_ms": 4.135664436034858,
+    "generated_throughput_p50_tok_s": 1318.8282971940216
+  },
+  {
+    "model": "shared_a",
+    "batch": 8,
+    "policy": "mapped-runahead",
+    "runs": 2,
+    "ttft_p50_ms": 66.6703445604071,
+    "tpot_p50_ms": 4.489304032176733,
+    "generated_throughput_p50_tok_s": 1243.0926640539014
+  },
+  {
+    "model": "shared_a",
+    "batch": 8,
+    "policy": "mapped-runahead-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 66.81713438592851,
+    "tpot_p50_ms": 4.413261543959379,
+    "generated_throughput_p50_tok_s": 1255.7621371399177
+  },
+  {
+    "model": "shared_a",
+    "batch": 8,
+    "policy": "reference",
+    "runs": 2,
+    "ttft_p50_ms": 10.244845994748175,
+    "tpot_p50_ms": 4.28022095002234,
+    "generated_throughput_p50_tok_s": 1790.5710153653863
+  },
+  {
+    "model": "shared_a",
+    "batch": 8,
+    "policy": "resident",
+    "runs": 2,
+    "ttft_p50_ms": 10.201974539086223,
+    "tpot_p50_ms": 4.143481492064893,
+    "generated_throughput_p50_tok_s": 1844.9470245635748
+  },
+  {
+    "model": "shared_a",
+    "batch": 16,
+    "policy": "mapped-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 130.19127247389406,
+    "tpot_p50_ms": 3.9854549104347825,
+    "generated_throughput_p50_tok_s": 2017.3017555125994
+  },
+  {
+    "model": "shared_a",
+    "batch": 16,
+    "policy": "mapped-pull",
+    "runs": 2,
+    "ttft_p50_ms": 130.19871013239026,
+    "tpot_p50_ms": 5.9491939609870315,
+    "generated_throughput_p50_tok_s": 1627.3016088486897
+  },
+  {
+    "model": "shared_a",
+    "batch": 16,
+    "policy": "mapped-runahead",
+    "runs": 2,
+    "ttft_p50_ms": 132.25728552788496,
+    "tpot_p50_ms": 5.918138078413904,
+    "generated_throughput_p50_tok_s": 1621.9167287646496
+  },
+  {
+    "model": "shared_a",
+    "batch": 16,
+    "policy": "mapped-runahead-dedup",
+    "runs": 2,
+    "ttft_p50_ms": 132.1168300928548,
+    "tpot_p50_ms": 4.343408043496311,
+    "generated_throughput_p50_tok_s": 1918.6164602544873
+  },
+  {
+    "model": "shared_a",
+    "batch": 16,
+    "policy": "reference",
+    "runs": 2,
+    "ttft_p50_ms": 19.092769478447735,
+    "tpot_p50_ms": 4.1330024832859635,
+    "generated_throughput_p50_tok_s": 3475.690418242609
+  },
+  {
+    "model": "shared_a",
+    "batch": 16,
+    "policy": "resident",
+    "runs": 2,
+    "ttft_p50_ms": 19.06312897335738,
+    "tpot_p50_ms": 4.003848531283438,
+    "generated_throughput_p50_tok_s": 3573.112732827153
+  }
+]
