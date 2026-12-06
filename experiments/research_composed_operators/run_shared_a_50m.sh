@@ -51,7 +51,7 @@ for batch in 1 8 16; do
     "$PY" compare_generation.py --checkpoint "$OUT/latest.pt" \
         --prompts "$DATA/val.npy" --prompt-len 32 --requests "$batch" \
         --decode-batch-size "$batch" --new-tokens 32 --rounds 3 --bf16 \
-        --policies resident mapped-pull mapped-dedup \
+        --policies resident mapped-pull mapped-dedup mapped-runahead mapped-runahead-dedup \
         > "$ROOT/bench_b${batch}.jsonl" 2> "$ROOT/bench_b${batch}.err"
     record "BENCH_DONE batch=$batch"
 done

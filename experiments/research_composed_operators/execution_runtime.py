@@ -26,6 +26,10 @@ EXCHANGE_POLICY = "resident-fused-exchange"
 FUSED_POLICIES = ("resident-fused-router", "resident-fused-projections", EXCHANGE_POLICY)
 GRAPH_POLICY = "resident-graph"
 RESIDENT_POLICIES = ("resident", *FUSED_POLICIES, GRAPH_POLICY)
+SHARED_A_POLICIES = (
+    "resident", "mapped-pull", "mapped-dedup",
+    "mapped-runahead", "mapped-runahead-dedup",
+)
 
 
 def select_into_staging(bank, ids, *, pin_memory, out=None):
@@ -248,7 +252,7 @@ class SharedARoutedFFN(nn.Module):
 
     def __init__(self, ffn, policy, dtype):
         super().__init__()
-        if policy not in ("resident", "mapped-pull", "mapped-dedup"):
+        if policy not in SHARED_A_POLICIES:
             raise ValueError("Unsupported shared-A policy")
         self.policy = policy
         self.cfg = ffn.cfg
@@ -264,23 +268,42 @@ class SharedARoutedFFN(nn.Module):
             # Ordinary tensor: model.to(cuda) leaves the pinned B bank on CPU.
             self.blocks2 = ffn.blocks2.detach().to(device="cpu", dtype=dtype).unsqueeze(0).contiguous().pin_memory()
         self.register_buffer("groups", torch.arange(ffn.cfg.n_groups), persistent=False)
+        self.copy_stream = None
 
     def forward(self, x):
         batch, length, _ = x.shape
+        early = self.policy in ("mapped-runahead", "mapped-runahead-dedup")
+        if early:
+            from mapped_bank import select_mapped, select_mapped_dedup
+
+            logits = self.router2(x).unflatten(-1, (self.cfg.n_groups, self.cfg.n_candidates))
+            probabilities, ids = _router_top1(logits, self.cfg.router_temp)
+            current = torch.cuda.current_stream(x.device)
+            if self.copy_stream is None:
+                self.copy_stream = torch.cuda.Stream(device=x.device)
+            self.copy_stream.wait_stream(current)
+            with torch.cuda.stream(self.copy_stream):
+                pull = select_mapped_dedup if self.policy == "mapped-runahead-dedup" else select_mapped
+                selected = pull(self.blocks2, ids, 0)
+                ready = self.copy_stream.record_event()
         hidden = _swiglu(self.w_gate(x), self.w_up(x))
         hidden = hidden.reshape(batch, length, self.cfg.n_groups, self.cfg.group_dim)
         first = torch.einsum("bsgi,gio->bsgo", hidden, self.blocks1)
         exchanged = first.flatten(-2).index_select(-1, self.swap_idx).reshape_as(first)
-        logits = self.router2(x).unflatten(-1, (self.cfg.n_groups, self.cfg.n_candidates))
-        probabilities, ids = _router_top1(logits, self.cfg.router_temp)
-        if self.policy == "resident":
-            selected = self.blocks2[self.groups, ids]
-        elif self.policy == "mapped-dedup":
-            from mapped_bank import select_mapped_dedup
-            selected = select_mapped_dedup(self.blocks2, ids, 0)
+        if early:
+            current.wait_event(ready)
+            selected.record_stream(current)
         else:
-            from mapped_bank import select_mapped
-            selected = select_mapped(self.blocks2, ids, 0)
+            logits = self.router2(x).unflatten(-1, (self.cfg.n_groups, self.cfg.n_candidates))
+            probabilities, ids = _router_top1(logits, self.cfg.router_temp)
+            if self.policy == "resident":
+                selected = self.blocks2[self.groups, ids]
+            elif self.policy == "mapped-dedup":
+                from mapped_bank import select_mapped_dedup
+                selected = select_mapped_dedup(self.blocks2, ids, 0)
+            else:
+                from mapped_bank import select_mapped
+                selected = select_mapped(self.blocks2, ids, 0)
         weight = probabilities.gather(-1, ids.unsqueeze(-1))
         second = torch.einsum("bsgi,bsgio->bsgo", exchanged, selected) * weight
         return self.w_out(second.flatten(-2))

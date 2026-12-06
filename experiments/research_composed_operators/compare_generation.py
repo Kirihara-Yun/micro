@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from decode_v2 import add_decode_arguments, load_decode_inputs
-from execution_runtime import CUDA_POLICIES, GRAPH_POLICY, POLICIES, install_policy
+from execution_runtime import CUDA_POLICIES, GRAPH_POLICY, POLICIES, SHARED_A_POLICIES, install_policy
 from model_v2 import KVCache
 
 
@@ -46,7 +46,7 @@ def main():
     parser.add_argument("--decode-batch-size", type=int, default=1)
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--policies", nargs="+", default=["resident", "staged-joint-pinned", "mapped-pull"],
-                        choices=(*POLICIES, *CUDA_POLICIES, GRAPH_POLICY))
+                        choices=(*POLICIES, *CUDA_POLICIES, GRAPH_POLICY, *SHARED_A_POLICIES))
     args = parser.parse_args()
     if args.decode_batch_size < 1 or args.requests != args.decode_batch_size or args.rounds < 1:
         parser.error("This entry expects one batch: requests must equal decode-batch-size")
