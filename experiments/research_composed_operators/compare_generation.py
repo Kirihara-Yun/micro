@@ -78,6 +78,8 @@ def main():
             tpot_p50_ms=float(np.median(tpots)),
             tpot_p95_ms=float(np.percentile(tpots, 95)),
             generation_total_p50_ms=float(np.median(totals)),
+            generated_throughput_p50_tok_s=float(np.median(
+                prompts.size(0) * args.new_tokens * 1000 / np.asarray(totals))),
             generated_sha256=hashlib.sha256(reference.numpy().tobytes()).hexdigest(),
         )
         print(json.dumps(result), flush=True)
