@@ -1,0 +1,429 @@
+diff --git a/benchmark/benchmark_offload.py b/benchmark/benchmark_offload.py
+index b646a2b..c009072 100644
+--- a/benchmark/benchmark_offload.py
++++ b/benchmark/benchmark_offload.py
+@@ -1,5 +1,7 @@
+ import torch
+ import logging
++import json
++import statistics
+ from transformers import AutoTokenizer
+ import concurrent.futures
+ import fairscale.nn.model_parallel.initialize as fs_init
+@@ -39,7 +41,8 @@ def benchmark_offload(state_path,
+                       tokenizer_path=None,
+                       dataset_path=None,
+                       dataset_split="train",
+-                      predictor_path=None):
++                      predictor_path=None,
++                      disable_prefetch=False):
+     state_path = resolve_model_state_path(state_path)
+     model_name = require_arg(model_name, "model_name", "benchmark_offload.py")
+     dataset_path = require_arg(dataset_path, "dataset_path", "benchmark_offload.py")
+@@ -113,18 +116,26 @@ def benchmark_offload(state_path,
+     batch = 0
+     hit_rate = []
+     forward_time = 0
++    step_latency_batches = []
+     start_event = torch.cuda.Event(enable_timing=True)
+     end_event = torch.cuda.Event(enable_timing=True)
+     for input_data, decode_id, pattern in process_dataset(
+         dataset, tokenizer, batch_size, num_experts, top_n, moe_type):
+         torch.cuda.nvtx.range_push(f"Batch {batch}")
+-        if batch == 1:
++        if batch == (1 if num_batches > 1 else 0):
+             start_event.record()
+         input_ids = input_data.input_ids.to(device)
+         attention_mask = input_data.attention_mask.to(device)
+         decode_input_id = decode_id.to(device)
+         predict_pattern = pattern.to(device)
+ 
++        step_latency_ms = [] if moe_type == 'mixtral' else None
++        final_top1 = [] if moe_type == 'mixtral' else None
++        extra_kwargs = {
++            'step_latency_sink': step_latency_ms,
++            'final_top1_sink': final_top1,
++            'disable_prefetch': disable_prefetch,
++        } if step_latency_ms is not None else {}
+         forward_time += decode_gen_func(
+             input_ids,
+             decode_input_id,
+@@ -138,9 +149,15 @@ def benchmark_offload(state_path,
+             is_predict=is_predict,
+             compute_stream=compute_stream,
+             predict_stream=predict_stream,
+-            max_new_tokens=max_new_tokens
++            max_new_tokens=max_new_tokens,
++            **extra_kwargs,
+         )
+ 
++        if step_latency_ms is not None:
++            step_latency_batches.append(step_latency_ms)
++            print('MICRO_STEP_LATENCY_MS ' + json.dumps({'batch': batch, 'steps': step_latency_ms}))
++            print('MICRO_FINAL_TOP1 ' + json.dumps({'batch': batch, 'token_ids': final_top1}))
++
+         batch += 1
+         torch.cuda.nvtx.range_pop()
+         crt_hit_rate = cache_engine.get_hit_rate()
+@@ -168,6 +185,24 @@ def benchmark_offload(state_path,
+     print(f"Elapsed time: {elapsed_time_ms} ms")
+     print(f"Forward computation time: {forward_time*1000} ms")
+     print(f"Max GPU memory usage: {memory_allocated} GB")
++    print('MICRO_TRANSFER ' + json.dumps({
++        'h2d_bytes': cache_engine.h2d_bytes,
++        'd2h_bytes': cache_engine.d2h_bytes,
++        'prefetch_swaps': getattr(cache_engine, 'prefetch_swaps', 0),
++        'num_accesses': cache_engine.num_accesses,
++        'num_misses': cache_engine.num_misses,
++        'expert_bytes': cache_engine.module_size,
++    }))
++    if step_latency_batches:
++        warmed = step_latency_batches[1:] or step_latency_batches
++        prefill = [steps[0] for steps in warmed if steps]
++        decode = [value for steps in warmed for value in steps[1:]]
++        print('MICRO_LATENCY_SUMMARY ' + json.dumps({
++            'prefill_step_p50_ms': statistics.median(prefill) if prefill else None,
++            'decode_step_p50_ms': statistics.median(decode) if decode else None,
++            'warmed_batches': len(warmed),
++            'teacher_forced': True,
++        }))
+ 
+ def init_env():
+     # define the model
+@@ -201,4 +236,5 @@ if __name__ == "__main__":
+                       args.tokenizer_path,
+                       args.dataset_path,
+                       args.dataset_split,
+-                      args.predictor_path)
++                      args.predictor_path,
++                      args.disable_prefetch)
+diff --git a/expertflow/args.py b/expertflow/args.py
+index 3aec085..05b0a70 100644
+--- a/expertflow/args.py
++++ b/expertflow/args.py
+@@ -22,6 +22,7 @@ def parse_args():
+     parser.add_argument('--is_baseline', action='store_true', help='Whether run baseline offload')
+     parser.add_argument('--is_profile', action='store_true', help='Whether profile the run')
+     parser.add_argument('--is_predict', action='store_true', help='Whether run predictor')
++    parser.add_argument('--disable_prefetch', action='store_true', help='Disable predictive prefetch while retaining the ExpertFlow cache engine')
+     parser.add_argument('--is_schedule_overlap', action='store_true', help='Whether overlap schedule with inference')
+     parser.add_argument('--in_order', action='store_true', help='Whether to schedule batch in order')
+ 
+diff --git a/expertflow/build_mixtral_model.py b/expertflow/build_mixtral_model.py
+index 12a25f4..b5f1855 100644
+--- a/expertflow/build_mixtral_model.py
++++ b/expertflow/build_mixtral_model.py
+@@ -34,6 +34,7 @@ def make_and_load_expert_wrapper(
+     states_dir: str,
+     expert_uid: tuple[int, int],
+     device: torch.device,
++    layer_states=None,
+ ) -> MixtralExpertWrapper:
+     layer_idx, expert_idx = expert_uid
+     module_prefix = f"model.layers.{layer_idx}.block_sparse_moe.experts.{expert_idx}"
+@@ -42,11 +43,13 @@ def make_and_load_expert_wrapper(
+         weight_map = json.load(f)["weight_map"]
+ 
+     module_names = [f"{module_prefix}.w{i}.weight" for i in range(1, 4)]
+-    state_files = sorted({weight_map[name] for name in module_names})
+-
+-    state_dict = {}
+-    for state_file in state_files:
+-        state_dict.update(load_file(os.path.join(states_dir, state_file), device=str(device)))
++    if layer_states is None:
++        state_files = sorted({weight_map[name] for name in module_names})
++        state_dict = {}
++        for state_file in state_files:
++            state_dict.update(load_file(os.path.join(states_dir, state_file), device=str(device)))
++    else:
++        state_dict = layer_states
+ 
+     expert = make_empty_expert(config).bfloat16()
+     expert.load_state_dict(
+@@ -109,6 +112,16 @@ def build_offload_mixtral(
+     model.load_state_dict(trunk_state_dict, strict=False)
+ 
+     for layer_idx in trange(config.num_hidden_layers, desc="Loading experts"):
++        layer_keys = {
++            f"model.layers.{layer_idx}.block_sparse_moe.experts.{expert_idx}.w{i}.weight"
++            for expert_idx in range(config.num_local_experts)
++            for i in range(1, 4)
++        }
++        layer_states = {}
++        for state_file in sorted({weight_map[key] for key in layer_keys}):
++            shard = load_file(os.path.join(state_path, state_file), device="cpu")
++            layer_states.update({key: shard[key] for key in layer_keys if key in shard})
++            del shard
+         curr_layer = model.model.layers[layer_idx]
+         curr_layer.block_sparse_moe = MixtralMoeWrapper(
+             config,
+@@ -123,6 +136,7 @@ def build_offload_mixtral(
+                 states_dir=state_path,
+                 expert_uid=(layer_idx, expert_idx),
+                 device="cpu",
++                layer_states=layer_states,
+             )
+             expert_cache.add_expert(
+                 uid=(layer_idx, expert_idx),
+@@ -135,6 +149,8 @@ def build_offload_mixtral(
+             torch.cuda.synchronize(device)
+             torch.cuda.empty_cache()
+ 
++        del layer_states
++
+     if is_profile:
+         logging.info("Add model hooking for profiling")
+         for module in model.modules():
+diff --git a/expertflow/expert_cache.py b/expertflow/expert_cache.py
+index f1043b3..b80d2e1 100644
+--- a/expertflow/expert_cache.py
++++ b/expertflow/expert_cache.py
+@@ -104,6 +104,8 @@ class ExpertCache:
+         self.num_hits = 0
+         self.num_misses = 0
+         self.num_accesses = 0
++        self.h2d_bytes = 0
++        self.d2h_bytes = 0
+ 
+     def _check_module(self, module: nn.Module):
+         storage = getattr(module, "storage", None)
+@@ -236,6 +238,8 @@ class ExpertCache:
+ 
+         device_expert_buffer.storage.copy_(self.offloaded_storages[cpu_slot], non_blocking=True)
+         offloaded_storage_buffer.copy_(self.main_modules[gpu_slot].storage, non_blocking=True)
++        self.h2d_bytes += self.module_size
++        self.d2h_bytes += self.module_size
+ 
+         self.device_expert_buffers.append(self.main_modules[gpu_slot])
+         self.main_modules[gpu_slot] = device_expert_buffer
+@@ -287,6 +291,8 @@ class ExpertCache:
+         self.num_hits = 0
+         self.num_misses = 0
+         self.num_accesses = 0
++        self.h2d_bytes = 0
++        self.d2h_bytes = 0
+ 
+ 
+ class ContiguousOffloadStorage:
+@@ -337,6 +343,9 @@ class ExpertFlowExpertCache:
+         self.num_hits = 0
+         self.num_misses = 0
+         self.num_accesses = 0
++        self.h2d_bytes = 0
++        self.d2h_bytes = 0
++        self.prefetch_swaps = 0
+ 
+     def _check_module(self, module: nn.Module):
+         storage = getattr(module, "storage", None)
+@@ -504,6 +513,7 @@ class ExpertFlowExpertCache:
+         cpu_slot = info_to_load.cpu_index
+ 
+         self.main_modules[gpu_slot].storage.copy_(self.offloaded_storages[cpu_slot], non_blocking=True)
++        self.h2d_bytes += self.module_size
+         self.main_infos[gpu_slot] = info_to_load
+         self.group_infos[info_to_load.eviction_group].swap(info_to_load, info_to_evict)
+ 
+@@ -540,6 +550,7 @@ class ExpertFlowExpertCache:
+                 ]
+                 while cpu2gpu_infos and evict_infos:
+                     self._swap(cpu2gpu_infos.pop(), evict_infos.pop())
++                    self.prefetch_swaps += 1
+ 
+                 event = torch.cuda.Event()
+                 event.record()
+@@ -566,3 +577,6 @@ class ExpertFlowExpertCache:
+         self.num_hits = 0
+         self.num_misses = 0
+         self.num_accesses = 0
++        self.h2d_bytes = 0
++        self.d2h_bytes = 0
++        self.prefetch_swaps = 0
+diff --git a/expertflow/generate_mixtral.py b/expertflow/generate_mixtral.py
+index c25bcae..8e0a4ae 100644
+--- a/expertflow/generate_mixtral.py
++++ b/expertflow/generate_mixtral.py
+@@ -4,7 +4,7 @@ import concurrent.futures
+ from expertflow.scheduler import (
+     scheduler, key_value_select_batch, key_value_select_merge, key_value_order_merge,
+     slice_cross_attention_kv, pad_cross_attention_kv)
+-from transformers.modeling_outputs import MoEModelOutput
++from transformers.modeling_outputs import BaseModelOutput, MoEModelOutput
+ 
+ num_tasks = 1
+ 
+@@ -12,19 +12,21 @@ def launch_predict(predictor,
+                    input_ids,
+                    decode_input_ids,
+                    attention_mask,
+-                   pask_key_values,
++                   past_key_values,
+                    encoder_outputs,
+                    predict_stream):
+     
+     torch.cuda.nvtx.range_push(f"Predict")
+-    with torch.cuda.stream(predict_stream):
+-        predictor(input_ids=input_ids,
+-                decoder_input_ids=decode_input_ids,
+-                attention_mask=attention_mask,
+-                past_key_values=pask_key_values,
+-                encoder_outputs=encoder_outputs,
+-                use_cache=True)
++    with torch.no_grad(), torch.cuda.stream(predict_stream):
++        outputs = predictor(input_ids=input_ids,
++                            decoder_input_ids=decode_input_ids,
++                            attention_mask=attention_mask,
++                            past_key_values=past_key_values,
++                            encoder_outputs=encoder_outputs,
++                            use_cache=True)
++    predict_stream.synchronize()
+     torch.cuda.nvtx.range_pop()
++    return outputs
+ 
+ 
+ def fix_decode_generate(input_ids,
+@@ -41,9 +43,15 @@ def fix_decode_generate(input_ids,
+                         predict_stream=None,
+                         is_predict=True,
+                         is_baseline=False, 
+-                        device=torch.device("cuda:0")):
++                        device=torch.device("cuda:0"),
++                        step_latency_sink=None,
++                        final_top1_sink=None,
++                        disable_prefetch=False):
+     generated_tokens = []
+     past = past_key_values
++    predictor_past = None
++    predictor_encoder_outputs = None
++    predictor_attention_mask = attention_mask
+ 
+     num_layers = 32
+     num_experts = 8
+@@ -60,19 +68,27 @@ def fix_decode_generate(input_ids,
+     with torch.no_grad():  # Disable gradient calculation
+         crt_tokens = input_ids
+         for step in range(0, max_new_tokens):
++            step_start = time.perf_counter()
+             torch.cuda.nvtx.range_push(f"Step {step}")
+             torch.cuda.synchronize()
+             if step > 1:
+                 start = time.time()
+-            if not is_baseline:
++            if not is_baseline and not disable_prefetch:
+                 torch.cuda.nvtx.range_push(f"Prefetch")
+                 cache_engine.prefetch(pattern)
+                 torch.cuda.nvtx.range_pop()
+             
+             if is_predict:
+-                futures = [executor.submit(launch_predict, predictor, input_ids, 
+-                                                    decoder_input_ids, attention_mask, 
+-                                                    past, encoder_outputs, predict_stream)]
++                future = executor.submit(
++                    launch_predict,
++                    predictor,
++                    input_ids,
++                    decode_ids[:, step].view(-1, 1),
++                    predictor_attention_mask,
++                    predictor_past,
++                    predictor_encoder_outputs,
++                    predict_stream,
++                )
+ 
+             torch.cuda.nvtx.range_push(f"Compute")
+             with torch.cuda.stream(compute_stream):
+@@ -94,18 +110,35 @@ def fix_decode_generate(input_ids,
+             generated_tokens.append(crt_tokens)
+             attention_mask = torch.cat([attention_mask, torch.ones((input_ids.size(0), 1), device=attention_mask.device)], dim=-1)
+ 
+-            # Update the predict pattern
+-            if not is_baseline:
+-                pattern = predict_pattern[step]
++            # The precomputed route trace is used only for the offline mode.
++            if not is_baseline and not is_predict:
++                # process_dataset returns (batch, decode_step, layer, expert).
++                # Merge the current batch's predicted expert demand for the
++                # next decode step into the 2-D cache prefetch matrix.
++                pattern = predict_pattern[:, step].sum(dim=0).clamp_max_(1)
+ 
+             # Update Key-Value cache
+             past = outputs.past_key_values
+ 
+             if is_predict:
+-                # Wait for all tasks to complete
+-                concurrent.futures.wait(futures)
++                prediction = future.result()
++                predictor_past = prediction.past_key_values
++                if predictor_encoder_outputs is None:
++                    predictor_encoder_outputs = BaseModelOutput(
++                        last_hidden_state=prediction.encoder_last_hidden_state,
++                        hidden_states=prediction.encoder_hidden_states,
++                        attentions=prediction.encoder_attentions,
++                    )
++                route_logits = prediction.logits.reshape(input_ids.shape[0], 1, num_layers, num_experts)
++                route_ids = route_logits.topk(2, dim=-1).indices[:, 0]
++                pattern = torch.nn.functional.one_hot(route_ids, num_classes=num_experts).sum(dim=(0, 2)).clamp_max_(1)
++            if step_latency_sink is not None:
++                torch.cuda.synchronize()
++                step_latency_sink.append((time.perf_counter() - step_start) * 1000)
+             torch.cuda.nvtx.range_pop()
+     
++    if final_top1_sink is not None:
++        final_top1_sink.extend(outputs.logits[:, -1].argmax(dim=-1).cpu().tolist())
+     return duration
+ 
+ def schedule_generate(input_ids,
+diff --git a/expertflow/models/mixtral.py b/expertflow/models/mixtral.py
+index 580776c..1cb80f9 100644
+--- a/expertflow/models/mixtral.py
++++ b/expertflow/models/mixtral.py
+@@ -65,6 +65,15 @@ from transformers.utils.import_utils import is_torch_fx_available
+ from transformers.models.mixtral.configuration_mixtral import MixtralConfig
+ 
+ 
++def _usable_cache_length(cache, new_length, layer_idx=None):
++    """Support both the legacy and current Transformers cache interfaces."""
++    if hasattr(cache, "get_usable_length"):
++        if layer_idx is None:
++            return cache.get_usable_length(new_length)
++        return cache.get_usable_length(new_length, layer_idx)
++    return cache.get_seq_length(0 if layer_idx is None else layer_idx)
++
++
+ if is_flash_attn_2_available():
+     from flash_attn import flash_attn_func, flash_attn_varlen_func
+     from flash_attn.bert_padding import index_first_axis, pad_input, unpad_input  # noqa
+@@ -370,7 +379,7 @@ class MixtralAttention(nn.Module):
+                     "for auto-regressive decoding with k/v caching, please make sure to initialize the attention class "
+                     "with a layer index."
+                 )
+-            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)
++            kv_seq_len += _usable_cache_length(past_key_value, kv_seq_len, self.layer_idx)
+         cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)
+         query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin, position_ids)
+ 
+@@ -472,7 +481,7 @@ class MixtralFlashAttention2(MixtralAttention):
+                     "for auto-regressive decoding with k/v caching, please make sure to initialize the attention class "
+                     "with a layer index."
+                 )
+-            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)
++            kv_seq_len += _usable_cache_length(past_key_value, kv_seq_len, self.layer_idx)
+ 
+         # Because the input can be padded, the absolute sequence length depends on the max position id.
+         rotary_seq_len = max(kv_seq_len, position_ids[:, -1].max().item()) + 1
+@@ -760,7 +769,7 @@ class MixtralSdpaAttention(MixtralAttention):
+ 
+         kv_seq_len = key_states.shape[-2]
+         if past_key_value is not None:
+-            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)
++            kv_seq_len += _usable_cache_length(past_key_value, kv_seq_len, self.layer_idx)
+         cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)
+ 
+         query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin, position_ids)
+@@ -1190,7 +1199,7 @@ class MixtralModel(MixtralPreTrainedModel):
+             use_legacy_cache = not isinstance(past_key_values, Cache)
+             if use_legacy_cache:
+                 past_key_values = DynamicCache.from_legacy_cache(past_key_values)
+-            past_key_values_length = past_key_values.get_usable_length(seq_length)
++            past_key_values_length = _usable_cache_length(past_key_values, seq_length)
+ 
+         if position_ids is None:
+             device = input_ids.device if input_ids is not None else inputs_embeds.device

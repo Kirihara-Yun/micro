@@ -1,0 +1,20 @@
+# ExpertFlow Mixtral reproduction
+
+This integration pins upstream ExpertFlow commit `05fe01591c0abe7b0ac0669ad917b4b2484d98e5`. Apply `patches/0001-mixtral-integration.patch` to a clean checkout.
+
+The patch:
+
+1. Merges `(batch, decode_step, layer, expert)` predictions into the `(layer, expert)` prefetch matrix. Upstream indexes the batch axis by decode step.
+2. Records each prefill/decode model step in the existing teacher-forced benchmark. `MICRO_LATENCY_SUMMARY` reports internal step times, not HTTP streaming TTFT/TPOT.
+3. Reuses each loaded Mixtral checkpoint shard across the experts in one layer. This changes checkpoint loading only.
+4. Starts the aggregate timing event for one-batch smoke runs.
+5. Uses a separate predictor KV cache and encoder state, passes the predictor's selected routes to prefetch, and propagates predictor exceptions in `--is_predict` mode. This online path requires its own validation after the offline comparison.
+6. Adds `--disable_prefetch` for a same-cache-engine ablation and prints the final top-1 token ID per request to check that cache policies preserve model output.
+
+The published `marsggbo/wmt16_mixtral8x7bInstructv0.1_token_real_and_predicted_patterns_t5-small_dff2048_dmodel32` Parquet dataset is converted with `prepare_dataset.py`. Use the corresponding predictor checkpoint `expertflow-dac/t5-small_dff2048_dmodel32_token-pattern-predictor_mixtral8x7bInstructv0.1_wmt16`.
+
+`run_mixtral_pair.sh` runs upstream on-demand cache and predictive ExpertFlow cache with the same model, data, offload size, batch and output length. The predictive path consumes the published, precomputed route predictions; its results are labeled `predict_offline`. The original upstream `--is_predict` path launches a predictor call but does not use its returned logits to choose cache contents. The integration patch repairs this path for a separate `predict_online` experiment.
+
+Set `EXPERTFLOW_MODES` to any space-separated sequence of `baseline`, `predict_no_prefetch`, `predict_offline`, and `predict_online` to select individual ablations. The `predict_no_prefetch` mode uses the same `ExpertFlowExpertCache` implementation as predictive runs, so it isolates the effect of early prefetch within that implementation.
+
+Use a separate environment with torch 2.9.1, transformers 4.57.3, datasets 3.6.0, huggingface-hub 0.36.0, fairscale 0.4.13, accelerate, and dm-tree. The published Parquet data can be converted with datasets 3.6.0 so its saved feature types match the benchmark environment.
