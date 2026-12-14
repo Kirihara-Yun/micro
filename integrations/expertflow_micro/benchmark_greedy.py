@@ -21,7 +21,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model-path", required=True)
     parser.add_argument("--dataset-path", required=True)
     parser.add_argument("--predictor-path", required=True)
-    parser.add_argument("--mode", choices=("no_prefetch", "online_predict"), required=True)
+    parser.add_argument("--mode", choices=("baseline", "no_prefetch", "online_predict"), required=True)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--num-batches", type=int, default=4)
     parser.add_argument("--new-tokens", type=int, default=16)
@@ -166,7 +166,7 @@ def main() -> None:
         offload_per_layer=args.offload_size,
         state_path=args.model_path,
         model_name="mistralai/Mixtral-8x7B-Instruct-v0.1",
-        is_baseline=False,
+        is_baseline=args.mode == "baseline",
     )
     model = model.bfloat16().to(device).eval()
     records = []
@@ -200,7 +200,7 @@ def main() -> None:
         "hit_rate": cache_engine.get_hit_rate(),
         "h2d_bytes": cache_engine.h2d_bytes,
         "d2h_bytes": cache_engine.d2h_bytes,
-        "prefetch_swaps": cache_engine.prefetch_swaps,
+        "prefetch_swaps": getattr(cache_engine, "prefetch_swaps", 0),
         "num_accesses": cache_engine.num_accesses,
         "num_misses": cache_engine.num_misses,
         "output_sha256": [record["output_sha256"] for record in records],

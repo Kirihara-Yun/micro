@@ -13,7 +13,7 @@ mkdir -p "$EXPERTFLOW_OUTPUT_DIR"
 cd "$EXPERTFLOW_DIR"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=8 PYTHONUNBUFFERED=1
 
-for mode in no_prefetch online_predict; do
+for mode in ${EXPERTFLOW_GREEDY_MODES:-no_prefetch online_predict}; do
   "$EXPERTFLOW_PY" -m torch.distributed.run --standalone --nproc_per_node=1 \
     "$MICRO_GREEDY_SCRIPT" \
     --model-path "$MIXTRAL_MODEL_PATH" \

@@ -33,32 +33,32 @@ def read_log(path: Path) -> tuple[dict, dict, list[dict]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("no_prefetch", type=Path)
-    parser.add_argument("online_predict", type=Path)
+    parser.add_argument("reference", type=Path)
+    parser.add_argument("candidate", type=Path)
     args = parser.parse_args()
-    no_prompts, no_summary, no_batches = read_log(args.no_prefetch)
-    on_prompts, on_summary, on_batches = read_log(args.online_predict)
-    if no_prompts != on_prompts:
+    ref_prompts, ref_summary, ref_batches = read_log(args.reference)
+    cand_prompts, cand_summary, cand_batches = read_log(args.candidate)
+    if ref_prompts != cand_prompts:
         raise ValueError("Prompt selections differ")
-    if no_summary["output_sha256"] != on_summary["output_sha256"]:
+    if ref_summary["output_sha256"] != cand_summary["output_sha256"]:
         raise ValueError("Generated outputs differ")
     for key in ("batch_size", "new_tokens", "warmed_batches", "prompt_selection"):
-        if no_summary[key] != on_summary[key]:
+        if ref_summary[key] != cand_summary[key]:
             raise ValueError(f"Workload field {key} differs")
-    if [row["batch"] for row in no_batches] != [row["batch"] for row in on_batches]:
+    if [row["batch"] for row in ref_batches] != [row["batch"] for row in cand_batches]:
         raise ValueError("Batch indices differ")
 
     fields = ("ttft_p50_ms", "tpot_p50_ms", "throughput_tok_s", "h2d_bytes", "num_misses")
     changes = {
-        key: (on_summary[key] / no_summary[key] - 1) * 100
+        key: (cand_summary[key] / ref_summary[key] - 1) * 100
         for key in fields
     }
     print(json.dumps({
-        "prompts": no_prompts,
+        "prompts": ref_prompts,
         "outputs_equal": True,
-        "no_prefetch": no_summary,
-        "online_predict": on_summary,
-        "online_vs_no_prefetch_change_pct": changes,
+        "reference": ref_summary,
+        "candidate": cand_summary,
+        "candidate_vs_reference_change_pct": changes,
     }, ensure_ascii=False, indent=2))
 
 
