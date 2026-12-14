@@ -1,0 +1,33 @@
+/home/qinzy/.conda/envs/kt/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4876: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  warnings.warn(  # warn only once
+[rank0]:[W1214 18:12:32.952422787 ProcessGroupNCCL.cpp:5072] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+> initializing model parallel with size 1
+> initializing ddp with size 1
+> initializing pipeline with size 1
+Namespace(data_name='wmt16', model_path='/data/qinzy/models/models--mistralai--Mixtral-8x7B-Instruct-v0.1/snapshots/eba92302a2861cdc0098cc54bc9f17cb2c47eb61', model_name='mistralai/Mixtral-8x7B-Instruct-v0.1', tokenizer_path=None, dataset_path='/data/qinzy/expertflow_artifacts/wmt16_mixtral/dataset/hf_dataset_v3', dataset_split='train', predictor_path='/data/qinzy/expertflow_artifacts/wmt16_mixtral/predictor', batch_size=4, offload_size=4, schedule_size=128, seed=1234, max_new_tokens=16, top_n=2, num_batches=4, is_baseline=False, is_profile=False, is_predict=False, is_schedule_overlap=False, in_order=False)
+Data name: wmt16
+Memory for predictor: 0.007072925567626953 GB
+`torch_dtype` is deprecated! Use `dtype` instead!
+MixtralForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Loading experts:   0%|          | 0/32 [00:00<?, ?it/s]Loading experts:   3%|▎         | 1/32 [00:09<05:06,  9.90s/it]Loading experts:   6%|▋         | 2/32 [00:19<04:56,  9.88s/it]Loading experts:   9%|▉         | 3/32 [00:29<04:49,  9.97s/it]Loading experts:  12%|█▎        | 4/32 [00:39<04:40, 10.02s/it]Loading experts:  16%|█▌        | 5/32 [00:50<04:33, 10.15s/it]Loading experts:  19%|█▉        | 6/32 [01:00<04:23, 10.14s/it]Loading experts:  22%|██▏       | 7/32 [01:10<04:14, 10.18s/it]Loading experts:  25%|██▌       | 8/32 [01:21<04:06, 10.26s/it]Loading experts:  28%|██▊       | 9/32 [01:31<03:57, 10.33s/it]Loading experts:  31%|███▏      | 10/32 [01:42<03:48, 10.39s/it]Loading experts:  34%|███▍      | 11/32 [01:52<03:40, 10.48s/it]Loading experts:  38%|███▊      | 12/32 [02:03<03:30, 10.55s/it]Loading experts:  41%|████      | 13/32 [02:14<03:25, 10.80s/it]Loading experts:  44%|████▍     | 14/32 [02:26<03:16, 10.93s/it]Loading experts:  47%|████▋     | 15/32 [02:37<03:07, 11.04s/it]Loading experts:  50%|█████     | 16/32 [02:48<02:57, 11.11s/it]Loading experts:  53%|█████▎    | 17/32 [02:59<02:46, 11.13s/it]Loading experts:  56%|█████▋    | 18/32 [03:10<02:34, 11.03s/it]Loading experts:  59%|█████▉    | 19/32 [03:21<02:22, 10.93s/it]Loading experts:  62%|██████▎   | 20/32 [03:32<02:10, 10.87s/it]Loading experts:  66%|██████▌   | 21/32 [03:42<01:58, 10.80s/it]Loading experts:  69%|██████▉   | 22/32 [03:53<01:47, 10.77s/it]Loading experts:  72%|███████▏  | 23/32 [04:04<01:36, 10.75s/it]Loading experts:  75%|███████▌  | 24/32 [04:14<01:25, 10.67s/it]Loading experts:  78%|███████▊  | 25/32 [04:24<01:13, 10.56s/it]Loading experts:  81%|████████▏ | 26/32 [04:35<01:03, 10.56s/it]Loading experts:  84%|████████▍ | 27/32 [04:45<00:52, 10.47s/it]Loading experts:  88%|████████▊ | 28/32 [04:56<00:41, 10.43s/it]Loading experts:  91%|█████████ | 29/32 [05:06<00:31, 10.35s/it]Loading experts:  94%|█████████▍| 30/32 [05:16<00:20, 10.30s/it]Loading experts:  97%|█████████▋| 31/32 [05:26<00:10, 10.34s/it]Loading experts: 100%|██████████| 32/32 [05:37<00:00, 10.28s/it]Loading experts: 100%|██████████| 32/32 [05:37<00:00, 10.53s/it]
+Memory for offload model: 45.490745544433594 GB
+past_key_values should not be None in from_legacy_cache()
+MICRO_STEP_LATENCY_MS {"batch": 0, "steps": [2390.3597651515156, 1155.6225719396025, 1413.9345111325383, 1343.8741259742528, 1528.0317070428282, 1748.368499102071, 1554.853301960975, 1571.3859470561147, 1721.9526660628617, 1696.5294820256531, 1682.2145348414779, 1642.1927690971643, 1761.2187878694385, 1870.6639020238072, 1781.1257319990546, 1987.0946009177715]}
+Hit rate: 0.5900297619047619
+MICRO_STEP_LATENCY_MS {"batch": 1, "steps": [1489.9433020036668, 1345.2905751764774, 1264.8208991158754, 1760.9155979007483, 1705.8795269113034, 1509.8464558832347, 1772.9000737890601, 1859.6746968105435, 1889.4878320861608, 1845.6571609713137, 1791.9631160330027, 1803.2249768730253, 1820.3151859343052, 1997.9327549226582, 1994.5763100404292, 2302.9110229108483]}
+Hit rate: 0.5765832106038291
+MICRO_STEP_LATENCY_MS {"batch": 2, "steps": [1506.0180320870131, 1142.334164120257, 1029.2138459626585, 1627.8785390313715, 1509.509190917015, 1719.5137571543455, 1717.8366929292679, 1679.2330818716437, 1790.8728050533682, 1731.5636351704597, 1885.090738069266, 1872.5525180343539, 1883.3081000484526, 1621.6441239230335, 1594.1017661243677, 1774.4555799290538]}
+Hit rate: 0.5804299481097109
+MICRO_STEP_LATENCY_MS {"batch": 3, "steps": [1797.1226321533322, 1278.0582720879465, 1677.9099910054356, 1777.4474620819092, 1731.619592057541, 1802.8715420514345, 1746.4259900152683, 1841.7464890517294, 1791.4202730171382, 1707.1710790041834, 1857.8818629030138, 1916.331735206768, 2054.276783950627, 2025.1696868799627, 1953.1787938904017, 2122.5189780816436]}
+Hit rate: 0.5747358750574184
+Final hit rate: 0.5804446989189301
+Memory for generation: 0.0342106819152832 GB
+Memory in the end: 45.53203010559082 GB
+Elapsed time: 83349.84375 ms
+Forward computation time: 98051.1884689331 ms
+Max GPU memory usage: 45.798828125 GB
+MICRO_LATENCY_SUMMARY {"prefill_step_p50_ms": 1506.0180320870131, "decode_step_p50_ms": 1777.4474620819092, "warmed_batches": 3, "teacher_forced": true}
+[rank0]:[W1214 18:23:46.541422332 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
