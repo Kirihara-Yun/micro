@@ -7,6 +7,7 @@ future-token availability in the published teacher-forced benchmark.
 import argparse
 import hashlib
 import json
+import random
 import statistics
 import time
 
@@ -25,7 +26,26 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--num-batches", type=int, default=4)
     parser.add_argument("--new-tokens", type=int, default=16)
     parser.add_argument("--offload-size", type=int, default=4)
+    parser.add_argument("--prompt-selection", choices=("first", "diverse"), default="first")
     return parser.parse_args()
+
+
+def select_prompt_indices(dataset, count: int, selection: str) -> list[int]:
+    if selection == "first":
+        return list(range(count))
+    selected = []
+    seen = set()
+    for index in random.Random(20261214).sample(range(len(dataset)), len(dataset)):
+        prompt = dataset[index]["prompt_text"].strip()
+        if len(prompt) < 40 or prompt in seen:
+            continue
+        selected.append(index)
+        seen.add(prompt)
+        if len(selected) == count:
+            break
+    if len(selected) != count:
+        raise ValueError(f"Only found {len(selected)} distinct nontrivial prompts")
+    return selected
 
 
 def predict_route(
@@ -131,6 +151,8 @@ def main() -> None:
     torch.manual_seed(1234)
     device = torch.device(f"cuda:{torch.distributed.get_rank()}")
     dataset = load_benchmark_dataset(args.dataset_path)
+    indices = select_prompt_indices(dataset, args.batch_size * args.num_batches, args.prompt_selection)
+    print("MICRO_GREEDY_PROMPTS " + json.dumps({"indices": indices, "selection": args.prompt_selection}), flush=True)
     tokenizer = AutoTokenizer.from_pretrained(args.model_path)
     tokenizer.padding_side = "left"
     tokenizer.pad_token = tokenizer.eos_token
@@ -149,7 +171,7 @@ def main() -> None:
     model = model.bfloat16().to(device).eval()
     records = []
     for batch in range(args.num_batches):
-        texts = [dataset[batch * args.batch_size + offset]["prompt_text"] for offset in range(args.batch_size)]
+        texts = [dataset[index]["prompt_text"] for index in indices[batch * args.batch_size : (batch + 1) * args.batch_size]]
         encoded = tokenizer(texts, return_tensors="pt", padding=True, return_attention_mask=True)
         record = generate_batch(
             model,
@@ -167,6 +189,7 @@ def main() -> None:
     completion_s = sum(record["completion_ms"] for record in warmed) / 1000
     summary = {
         "mode": args.mode,
+        "prompt_selection": args.prompt_selection,
         "batch_size": args.batch_size,
         "new_tokens": args.new_tokens,
         "warmed_batches": len(warmed),

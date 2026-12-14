@@ -21,4 +21,8 @@ Use a separate environment with torch 2.9.1, transformers 4.57.3, datasets 3.6.0
 
 `benchmark_greedy.py` and `run_mixtral_greedy_pair.sh` run actual greedy generation with `ExpertFlowExpertCache` in `no_prefetch` and `online_predict` modes. The predictor receives each generated token only after Mixtral produces it. `MICRO_GREEDY_BATCH` records model-side TTFT, intertoken times, and output hashes; `MICRO_GREEDY_SUMMARY` records warmed-batch TPOT, throughput, cache traffic, and GPU memory. These are in-process model measurements rather than HTTP serving latency. Run `smoke_greedy_control.py` before the A100 pair.
 
+Set `EXPERTFLOW_PROMPT_SELECTION=diverse` to choose 16 deterministic, distinct WMT16 prompts of at least 40 characters. The default `first` selection matches the published benchmark slice, whose first 13 prompts are identical. Both modes print the chosen dataset indices for pairing.
+
+`summarize_greedy.py <no_prefetch.log> <online_predict.log>` checks prompt pairing and generated-output hashes before computing TTFT, TPOT, throughput, H2D, and miss changes.
+
 `analyze_route_quality.py` computes selected-expert recall, batch-union recall and precision, actual working-set size, and adjacent-step reuse for the same dataset slice used by the performance benchmark.

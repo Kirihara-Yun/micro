@@ -24,5 +24,6 @@ for mode in no_prefetch online_predict; do
     --num-batches "${EXPERTFLOW_NUM_BATCHES:-4}" \
     --new-tokens "${EXPERTFLOW_NEW_TOKENS:-16}" \
     --offload-size "${EXPERTFLOW_OFFLOAD_SIZE:-4}" \
+    --prompt-selection "${EXPERTFLOW_PROMPT_SELECTION:-first}" \
     > "$EXPERTFLOW_OUTPUT_DIR/${mode}.log" 2>&1
 done

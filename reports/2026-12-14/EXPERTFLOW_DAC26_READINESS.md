@@ -56,6 +56,7 @@
 若将每个 token 的候选从 top-2 扩到 top-3/top-4，按 batch 合并的实际专家覆盖率从 65.5% 升至 80.1%/88.6%，但预测集合平均也从 4.51 增到 5.78/6.64 个，超过 4 槽容量更多。下一轮值得测试容量约束下的预取选择，而不只是增加候选数。
 
 作者 benchmark 虽调用 `dataset.shuffle(seed=1234)`，但没有接住返回的数据集，因此本次实际取原顺序前 16 条请求；路由分析也使用这 16 条。
+这 16 条里前 13 条的 `prompt_text` 完全相同（`translate French to English: .`）。teacher-forced 解码仍使用各行不同的给定 token 与路由，但真实 greedy 生成会形成重复请求。因此已给真实生成入口加入确定性 `diverse` 选样，另测 16 条不同且长度至少 40 字符的 prompt。
 
 ## 同缓存关闭预取消融（后续测得）
 
@@ -78,3 +79,14 @@
 作者 `benchmark_offload.py` 的 `--is_predict` 会启动 RPP 计算，但 `generate_mixtral.py` 原版未把其返回结果用于预取，且 Future 异常未传播。离线路由版本使用已发布的 `predictor_pattern`；在线版本使用集成补丁中的预测状态、KV cache 与路由反馈修复，已在 A100 测量。
 
 运行兼容补丁还修复了 Mixtral 的预测路由维度、Transformers 4.57.3 的 DynamicCache 接口和单批计时事件，并将每层权重分片读取复用。完整补丁与小模型 KV 冒烟位于 `integrations/expertflow_micro/`。2 层随机 Mixtral 已通过完整前向 + 增量 KV 前向检查。
+
+## 真实 greedy 生成：原始前 16 条请求
+
+`benchmark_greedy.py` 让 Mixtral 真正逐步生成 token。RPP 只能在模型生成当前 token 后获得它，再为下一模型步预取；两种模式均使用 `ExpertFlowExpertCache`、同一 BF16 模型、batch 4、每层 4 槽、16 个新 token，首批预热，后 3 批计入延迟与吞吐。这里的 TTFT/TPOT 是进程内模型生成时间，包含该路径的缓存与预取，不包含 HTTP 服务开销。首 13 条 prompt 相同，故这组代表重复请求负载。日志在 `expertflow_mixtral_pair/greedy_first_*.log`。
+
+| 路径 | TTFT P50 | TPOT P50 | 吞吐 | 最终命中率 | H2D 总量 | GPU 峰值 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 同缓存、无预取 | 1506.4 ms | 436.8 ms | 5.870 tok/s | 59.23% | 898.1 GB | 45.797 GB |
+| 在线 RPP 预取 | 1576.9 ms | 719.2 ms | 4.139 tok/s | 64.57% | 1298.7 GB | 45.797 GB |
+
+两组 4 批输出 SHA256 逐批一致。在线 RPP 使按需 miss 从 2549 减至 2215，但额外产生 1471 次预取换入，H2D 增加 **44.6%**；TPOT 增加 **64.7%**，吞吐降低 **29.5%**。这与 teacher-forced 消融的方向一致。为避免重复请求主导解释，已另起确定性多样 prompt 配对。
