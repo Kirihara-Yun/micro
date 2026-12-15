@@ -1,0 +1,1 @@
+{"prefetch_b": false, "length": 8, "max_abs_error": 0.0, "top1_agreement": 1.0, "cache": {"h2d_bytes": 3145728, "d2h_bytes": 0, "prefetch_swaps": 0, "num_accesses": 478, "num_misses": 24, "hit_rate": 0.9497907949790795}}
