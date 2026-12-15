@@ -15,11 +15,24 @@ from model import _router_top1, _swiglu
 POLICIES = ("resident", "stage-copy", "cpu-blocks", "joint-copy")
 CUDA_POLICIES = (
     "stage-pinned", "joint-pinned", "async-copy",
-    "staged-joint-pinned", "staged-async-copy", "mapped-pull", "mapped-serial", "mapped-hot", "mapped-dedup",
+    "staged-joint-pinned", "staged-async-copy", "mapped-pull", "mapped-serial", "mapped-hot",
+    "mapped-hot-dedup", "mapped-hot-small", "mapped-hot-fused-input",
+    "mapped-hot-paired-input", "mapped-hot-packed-input", "mapped-hot-compact", "mapped-dedup",
 )
 MAPPED_POLICY = "mapped-pull"
 MAPPED_SERIAL_POLICY = "mapped-serial"
 MAPPED_HOT_POLICY = "mapped-hot"
+MAPPED_HOT_DEDUP_POLICY = "mapped-hot-dedup"
+MAPPED_HOT_SMALL_POLICY = "mapped-hot-small"
+MAPPED_HOT_FUSED_INPUT_POLICY = "mapped-hot-fused-input"
+MAPPED_HOT_PAIRED_INPUT_POLICY = "mapped-hot-paired-input"
+MAPPED_HOT_PACKED_INPUT_POLICY = "mapped-hot-packed-input"
+MAPPED_HOT_COMPACT_POLICY = "mapped-hot-compact"
+MAPPED_HOT_POLICIES = (
+    MAPPED_HOT_POLICY, MAPPED_HOT_DEDUP_POLICY, MAPPED_HOT_SMALL_POLICY,
+    MAPPED_HOT_FUSED_INPUT_POLICY, MAPPED_HOT_PAIRED_INPUT_POLICY, MAPPED_HOT_PACKED_INPUT_POLICY,
+    MAPPED_HOT_COMPACT_POLICY,
+)
 MAPPED_DEDUP_POLICY = "mapped-dedup"
 STAGED_POLICIES = ("staged-joint-pinned", "staged-async-copy")
 EXCHANGE_POLICY = "resident-fused-exchange"
@@ -56,15 +69,54 @@ def select_into_staging(bank, ids, *, pin_memory, out=None):
     return selected.reshape(stages, batch, sequence, groups, width, width)
 
 
+class SharedMappedStaging:
+    """Reusable decode and compact prefill weight staging across layers."""
+
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.storage = None
+        self.compact_storage = None
+        self.copy_streams = {}
+
+    def shared_copy_stream(self, device, group=0):
+        if group not in self.copy_streams:
+            self.copy_streams[group] = torch.cuda.Stream(device=device)
+        return self.copy_streams[group]
+
+    def views(self, x, bank):
+        batch, length = x.shape[:2]
+        tokens = batch * length
+        if tokens > self.capacity:
+            return None
+        stages, groups, _, width, _ = bank.shape
+        if self.storage is None:
+            if torch.cuda.is_current_stream_capturing():
+                raise RuntimeError("Warm up shared mapped staging before CUDA Graph capture")
+            self.storage = torch.empty((stages, self.capacity, groups, width, width),
+                                       device=x.device, dtype=bank.dtype)
+        return [space[:tokens].view(batch, length, groups, width, width) for space in self.storage]
+
+    def compact_views(self, x, bank, *, single=False):
+        if self.compact_storage is None:
+            shape = (1 if single else bank.shape[0], *bank.shape[1:])
+            self.compact_storage = torch.empty(shape, device=x.device, dtype=bank.dtype)
+        if single:
+            return (self.compact_storage[0],) * bank.shape[0]
+        return self.compact_storage.unbind(0)
+
+
 class RoutedFFN(nn.Module):
     def __init__(self, ffn, policy, dtype, *, hot_keys=None):
         super().__init__()
         self.cfg = ffn.cfg
         self.policy = policy
         self.w_out = ffn.w_out
-        dual = hasattr(ffn, "router2")
-        routers = (ffn.router1, ffn.router2) if dual else (ffn.router,)
-        self.stages = len(routers)
+        pre_fused = hasattr(ffn, "input_and_route_weight")
+        dual = pre_fused or hasattr(ffn, "router2")
+        routers = () if pre_fused else (ffn.router1, ffn.router2) if dual else (ffn.router,)
+        self.stages = 2 if pre_fused else len(routers)
+        self.fused_input = policy in (MAPPED_HOT_FUSED_INPUT_POLICY, MAPPED_HOT_PAIRED_INPUT_POLICY,
+                                      MAPPED_HOT_PACKED_INPUT_POLICY)
         self.fused_router = policy in ("resident-fused-router", "resident-fused-projections") and dual
         self.fused_projections = policy == "resident-fused-projections"
         if policy == EXCHANGE_POLICY:
@@ -73,7 +125,13 @@ class RoutedFFN(nn.Module):
             from composed_cuda import project_exchange
 
             self.project_exchange = project_exchange
-        if self.fused_router:
+        if self.fused_input:
+            fused_weight = (ffn.input_and_route_weight.detach() if pre_fused else torch.cat(
+                (ffn.w_gate.weight.detach(), ffn.w_up.weight.detach(),
+                 *(router.weight.detach() for router in routers))
+            ))
+            self.register_buffer("input_and_route_weight", fused_weight, persistent=False)
+        elif self.fused_router:
             self.register_buffer("router_weight", torch.cat(
                 tuple(router.weight.detach() for router in routers)
             ), persistent=False)
@@ -83,19 +141,19 @@ class RoutedFFN(nn.Module):
             self.register_buffer("input_weight", torch.cat(
                 (ffn.w_gate.weight.detach(), ffn.w_up.weight.detach())
             ), persistent=False)
-        else:
+        elif not self.fused_input:
             self.w_gate, self.w_up = ffn.w_gate, ffn.w_up
         self.register_buffer("swap_idx", ffn.swap_idx if dual else None, persistent=False)
         tables = (ffn.blocks1, ffn.blocks2) if dual else (ffn.blocks,)
         bank = torch.stack(tuple(table.detach().to(device="cpu", dtype=dtype) for table in tables))
-        if policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY, MAPPED_DEDUP_POLICY):
+        if policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, *MAPPED_HOT_POLICIES, MAPPED_DEDUP_POLICY):
             bank = bank.pin_memory()
         if policy in RESIDENT_POLICIES:
             self.register_buffer("bank", bank, persistent=False)
         else:
             # Kept as an ordinary tensor so module.to(cuda) leaves it on the host.
             self.bank = bank
-        if policy == MAPPED_HOT_POLICY:
+        if policy in MAPPED_HOT_POLICIES:
             if dtype != torch.bfloat16 or hot_keys is None:
                 raise ValueError("mapped-hot requires BF16 and explicit hot candidate keys")
             keys = torch.as_tensor(hot_keys, dtype=torch.int64).flatten()
@@ -103,16 +161,46 @@ class RoutedFFN(nn.Module):
             if (keys.numel() == 0 or keys.unique().numel() != keys.numel()
                     or keys.min() < 0 or keys.max() >= bank_blocks):
                 raise ValueError("Invalid hot candidate layout")
+            self.all_hot = keys.numel() == bank_blocks
             slots = torch.full(bank.shape[:3], -1, dtype=torch.int32)
             slots.flatten()[keys] = torch.arange(keys.numel(), dtype=torch.int32)
             hot = bank.reshape(bank_blocks, *bank.shape[-2:]).index_select(0, keys)
             self.register_buffer("hot_bank", hot, persistent=False)
             self.register_buffer("hot_slots", slots, persistent=False)
+        if policy == MAPPED_HOT_PACKED_INPUT_POLICY:
+            from bf16_row_codec import WIDTH, encode_rows, extension
+
+            if bank.size(-1) != WIDTH:
+                raise ValueError("Packed mapped delivery requires width-256 matrices")
+            packed, offsets = encode_rows(bank.view(-1, WIDTH))
+            if packed.numel() >= torch.iinfo(torch.int32).max:
+                raise ValueError("Packed bank exceeds the device offset range")
+            self.packed_bank = packed.pin_memory()
+            self.register_buffer("packed_offsets", offsets[:-1].to(torch.int32), persistent=False)
+            self.select_packed = extension().select_rows
+            self.codec_mode = {"row": 1, "1": 1, "warp": 2}.get(
+                os.environ.get("MICRO_AB_CODEC_COALESCE"), 0
+            )
         groups = torch.arange(self.cfg.n_groups)
         self.register_buffer("groups", groups, persistent=False)
         self.host_groups = groups
         self.host_stages = torch.arange(len(tables)).view(-1, 1, 1, 1)
         self.copy_stream = None
+        self.copy_stream_group = 0
+        self.shared_staging = None
+        self.prefill_tile = int(os.environ.get("MICRO_AB_PREFILL_TILE", "0")) if self.fused_input else 0
+        self.grouped_prefill = self.fused_input and os.environ.get("MICRO_AB_GROUPED_PREFILL") == "1"
+        self.direct_hot_prefill = self.grouped_prefill and os.environ.get("MICRO_AB_DIRECT_HOT_PREFILL") == "1"
+        self.shared_prefill = self.grouped_prefill and os.environ.get("MICRO_AB_SHARED_PREFILL") == "1"
+        self.single_prefill_arena = (self.shared_prefill and
+                                     os.environ.get("MICRO_AB_SINGLE_PREFILL_ARENA") == "1")
+        self.indirect_decode = (policy == MAPPED_HOT_FUSED_INPUT_POLICY and
+                                os.environ.get("MICRO_AB_INDIRECT_DECODE") == "1")
+        self.fused_decode_router = self.fused_input and os.environ.get("MICRO_AB_FUSED_DECODE_ROUTER") == "1"
+        self.fused_decode_exchange = (self.fused_input and self.stages == 2 and
+                                      os.environ.get("MICRO_AB_FUSED_DECODE_EXCHANGE") == "1")
+        self.triton_decode_mv = self.fused_input and os.environ.get("MICRO_AB_TRITON_DECODE_MV") == "1"
+        self.triton_swiglu = self.fused_input and os.environ.get("MICRO_AB_TRITON_SWIGLU") == "1"
 
     def route(self, x, router):
         logits = router(x).unflatten(-1, (self.cfg.n_groups, self.cfg.n_candidates))
@@ -133,27 +221,108 @@ class RoutedFFN(nn.Module):
     def multiply(h, selected):
         return torch.einsum("bsgi,bsgio->bsgo", h, selected)
 
+    def multiply_compact(self, h, bank, routes):
+        groups, width = h.shape[-2:]
+        values = h.reshape(-1, 1, groups, width)
+        routes = routes.reshape(-1, 1, groups)
+        chunks = []
+        for hidden, ids in zip(values.split(self.prefill_tile), routes.split(self.prefill_tile)):
+            selected = bank[self.groups, ids]
+            chunks.append(self.multiply(hidden, selected))
+        return torch.cat(chunks).view_as(h)
+
     def forward(self, x):
+        if self.fused_input and not x.is_cuda:
+            raise ValueError("mapped-hot-fused-input requires CUDA")
         jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
         pinned_decode = self.policy in CUDA_POLICIES and x.is_cuda and x.ndim == 3 and x.size(1) == 1
         early_async = pinned_decode and self.policy == "staged-async-copy"
-        mapped_pull = self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_HOT_POLICY, MAPPED_DEDUP_POLICY) and x.is_cuda
+        mapped_pull = self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, *MAPPED_HOT_POLICIES, MAPPED_DEDUP_POLICY) and x.is_cuda
+        tiled_prefill = self.prefill_tile > 0 and x.size(0)*x.size(1) > self.prefill_tile
+        direct_hot_prefill = tiled_prefill and self.direct_hot_prefill
+        single_prefill = (tiled_prefill and self.single_prefill_arena and self.stages == 2 and
+                          self.shared_staging is not None and
+                          not (direct_hot_prefill and self.all_hot))
+        use_indirect = self.indirect_decode and not tiled_prefill and x.size(1) == 1 and 2 <= x.size(0) <= 4
+        fuse_exchange = self.fused_decode_exchange and not tiled_prefill and x.size(0)*x.size(1) <= 4
         if mapped_pull:
             if self.policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_DEDUP_POLICY):
                 from mapped_bank import select_mapped, select_mapped_dedup
             else:
                 from mapped_hot import select_mapped_hot
 
-            routes = [self.route(x, router) for router in self.routers]
+            if self.fused_input:
+                d = self.cfg.d_model
+                projected = F.linear(x, self.input_and_route_weight)
+                gate, up, logits = projected.split((d, d, projected.size(-1) - 2*d), dim=-1)
+                logits = logits.unflatten(-1, (self.stages, self.cfg.n_groups, self.cfg.n_candidates))
+                if self.fused_decode_router and not tiled_prefill and x.size(0)*x.size(1) <= 4:
+                    from composed_cuda import top1_score
+
+                    route_ids, route_scores = top1_score(logits, self.cfg.router_temp)
+                else:
+                    prob, route_ids = _router_top1(logits, self.cfg.router_temp)
+                    route_scores = prob.gather(-1, route_ids.unsqueeze(-1))
+                routes = [(route_ids[..., stage, :], route_scores[..., stage, :, :])
+                          for stage in range(self.stages)]
+            else:
+                routes = [self.route(x, router) for router in self.routers]
             if self.copy_stream is None:
-                self.copy_stream = torch.cuda.Stream(device=x.device)
+                self.copy_stream = (self.shared_staging.shared_copy_stream(x.device, self.copy_stream_group)
+                                    if self.shared_staging is not None and
+                                    (os.environ.get("MICRO_AB_SHARED_COPY_STREAM") == "1" or
+                                     int(os.environ.get("MICRO_AB_COPY_STREAM_POOL", "0")) > 0) else
+                                    torch.cuda.Stream(device=x.device))
             self.copy_stream.wait_stream(torch.cuda.current_stream(x.device))
             mapped_weights, mapped_ready = [], []
+            paired = (self.policy == MAPPED_HOT_PAIRED_INPUT_POLICY and self.stages == 2
+                      and x.size(0) == x.size(1) == 1)
+            staging = self.shared_staging.views(x, self.bank) if self.shared_staging else None
+            if staging is None:
+                staging = [None] * self.stages
+            compact_staging = [None] * self.stages
+            if tiled_prefill and self.shared_prefill and self.shared_staging is not None:
+                if not (direct_hot_prefill and self.all_hot):
+                    # This layer's copy stream already waits for the previous
+                    # layer's compute, including its last read of this arena.
+                    compact_staging = self.shared_staging.compact_views(
+                        x, self.bank, single=single_prefill)
             with torch.cuda.stream(self.copy_stream):
-                for stage, route in enumerate(routes[:1] if self.policy == MAPPED_SERIAL_POLICY else routes):
-                    if self.policy == MAPPED_HOT_POLICY:
+                if paired:
+                    weights = select_mapped_hot(self.bank, route_ids.reshape(2, 1, -1), -1,
+                                                self.hot_bank, self.hot_slots)
+                    mapped_weights.extend(weights.split(1))
+                    mapped_ready.extend((self.copy_stream.record_event(),) * self.stages)
+                for stage, route in enumerate(
+                    () if paired else routes[:1] if (self.policy == MAPPED_SERIAL_POLICY or
+                                                     single_prefill) else routes
+                ):
+                    if direct_hot_prefill and self.all_hot:
+                        weights = self.hot_bank
+                    elif use_indirect:
+                        from mapped_hot import select_indirect
+
+                        weights = select_indirect(self.bank, route[0], stage, self.hot_bank,
+                                                  self.hot_slots, staging[stage])
+                    elif (self.policy == MAPPED_HOT_PACKED_INPUT_POLICY and not tiled_prefill and
+                            route[0].size(0) * route[0].size(1) <= 16):
+                        weights = self.select_packed(self.packed_bank, self.packed_offsets,
+                                                     route[0].contiguous(), stage,
+                                                     self.hot_bank, self.hot_slots, staging[stage],
+                                                     self.codec_mode)
+                    elif self.policy in MAPPED_HOT_POLICIES:
                         weights = select_mapped_hot(
-                            self.bank, route[0], stage, self.hot_bank, self.hot_slots
+                            self.bank, route[0], stage, self.hot_bank, self.hot_slots,
+                            dedup=self.policy in (MAPPED_HOT_DEDUP_POLICY, MAPPED_HOT_SMALL_POLICY,
+                                                 MAPPED_HOT_FUSED_INPUT_POLICY,
+                                                 MAPPED_HOT_PAIRED_INPUT_POLICY,
+                                                 MAPPED_HOT_PACKED_INPUT_POLICY),
+                            compact=self.policy == MAPPED_HOT_COMPACT_POLICY or tiled_prefill,
+                            small_batch=self.policy in (MAPPED_HOT_SMALL_POLICY,
+                                                        MAPPED_HOT_FUSED_INPUT_POLICY,
+                                                        MAPPED_HOT_PAIRED_INPUT_POLICY),
+                            staging=compact_staging[stage] if tiled_prefill else staging[stage],
+                            cold_only=direct_hot_prefill,
                         )
                     elif self.policy == MAPPED_DEDUP_POLICY:
                         weights = select_mapped_dedup(self.bank, route[0], stage)
@@ -170,9 +339,15 @@ class RoutedFFN(nn.Module):
             in_flight = self.enqueue_stages(selected, x.device)
         if self.fused_projections:
             gate, up = F.linear(x, self.input_weight).chunk(2, dim=-1)
-        else:
+        elif not self.fused_input:
             gate, up = self.w_gate(x), self.w_up(x)
-        h = _swiglu(gate, up).unflatten(-1, (self.cfg.n_groups, self.cfg.group_dim))
+        if self.triton_swiglu and not tiled_prefill and x.size(0)*x.size(1) <= 4:
+            from composed_cuda import swiglu_projected
+
+            h = swiglu_projected(projected, self.cfg.d_model)
+        else:
+            h = _swiglu(gate, up)
+        h = h.unflatten(-1, (self.cfg.n_groups, self.cfg.group_dim))
         if self.policy == EXCHANGE_POLICY:
             routes = [self.route(x, router) for router in self.routers]
             ids = torch.stack([route[0] for route in routes], dim=-2)
@@ -199,7 +374,7 @@ class RoutedFFN(nn.Module):
             prob, ids = _router_top1(logits, self.cfg.router_temp)
             scores = prob.gather(-1, ids.unsqueeze(-1))
         for stage in range(self.stages):
-            if stage:
+            if stage and not fuse_exchange:
                 h = h.flatten(-2).index_select(-1, self.swap_idx).reshape_as(h)
             if mapped_pull:
                 stream = torch.cuda.current_stream(x.device)
@@ -212,9 +387,57 @@ class RoutedFFN(nn.Module):
                         weights = select_mapped(self.bank, routes[stage][0], stage)
                         mapped_weights.append(weights)
                         mapped_ready.append(self.copy_stream.record_event())
+                elif stage == 1 and single_prefill:
+                    # A and B reuse one compact GPU table. Wait until A's
+                    # final compute before B overwrites the table.
+                    self.copy_stream.wait_stream(stream)
+                    with torch.cuda.stream(self.copy_stream):
+                        weights = select_mapped_hot(
+                            self.bank, routes[stage][0], stage, self.hot_bank, self.hot_slots,
+                            dedup=True, compact=True, small_batch=True,
+                            staging=compact_staging[stage], cold_only=direct_hot_prefill)
+                        mapped_weights.append(weights)
+                        mapped_ready.append(self.copy_stream.record_event())
                 stream.wait_event(mapped_ready[stage])
-                mapped_weights[stage].record_stream(stream)
-                h = self.multiply(h, mapped_weights[stage]) * routes[stage][1]
+                weights = mapped_weights[stage]
+                if use_indirect:
+                    from mapped_hot import project_indirect
+
+                    pointers, storage = weights
+                    pointers.record_stream(stream)
+                    storage.record_stream(stream)
+                    h = project_indirect(h, pointers)
+                elif tiled_prefill:
+                    weights.record_stream(stream)
+                    if self.grouped_prefill:
+                        from grouped_prefill import project_grouped
+
+                        if direct_hot_prefill:
+                            h = project_grouped(h, None if self.all_hot else weights, routes[stage][0],
+                                                hot=self.hot_bank, slots=self.hot_slots[stage])
+                        else:
+                            h = project_grouped(h, weights, routes[stage][0])
+                    else:
+                        h = self.multiply_compact(h, mapped_weights[stage], routes[stage][0])
+                elif self.policy == MAPPED_HOT_COMPACT_POLICY:
+                    from composed_cuda import project_compact
+
+                    weights.record_stream(stream)
+                    h = project_compact(h, mapped_weights[stage], routes[stage][0])
+                elif self.triton_decode_mv and x.size(1) == 1 and x.size(0) <= 4:
+                    from composed_cuda import project_selected
+
+                    weights.record_stream(stream)
+                    h = project_selected(h.contiguous(), weights)
+                else:
+                    weights.record_stream(stream)
+                    h = self.multiply(h, weights)
+                if fuse_exchange and stage == 0:
+                    from composed_cuda import scale_exchange
+
+                    h = scale_exchange(h, routes[stage][1], self.swap_idx)
+                else:
+                    h = h * routes[stage][1]
             elif jointly_routed:
                 if pinned_decode and self.policy in ("async-copy", "staged-async-copy"):
                     weights, ready = in_flight[stage]
@@ -292,12 +515,15 @@ class SharedARoutedFFN(nn.Module):
         if self.router1 is None:
             first = torch.einsum("bsgi,gio->bsgo", hidden, self.blocks1)
         else:
-            a_candidates = self.blocks1.shape[1]
+            a_candidates = self.cfg.n_candidates if self.blocks1.ndim == 3 else self.blocks1.shape[1]
             a_logits = self.router1(x).unflatten(-1, (self.cfg.n_groups, a_candidates))
             a_probabilities, a_ids = _router_top1(a_logits, self.cfg.router_temp)
-            a_selected = self.blocks1[self.groups, a_ids]
             a_weight = a_probabilities.gather(-1, a_ids.unsqueeze(-1))
-            first = torch.einsum("bsgi,bsgio->bsgo", hidden, a_selected) * a_weight
+            if self.blocks1.ndim == 3:
+                first = torch.einsum("bsgi,gio->bsgo", hidden, self.blocks1) * a_weight
+            else:
+                a_selected = self.blocks1[self.groups, a_ids]
+                first = torch.einsum("bsgi,bsgio->bsgo", hidden, a_selected) * a_weight
         exchanged = first.flatten(-2).index_select(-1, self.swap_idx).reshape_as(first)
         if early:
             current.wait_event(ready)
@@ -365,7 +591,7 @@ class GraphDecodeFFN(nn.Module):
 
 
 def install_policy(model, kind, dtype, *, policy):
-    if kind in ("two_shared_a", "two_a4"):
+    if kind in ("two_shared_a", "two_routed_shared_a", "two_a4"):
         for layer in model.layers:
             layer.ffn = SharedARoutedFFN(layer.ffn, policy, dtype)
         return
@@ -374,17 +600,27 @@ def install_policy(model, kind, dtype, *, policy):
     ):
         raise ValueError("Unsupported model kind or execution policy")
     layout = None
-    if policy == MAPPED_HOT_POLICY:
+    if policy in MAPPED_HOT_POLICIES:
         path = os.environ.get("MICRO_HOT_LAYOUT")
         if not path:
             raise ValueError("Set MICRO_HOT_LAYOUT to a fitted static-hot NPZ")
         with np.load(path, allow_pickle=False) as archive:
             layout = archive["selected"].copy()
-        if layout.ndim != 2 or layout.shape[0] != len(model.layers):
+        if layout.ndim != 2 or layout.shape[0] != len(model.layers) or layout.dtype.kind not in "iu":
             raise ValueError("Hot layout layer count does not match model")
+    capacity = int(os.environ.get("MICRO_AB_SHARED_STAGING", "0"))
+    copy_stream_pool = int(os.environ.get("MICRO_AB_COPY_STREAM_POOL", "0"))
+    if copy_stream_pool < 0:
+        raise ValueError("MICRO_AB_COPY_STREAM_POOL must be nonnegative")
+    staging = (SharedMappedStaging(capacity) if capacity > 0 and policy in
+               (MAPPED_HOT_FUSED_INPUT_POLICY, MAPPED_HOT_PACKED_INPUT_POLICY) else None)
     for index, layer in enumerate(model.layers):
+        keys = None if layout is None else layout[index][layout[index] != -1]
         ffn = RoutedFFN(layer.ffn, "resident" if policy == GRAPH_POLICY else policy,
-                        dtype, hot_keys=None if layout is None else layout[index])
+                        dtype, hot_keys=keys)
+        ffn.shared_staging = staging
+        if copy_stream_pool:
+            ffn.copy_stream_group = index % copy_stream_pool
         layer.ffn = GraphDecodeFFN(ffn) if policy == GRAPH_POLICY else ffn
 
 
@@ -408,7 +644,7 @@ def logical_transfer_bytes(model, dtype, policy, batch=1):
         for layer in model.layers
     )
     payload = elements * bytes_per_value
-    if policy == MAPPED_HOT_POLICY:
+    if policy in MAPPED_HOT_POLICIES:
         return dict(device_to_host=0, host_to_device=0,
                     kernel_read_bytes_upper_bound=payload)
     if policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY):

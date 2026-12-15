@@ -173,7 +173,7 @@ class SingleStageFFN(nn.Module):
 class TwoStageFFN(nn.Module):
     """双阶段：共享 SwiGLU 输入投影 → 第一阶段条件块 → 通道交换 → 第二阶段条件块 → 共享输出投影。"""
 
-    def __init__(self, cfg: ModelConfig):
+    def __init__(self, cfg: ModelConfig, *, block_device=None):
         super().__init__()
         d, G, gd, N = cfg.d_model, cfg.n_groups, cfg.group_dim, cfg.n_candidates
         assert G * gd == d
@@ -181,8 +181,8 @@ class TwoStageFFN(nn.Module):
         self.w_gate = nn.Linear(d, d, bias=False)
         self.w_up = nn.Linear(d, d, bias=False)
         self.w_out = nn.Linear(d, d, bias=False)
-        self.blocks1 = nn.Parameter(torch.empty(G, N, gd, gd))
-        self.blocks2 = nn.Parameter(torch.empty(G, N, gd, gd))
+        self.blocks1 = nn.Parameter(torch.empty(G, N, gd, gd, device=block_device))
+        self.blocks2 = nn.Parameter(torch.empty(G, N, gd, gd, device=block_device))
         self.router1 = nn.Linear(d, G * N, bias=False)
         self.router2 = nn.Linear(d, G * N, bias=False)
         # 固定通道交换索引
