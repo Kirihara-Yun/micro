@@ -1,0 +1,111 @@
+{
+  "calibration": "reports\\2026-12-15\\ours_expertflow\\calib_routes.jsonl",
+  "heldout": "reports\\2026-12-15\\ours_expertflow\\heldout_routes.jsonl",
+  "layout": "reports\\2026-12-15\\ours_expertflow\\hot_global142.npz",
+  "heldout_requests": 4,
+  "heldout_route_mode": "greedy-batch",
+  "hot_slots_total": 1704,
+  "block_bytes": 131072,
+  "policies": [
+    {
+      "locked_fraction": 0,
+      "cold_fetches": 231,
+      "cold_fetch_fraction": 0.018641058747579084,
+      "cold_bytes_lower_bound": 30277632,
+      "per_layer_cold_fetches": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        14,
+        20,
+        42,
+        26,
+        7,
+        55,
+        66
+      ]
+    },
+    {
+      "locked_fraction": 0.25,
+      "cold_fetches": 230,
+      "cold_fetch_fraction": 0.01856036152356359,
+      "cold_bytes_lower_bound": 30146560,
+      "per_layer_cold_fetches": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        14,
+        20,
+        42,
+        26,
+        7,
+        55,
+        65
+      ]
+    },
+    {
+      "locked_fraction": 0.5,
+      "cold_fetches": 224,
+      "cold_fetch_fraction": 0.018076178179470628,
+      "cold_bytes_lower_bound": 29360128,
+      "per_layer_cold_fetches": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        14,
+        19,
+        40,
+        26,
+        7,
+        55,
+        62
+      ]
+    },
+    {
+      "locked_fraction": 0.75,
+      "cold_fetches": 370,
+      "cold_fetch_fraction": 0.02985797288573273,
+      "cold_bytes_lower_bound": 48496640,
+      "per_layer_cold_fetches": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        16,
+        18,
+        43,
+        32,
+        7,
+        122,
+        131
+      ]
+    },
+    {
+      "locked_fraction": 1,
+      "cold_fetches": 473,
+      "cold_fetch_fraction": 0.0381697869593286,
+      "cold_bytes_lower_bound": 61997056,
+      "per_layer_cold_fetches": [
+        0,
+        0,
+        0,
+        0,
+        10,
+        42,
+        29,
+        59,
+        25,
+        25,
+        145,
+        138
+      ]
+    }
+  ]
+}

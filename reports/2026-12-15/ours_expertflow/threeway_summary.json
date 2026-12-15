@@ -1,0 +1,326 @@
+[
+  {
+    "prompt_tokens": 128,
+    "batch": 1,
+    "new_tokens": 32,
+    "methods": {
+      "ours": {
+        "ttft_p50_ms": 31.99789358768612,
+        "tpot_p50_ms": 10.603478321084573,
+        "tok_s": 88.68071895457379,
+        "first": {
+          "ttft_p50_ms": 32.651172019541264,
+          "tpot_p50_ms": 10.62230696721423,
+          "tok_s": 88.341183581539,
+          "rounds": 5,
+          "output_hashes": [
+            "dea353c2068982bc0ebbdee04dbf1824764648253731a63fe6c3212b1e82564a"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 31.34461515583098,
+          "tpot_p50_ms": 10.584649674954914,
+          "tok_s": 89.0202543276086,
+          "rounds": 5,
+          "output_hashes": [
+            "dea353c2068982bc0ebbdee04dbf1824764648253731a63fe6c3212b1e82564a"
+          ]
+        },
+        "output_stable": true
+      },
+      "paged": {
+        "ttft_p50_ms": 37.3370370361954,
+        "tpot_p50_ms": 11.148840177714105,
+        "tok_s": 83.54628180456672,
+        "first": {
+          "ttft_p50_ms": 38.44354907050729,
+          "tpot_p50_ms": 11.384924513197715,
+          "tok_s": 81.75885871207218,
+          "rounds": 5,
+          "output_hashes": [
+            "8f51bfe55d4ee89291e0b233c2efe2149155a7fc22aa0d03b8839b14858d2457"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 36.23052500188351,
+          "tpot_p50_ms": 10.912755842230494,
+          "tok_s": 85.33370489706127,
+          "rounds": 5,
+          "output_hashes": [
+            "8f51bfe55d4ee89291e0b233c2efe2149155a7fc22aa0d03b8839b14858d2457"
+          ]
+        },
+        "output_stable": true
+      },
+      "kt": {
+        "ttft_p50_ms": 41.43784707412124,
+        "tpot_p50_ms": 16.62714558187872,
+        "tok_s": 57.475817369227386,
+        "first": {
+          "ttft_p50_ms": 41.12379113212228,
+          "tpot_p50_ms": 16.560464902150052,
+          "tok_s": 57.7264947799315,
+          "rounds": 5,
+          "output_hashes": [
+            "4ee3b35d27a52cad30f24edf1b30554d3858ddd8912b06a92df7b9ea0a5c2e60"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 41.751903016120195,
+          "tpot_p50_ms": 16.69382626160739,
+          "tok_s": 57.225139958523265,
+          "rounds": 5,
+          "output_hashes": [
+            "4ee3b35d27a52cad30f24edf1b30554d3858ddd8912b06a92df7b9ea0a5c2e60"
+          ]
+        },
+        "output_stable": true
+      }
+    },
+    "ours_vs_paged_tpot_reduction_pct": 4.891646556380625,
+    "ours_vs_kt_tpot_reduction_pct": 36.22790954184649
+  },
+  {
+    "prompt_tokens": 128,
+    "batch": 4,
+    "new_tokens": 32,
+    "methods": {
+      "ours": {
+        "ttft_p50_ms": 49.90838625235483,
+        "tpot_p50_ms": 11.425817402214893,
+        "tok_s": 315.9497400796647,
+        "first": {
+          "ttft_p50_ms": 50.892483443021774,
+          "tpot_p50_ms": 11.44392340023431,
+          "tok_s": 314.7340941996779,
+          "rounds": 5,
+          "output_hashes": [
+            "21c02027ba0c78fa2c631e51c7a0f5899602a1cf594f3aa9e5cd9cb414e1bca1"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 48.92428906168789,
+          "tpot_p50_ms": 11.407711404195476,
+          "tok_s": 317.1653859596515,
+          "rounds": 5,
+          "output_hashes": [
+            "21c02027ba0c78fa2c631e51c7a0f5899602a1cf594f3aa9e5cd9cb414e1bca1"
+          ]
+        },
+        "output_stable": true
+      },
+      "paged": {
+        "ttft_p50_ms": 62.39149277098477,
+        "tpot_p50_ms": 11.414582555693002,
+        "tok_s": 306.97318128112056,
+        "first": {
+          "ttft_p50_ms": 63.97923454642296,
+          "tpot_p50_ms": 11.595238661093095,
+          "tok_s": 301.95582565413963,
+          "rounds": 5,
+          "output_hashes": [
+            "662ed857c66597fcfcf33bed802ea084a59eb82cf765a8720ac3e80bd1e611ba"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 60.80375099554658,
+          "tpot_p50_ms": 11.23392645029291,
+          "tok_s": 311.99053690810155,
+          "rounds": 5,
+          "output_hashes": [
+            "662ed857c66597fcfcf33bed802ea084a59eb82cf765a8720ac3e80bd1e611ba"
+          ]
+        },
+        "output_stable": true
+      },
+      "kt": {
+        "ttft_p50_ms": 63.20109451189637,
+        "tpot_p50_ms": 17.29428972448072,
+        "tok_s": 213.71219381228087,
+        "first": {
+          "ttft_p50_ms": 61.23052607290447,
+          "tpot_p50_ms": 16.963715803989718,
+          "tok_s": 217.7159588459275,
+          "rounds": 5,
+          "output_hashes": [
+            "f6c41d41f9b8f9185b1b5515bbac8b375455a9a7a8a466468d1e4c81071db384"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 65.17166295088828,
+          "tpot_p50_ms": 17.62486364497172,
+          "tok_s": 209.70842877863421,
+          "rounds": 5,
+          "output_hashes": [
+            "f6c41d41f9b8f9185b1b5515bbac8b375455a9a7a8a466468d1e4c81071db384"
+          ]
+        },
+        "output_stable": true
+      }
+    },
+    "ours_vs_paged_tpot_reduction_pct": -0.09842538233066911,
+    "ours_vs_kt_tpot_reduction_pct": 33.933005724766964
+  },
+  {
+    "prompt_tokens": 256,
+    "batch": 1,
+    "new_tokens": 32,
+    "methods": {
+      "ours": {
+        "ttft_p50_ms": 31.402222928591073,
+        "tpot_p50_ms": 10.545517434366047,
+        "tok_s": 89.29588697572161,
+        "first": {
+          "ttft_p50_ms": 31.79673897102475,
+          "tpot_p50_ms": 10.532377873577417,
+          "tok_s": 89.3062656422311,
+          "rounds": 5,
+          "output_hashes": [
+            "51e37ae2f6dda48151038c6cf54fd817e46ded384ba6614dd53cb52f1d7fab7b"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 31.007706886157393,
+          "tpot_p50_ms": 10.558656995154678,
+          "tok_s": 89.28550830921213,
+          "rounds": 5,
+          "output_hashes": [
+            "51e37ae2f6dda48151038c6cf54fd817e46ded384ba6614dd53cb52f1d7fab7b"
+          ]
+        },
+        "output_stable": true
+      },
+      "paged": {
+        "ttft_p50_ms": 39.55868794582784,
+        "tpot_p50_ms": 11.088306339637889,
+        "tok_s": 83.31871844198845,
+        "first": {
+          "ttft_p50_ms": 40.72022088803351,
+          "tpot_p50_ms": 11.267744094854402,
+          "tok_s": 81.73837248360886,
+          "rounds": 5,
+          "output_hashes": [
+            "cabdc2f4827bda40e0cb3d3607a6466e34efdb1c93e964335c593c7605fc8f82"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 38.397155003622174,
+          "tpot_p50_ms": 10.908868584421374,
+          "tok_s": 84.89906440036805,
+          "rounds": 5,
+          "output_hashes": [
+            "cabdc2f4827bda40e0cb3d3607a6466e34efdb1c93e964335c593c7605fc8f82"
+          ]
+        },
+        "output_stable": true
+      },
+      "kt": {
+        "ttft_p50_ms": 41.36558237951249,
+        "tpot_p50_ms": 16.6128154791471,
+        "tok_s": 57.497176417236396,
+        "first": {
+          "ttft_p50_ms": 41.31678189150989,
+          "tpot_p50_ms": 16.55126876768566,
+          "tok_s": 57.708624665521356,
+          "rounds": 5,
+          "output_hashes": [
+            "8253c1ea92a11e9c20206feea93bff20aa99b3557c0dc034622a67ef96560c64"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 41.41438286751509,
+          "tpot_p50_ms": 16.674362190608537,
+          "tok_s": 57.28572816895144,
+          "rounds": 5,
+          "output_hashes": [
+            "8253c1ea92a11e9c20206feea93bff20aa99b3557c0dc034622a67ef96560c64"
+          ]
+        },
+        "output_stable": true
+      }
+    },
+    "ours_vs_paged_tpot_reduction_pct": 4.895147091413843,
+    "ours_vs_kt_tpot_reduction_pct": 36.52179278339005
+  },
+  {
+    "prompt_tokens": 256,
+    "batch": 4,
+    "new_tokens": 32,
+    "methods": {
+      "ours": {
+        "ttft_p50_ms": 50.80522951902822,
+        "tpot_p50_ms": 11.411825480360179,
+        "tok_s": 315.38456794528264,
+        "first": {
+          "ttft_p50_ms": 51.67801049537957,
+          "tpot_p50_ms": 11.438676062220287,
+          "tok_s": 314.0626456999256,
+          "rounds": 5,
+          "output_hashes": [
+            "1a4619a60ce47cb325965afe90265f2032dd7283915876dbf88e75baa7197118"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 49.932448542676866,
+          "tpot_p50_ms": 11.384974898500069,
+          "tok_s": 316.70649019063967,
+          "rounds": 5,
+          "output_hashes": [
+            "1a4619a60ce47cb325965afe90265f2032dd7283915876dbf88e75baa7197118"
+          ]
+        },
+        "output_stable": true
+      },
+      "paged": {
+        "ttft_p50_ms": 66.30076305009425,
+        "tpot_p50_ms": 11.41848803249999,
+        "tok_s": 304.35694813409714,
+        "first": {
+          "ttft_p50_ms": 68.95708304364234,
+          "tpot_p50_ms": 11.635337212693788,
+          "tok_s": 297.6731919080782,
+          "rounds": 5,
+          "output_hashes": [
+            "f85d39653320ffe95d08dbe676b791da96d695ccbe311132470038b6a5cdbba6"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 63.64444305654615,
+          "tpot_p50_ms": 11.201638852306191,
+          "tok_s": 311.04070436011614,
+          "rounds": 5,
+          "output_hashes": [
+            "f85d39653320ffe95d08dbe676b791da96d695ccbe311132470038b6a5cdbba6"
+          ]
+        },
+        "output_stable": true
+      },
+      "kt": {
+        "ttft_p50_ms": 68.91293596709147,
+        "tpot_p50_ms": 17.324327652703133,
+        "tok_s": 210.47549431047833,
+        "first": {
+          "ttft_p50_ms": 68.02888843230903,
+          "tpot_p50_ms": 16.91050571013963,
+          "tok_s": 215.23089683282936,
+          "rounds": 5,
+          "output_hashes": [
+            "f7c90f883e9d78d553aa818e8514c143fc5a61713fe215b590eecc3dcb4d4a0e"
+          ]
+        },
+        "repeat": {
+          "ttft_p50_ms": 69.79698350187391,
+          "tpot_p50_ms": 17.73814959526663,
+          "tok_s": 205.7200917881273,
+          "rounds": 5,
+          "output_hashes": [
+            "f7c90f883e9d78d553aa818e8514c143fc5a61713fe215b590eecc3dcb4d4a0e"
+          ]
+        },
+        "output_stable": true
+      }
+    },
+    "ours_vs_paged_tpot_reduction_pct": 0.05834881221443711,
+    "ours_vs_kt_tpot_reduction_pct": 34.12832111507901
+  }
+]

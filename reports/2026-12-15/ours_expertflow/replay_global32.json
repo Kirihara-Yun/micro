@@ -1,0 +1,111 @@
+{
+  "calibration": "reports\\2026-12-15\\ours_expertflow\\calib_routes.jsonl",
+  "heldout": "reports\\2026-12-15\\ours_expertflow\\heldout_routes.jsonl",
+  "layout": "reports\\2026-12-15\\ours_expertflow\\hot_global32.npz",
+  "heldout_requests": 4,
+  "heldout_route_mode": "greedy-batch",
+  "hot_slots_total": 384,
+  "block_bytes": 131072,
+  "policies": [
+    {
+      "locked_fraction": 0,
+      "cold_fetches": 7229,
+      "cold_fetch_fraction": 0.5833602324080052,
+      "cold_bytes_lower_bound": 947519488,
+      "per_layer_cold_fetches": [
+        697,
+        713,
+        660,
+        714,
+        575,
+        627,
+        465,
+        398,
+        461,
+        117,
+        840,
+        962
+      ]
+    },
+    {
+      "locked_fraction": 0.25,
+      "cold_fetches": 6346,
+      "cold_fetch_fraction": 0.512104583602324,
+      "cold_bytes_lower_bound": 831782912,
+      "per_layer_cold_fetches": [
+        626,
+        651,
+        592,
+        650,
+        508,
+        553,
+        397,
+        368,
+        366,
+        92,
+        705,
+        838
+      ]
+    },
+    {
+      "locked_fraction": 0.5,
+      "cold_fetches": 5542,
+      "cold_fetch_fraction": 0.44722401549386703,
+      "cold_bytes_lower_bound": 726401024,
+      "per_layer_cold_fetches": [
+        565,
+        617,
+        504,
+        559,
+        461,
+        502,
+        326,
+        316,
+        269,
+        77,
+        597,
+        749
+      ]
+    },
+    {
+      "locked_fraction": 0.75,
+      "cold_fetches": 4801,
+      "cold_fetch_fraction": 0.38742737249838605,
+      "cold_bytes_lower_bound": 629276672,
+      "per_layer_cold_fetches": [
+        526,
+        564,
+        424,
+        485,
+        385,
+        444,
+        271,
+        265,
+        184,
+        58,
+        503,
+        692
+      ]
+    },
+    {
+      "locked_fraction": 1,
+      "cold_fetches": 3797,
+      "cold_fetch_fraction": 0.3064073595868302,
+      "cold_bytes_lower_bound": 497680384,
+      "per_layer_cold_fetches": [
+        407,
+        462,
+        323,
+        360,
+        301,
+        336,
+        220,
+        206,
+        119,
+        44,
+        448,
+        571
+      ]
+    }
+  ]
+}

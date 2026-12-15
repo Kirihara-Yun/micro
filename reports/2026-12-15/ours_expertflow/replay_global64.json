@@ -1,0 +1,111 @@
+{
+  "calibration": "reports\\2026-12-15\\ours_expertflow\\calib_routes.jsonl",
+  "heldout": "reports\\2026-12-15\\ours_expertflow\\heldout_routes.jsonl",
+  "layout": "reports\\2026-12-15\\ours_expertflow\\hot_global64.npz",
+  "heldout_requests": 4,
+  "heldout_route_mode": "greedy-batch",
+  "hot_slots_total": 768,
+  "block_bytes": 131072,
+  "policies": [
+    {
+      "locked_fraction": 0,
+      "cold_fetches": 1122,
+      "cold_fetch_fraction": 0.09054228534538412,
+      "cold_bytes_lower_bound": 147062784,
+      "per_layer_cold_fetches": [
+        67,
+        61,
+        35,
+        123,
+        33,
+        58,
+        36,
+        79,
+        43,
+        16,
+        233,
+        338
+      ]
+    },
+    {
+      "locked_fraction": 0.25,
+      "cold_fetches": 1111,
+      "cold_fetch_fraction": 0.08965461588121369,
+      "cold_bytes_lower_bound": 145620992,
+      "per_layer_cold_fetches": [
+        67,
+        61,
+        35,
+        123,
+        33,
+        57,
+        36,
+        79,
+        43,
+        16,
+        231,
+        330
+      ]
+    },
+    {
+      "locked_fraction": 0.5,
+      "cold_fetches": 1082,
+      "cold_fetch_fraction": 0.08731439638476436,
+      "cold_bytes_lower_bound": 141819904,
+      "per_layer_cold_fetches": [
+        69,
+        64,
+        35,
+        124,
+        33,
+        61,
+        46,
+        76,
+        43,
+        16,
+        214,
+        301
+      ]
+    },
+    {
+      "locked_fraction": 0.75,
+      "cold_fetches": 1119,
+      "cold_fetch_fraction": 0.09030019367333764,
+      "cold_bytes_lower_bound": 146669568,
+      "per_layer_cold_fetches": [
+        88,
+        79,
+        47,
+        124,
+        42,
+        68,
+        54,
+        78,
+        38,
+        15,
+        217,
+        269
+      ]
+    },
+    {
+      "locked_fraction": 1,
+      "cold_fetches": 1290,
+      "cold_fetch_fraction": 0.10409941897998709,
+      "cold_bytes_lower_bound": 169082880,
+      "per_layer_cold_fetches": [
+        98,
+        125,
+        70,
+        122,
+        54,
+        85,
+        58,
+        82,
+        40,
+        27,
+        263,
+        266
+      ]
+    }
+  ]
+}
