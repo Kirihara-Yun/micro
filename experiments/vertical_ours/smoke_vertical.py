@@ -23,8 +23,13 @@ def main():
     control = CausalTransformer(cfg, "two")
     carried = VerticalTransformer(cfg, "two_vertical_carry")
     wrapped_control = VerticalTransformer(cfg, "two")
+    shared = VerticalTransformer(cfg, "two_vertical_shared_a")
+    combined = VerticalTransformer(cfg, "two_vertical_carry_shared_a")
     carried.load_state_dict(control.state_dict(), strict=True)
     wrapped_control.load_state_dict(control.state_dict(), strict=True)
+    for variant in (shared, combined):
+        assert variant.layers[0].ffn.blocks1 is variant.layers[1].ffn.blocks1
+        assert variant.layers[2].ffn.blocks1 is not variant.layers[1].ffn.blocks1
     assert all(torch.equal(a, b) for a, b in zip(control.state_dict().values(),
                                                    carried.state_dict().values()))
     ids = torch.randint(0, cfg.vocab_size, (2, 10))
@@ -38,6 +43,8 @@ def main():
         prefix = carried(altered)
         assert torch.equal(direct[:, :5], prefix[:, :5])
         torch.testing.assert_close(control(ids), wrapped_control(ids), atol=0, rtol=0)
+        assert torch.isfinite(shared(ids)).all()
+        assert torch.isfinite(combined(ids)).all()
         cache = KVCache(ids.size(1))
         chunks = [carried(ids[:, left:right], cache) for left, right in ((0, 4), (4, 7), (7, 10))]
         cached = torch.cat(chunks, dim=1)
@@ -51,7 +58,7 @@ def main():
         assert gradient is not None and torch.isfinite(gradient).all(), index
         if index > 0:
             assert layer.ffn.router1.weight.grad is None
-    print("vertical carry: paired weights, causal prefix, KV cache, and gradients passed")
+    print("vertical variants: paired weights, shared A identity, causal prefix, KV cache, and gradients passed")
 
 
 if __name__ == "__main__":

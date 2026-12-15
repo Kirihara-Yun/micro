@@ -17,7 +17,9 @@ from model_vertical import VerticalTransformer  # noqa: E402
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=("two", "two_vertical_carry"), required=True)
+    parser.add_argument("--kind", choices=("two", "two_vertical_carry",
+                                           "two_vertical_shared_a",
+                                           "two_vertical_carry_shared_a"), required=True)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--steps", type=int, required=True)

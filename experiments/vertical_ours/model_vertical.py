@@ -37,13 +37,17 @@ def forward_carry_ffn(ffn, x, carried):
 
 class VerticalTransformer(CausalTransformer):
     def __init__(self, cfg, kind):
-        if kind not in ("two", "two_vertical_carry"):
+        if kind not in ("two", "two_vertical_carry", "two_vertical_shared_a",
+                        "two_vertical_carry_shared_a"):
             raise ValueError(f"Unsupported vertical study kind: {kind}")
         super().__init__(cfg, "two")
         self.vertical_kind = kind
+        if "shared_a" in kind:
+            for index in range(1, cfg.n_layers, 2):
+                self.layers[index].ffn.blocks1 = self.layers[index - 1].ffn.blocks1
 
     def forward(self, ids, cache=None):
-        if self.vertical_kind == "two":
+        if self.vertical_kind in ("two", "two_vertical_shared_a"):
             return super().forward(ids, cache)
         length = ids.size(1)
         offset = 0 if cache is None else cache.length

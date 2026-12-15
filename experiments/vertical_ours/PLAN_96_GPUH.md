@@ -19,10 +19,12 @@ All runs use the same FineWeb-Edu train/validation arrays, 512-token context, BF
 | 6–7 | `two` / carry, seed 20261130 | 24 layers, d=2048, width 256 | 60M each | Test whether the carried route matters more with depth |
 | 8 | carry, seed 20261131 | 12 layers, d=2048, width 256 | 100M | Use remaining budget for a larger-model second seed; the budget may stop this case early |
 
+`run_followon_shared_a.sh` waits for the main queue's lock and uses any remaining GPU time for a second, independent vertical idea. `two_vertical_shared_a` ties each adjacent pair of A matrix tables, retaining independent B tables and normal routing; `two_vertical_carry_shared_a` combines this parameter reuse with route carry. Both are screened at 6 layers and 50M tokens with the same two seeds. The shared A parameters can potentially reuse a single resident table across adjacent layers at inference, rather than merely reusing a route. These follow-on cases never exceed the same global 96-hour ledger.
+
 The existing 12-layer control is `/data/qinzy/micro_ab_12l_200m/latest.pt` (200M tokens, seed 20261130). The controller's source is the previously validated resumable training snapshot at `/home/qinzy/micro_training_resumable_20261213`; the new model and queue files are at `/home/qinzy/micro_vertical_20261215`. Both source trees match the corresponding files committed to this repository.
 
 ## Readout
 
 After each paired case, read fixed-sample NLL, route occupancy and cross-layer A/B route reuse. For the 12/24-layer models, export both variants to the same SGLang offload path, fit layer-aware hot layouts under the same GPU FFN byte budget, and measure TTFT, TPOT, throughput, H2D traffic, and peak memory on identical token-ID workloads. The carried model needs a serving adapter that propagates route IDs across layers; the queue does not claim serving results until that adapter passes output parity and KV-cache checks. Compare layer-aware layouts and the current global static layout under the same budget.
 
-An initial three-layer CPU smoke passed identical initial tensors, causal prefix invariance, segmented KV-cache decode, and finite B-router gradients. The resumable runner's crash and foreign-GPU-process simulations passed. The first real A100 case begins only when the GPU is idle.
+An initial three-layer CPU smoke passed identical initial tensors for control/carry, causal prefix invariance, segmented KV-cache decode, and finite B-router gradients. The shared A variants additionally check that adjacent layers refer to the same parameter. The resumable runner's crash and foreign-GPU-process simulations passed. The first real A100 case begins only when the GPU is idle.
