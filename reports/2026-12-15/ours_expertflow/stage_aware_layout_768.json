@@ -1,0 +1,138 @@
+{
+  "calibration": "reports\\2026-12-15\\ours_expertflow\\calib_routes.jsonl",
+  "heldout": "reports\\2026-12-15\\ours_expertflow\\heldout_routes.jsonl",
+  "cohort": 4,
+  "total_slots": 768,
+  "rows": [
+    {
+      "b_weight": 0.25,
+      "slots_by_layer": [
+        88,
+        116,
+        78,
+        67,
+        67,
+        63,
+        44,
+        50,
+        32,
+        22,
+        56,
+        85
+      ],
+      "hits": [
+        5594,
+        5411
+      ],
+      "misses": [
+        559,
+        828
+      ],
+      "total_cold_bytes": 181796864
+    },
+    {
+      "b_weight": 0.5,
+      "slots_by_layer": [
+        88,
+        103,
+        73,
+        70,
+        69,
+        65,
+        48,
+        51,
+        34,
+        23,
+        57,
+        87
+      ],
+      "hits": [
+        5536,
+        5542
+      ],
+      "misses": [
+        617,
+        697
+      ],
+      "total_cold_bytes": 172228608
+    },
+    {
+      "b_weight": 1,
+      "slots_by_layer": [
+        92,
+        108,
+        79,
+        71,
+        67,
+        62,
+        47,
+        48,
+        32,
+        23,
+        57,
+        82
+      ],
+      "hits": [
+        5430,
+        5665
+      ],
+      "misses": [
+        723,
+        574
+      ],
+      "total_cold_bytes": 170000384
+    },
+    {
+      "b_weight": 2,
+      "slots_by_layer": [
+        90,
+        101,
+        74,
+        72,
+        69,
+        64,
+        48,
+        48,
+        33,
+        24,
+        59,
+        86
+      ],
+      "hits": [
+        5351,
+        5716
+      ],
+      "misses": [
+        802,
+        523
+      ],
+      "total_cold_bytes": 173670400
+    },
+    {
+      "b_weight": 4,
+      "slots_by_layer": [
+        91,
+        108,
+        76,
+        68,
+        72,
+        62,
+        48,
+        48,
+        32,
+        26,
+        60,
+        77
+      ],
+      "hits": [
+        5218,
+        5834
+      ],
+      "misses": [
+        935,
+        405
+      ],
+      "total_cold_bytes": 175636480
+    }
+  ]
+}
