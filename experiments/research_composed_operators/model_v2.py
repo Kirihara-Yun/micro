@@ -54,6 +54,26 @@ class TwoStageSharedAFFN(TwoStageFFN):
         return self.w_out(second)
 
 
+class TwoStageRoutedSharedAFFN(TwoStageFFN):
+    """Keep the 16-way A router and gate, but share the A matrix within each group."""
+
+    def __init__(self, cfg):
+        super().__init__(cfg)
+        self.blocks1 = nn.Parameter(torch.empty(cfg.n_groups, cfg.group_dim, cfg.group_dim))
+
+    def forward(self, x):
+        batch, length, _ = x.shape
+        hidden = _swiglu(self.w_gate(x), self.w_up(x))
+        hidden = hidden.reshape(batch, length, self.cfg.n_groups, self.cfg.group_dim)
+        logits = self.router1(x).reshape(batch, length, self.cfg.n_groups, self.cfg.n_candidates)
+        probabilities, ids = _router_top1(logits, self.cfg.router_temp)
+        weight = probabilities.gather(-1, ids.unsqueeze(-1))
+        first = torch.einsum("bsgi,gio->bsgo", hidden, self.blocks1) * weight
+        exchanged = first.flatten(-2).index_select(-1, self.swap_idx).reshape_as(first)
+        second = self._stage(exchanged, x, self.blocks2, self.router2)
+        return self.w_out(second)
+
+
 class TwoStageFourAFFN(TwoStageFFN):
     """Four routed, GPU-resident A choices and full conditional B table."""
 
@@ -78,8 +98,9 @@ class CausalTransformer(CausalTransformerReference):
         no_swap = kind == "two_no_swap"
         parallel = kind == "two_parallel"
         shared_a = kind == "two_shared_a"
+        routed_shared_a = kind == "two_routed_shared_a"
         four_a = kind == "two_a4"
-        if no_swap or parallel or shared_a or four_a:
+        if no_swap or parallel or shared_a or routed_shared_a or four_a:
             kind = "two"
         super().__init__(cfg, kind)
         # Isolate shared backbone initialization from the size of the FFN.
@@ -103,6 +124,9 @@ class CausalTransformer(CausalTransformerReference):
         if shared_a:
             for layer in self.layers:
                 layer.ffn = TwoStageSharedAFFN(cfg)
+        if routed_shared_a:
+            for layer in self.layers:
+                layer.ffn = TwoStageRoutedSharedAFFN(cfg)
         if four_a:
             for layer in self.layers:
                 layer.ffn = TwoStageFourAFFN(cfg)
@@ -119,7 +143,7 @@ class CausalTransformer(CausalTransformerReference):
                         table.normal_(std=0.02 / math.sqrt(cfg.group_dim))
                         a_scale = 1 if shared_a else (4 if four_a else cfg.n_candidates)
                         table.add_(identity).mul_(
-                            a_scale if table is ffn.blocks1 else cfg.n_candidates)
+                            a_scale if kind == "two" and table is ffn.blocks1 else cfg.n_candidates)
                         if router is not None:
                             router.weight.mul_(0.1)
                     if no_swap:
