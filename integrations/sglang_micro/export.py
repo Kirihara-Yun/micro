@@ -13,7 +13,7 @@ def export(checkpoint: Path, output: Path, expert_alignment: int = 1):
         raise ValueError("Expert alignment must be positive")
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     settings = state["settings"]
-    if settings["kind"] not in ("two", "two_no_swap", "moe"):
+    if settings["kind"] not in ("two", "two_no_swap", "two_vertical_carry", "moe"):
         raise ValueError("Expected a two-stage or one-expert-per-token MoE checkpoint")
     cfg = settings["config"]
     output.mkdir(parents=True, exist_ok=True)
@@ -35,6 +35,8 @@ def export(checkpoint: Path, output: Path, expert_alignment: int = 1):
     }
     weights = {}
     native = settings["kind"] == "moe"
+    if settings["kind"] == "two_vertical_carry":
+        config["micro_kind"] = "two_vertical_carry"
     if native:
         intermediate = cfg["moe_intermediate"]
         padding = (-intermediate) % expert_alignment

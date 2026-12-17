@@ -207,6 +207,31 @@ class RoutedFFN(nn.Module):
         prob, ids = _router_top1(logits, self.cfg.router_temp)
         return ids, prob.gather(-1, ids.unsqueeze(-1))
 
+    def prefetch_vertical_a(self, route):
+        """Issue the next layer's A delivery while the preceding layer runs.
+
+        This path owns a separate output allocation so the existing shared
+        staging arena cannot be overwritten by the preceding layer's B copy.
+        The caller uses it only for short incremental decode requests.
+        """
+        if self.policy != MAPPED_HOT_FUSED_INPUT_POLICY:
+            return
+        from mapped_hot import select_mapped_hot
+
+        ids = route[0]
+        if self.copy_stream is None:
+            self.copy_stream = torch.cuda.Stream(device=ids.device)
+        self.copy_stream.wait_stream(torch.cuda.current_stream(ids.device))
+        with torch.cuda.stream(self.copy_stream):
+            weights = select_mapped_hot(
+                self.bank, ids, 0, self.hot_bank, self.hot_slots,
+                dedup=True, small_batch=True,
+            )
+            ready = self.copy_stream.record_event()
+        if getattr(self, "_vertical_pending_a", None) is not None:
+            raise RuntimeError("The previous vertical A delivery was not consumed")
+        self._vertical_pending_a = weights, ready
+
     def apply_stage(self, h, stage, ids):
         if self.policy in RESIDENT_POLICIES:
             selected = self.bank[stage, self.groups, ids]
@@ -231,7 +256,12 @@ class RoutedFFN(nn.Module):
             chunks.append(self.multiply(hidden, selected))
         return torch.cat(chunks).view_as(h)
 
-    def forward(self, x):
+    def forward(self, x, *, carried=None, next_ffn=None, early_prefetch=False):
+        vertical = carried is not None or next_ffn is not None
+        if vertical and self.stages != 2:
+            raise ValueError("Vertical routing requires a two-stage A/B FFN")
+        if early_prefetch and not vertical:
+            raise ValueError("Early A delivery requires vertical routing")
         if self.fused_input and not x.is_cuda:
             raise ValueError("mapped-hot-fused-input requires CUDA")
         jointly_routed = self.policy in ("joint-copy", *CUDA_POLICIES)
@@ -267,6 +297,12 @@ class RoutedFFN(nn.Module):
                           for stage in range(self.stages)]
             else:
                 routes = [self.route(x, router) for router in self.routers]
+            if vertical:
+                if carried is not None:
+                    routes[0] = carried
+                if (early_prefetch and next_ffn is not None and x.size(1) == 1
+                        and x.size(0) <= 4):
+                    next_ffn.prefetch_vertical_a(routes[1])
             if self.copy_stream is None:
                 self.copy_stream = (self.shared_staging.shared_copy_stream(x.device, self.copy_stream_group)
                                     if self.shared_staging is not None and
@@ -274,7 +310,13 @@ class RoutedFFN(nn.Module):
                                      int(os.environ.get("MICRO_AB_COPY_STREAM_POOL", "0")) > 0) else
                                     torch.cuda.Stream(device=x.device))
             self.copy_stream.wait_stream(torch.cuda.current_stream(x.device))
-            mapped_weights, mapped_ready = [], []
+            pending_a = getattr(self, "_vertical_pending_a", None) if vertical else None
+            if pending_a is not None:
+                if tiled_prefill or self.policy != MAPPED_HOT_FUSED_INPUT_POLICY:
+                    raise RuntimeError("Early A delivery is only valid for short mapped decode")
+                self._vertical_pending_a = None
+            mapped_weights = [pending_a[0]] if pending_a is not None else []
+            mapped_ready = [pending_a[1]] if pending_a is not None else []
             paired = (self.policy == MAPPED_HOT_PAIRED_INPUT_POLICY and self.stages == 2
                       and x.size(0) == x.size(1) == 1)
             staging = self.shared_staging.views(x, self.bank) if self.shared_staging else None
@@ -297,6 +339,8 @@ class RoutedFFN(nn.Module):
                     () if paired else routes[:1] if (self.policy == MAPPED_SERIAL_POLICY or
                                                      single_prefill) else routes
                 ):
+                    if stage == 0 and pending_a is not None:
+                        continue
                     if direct_hot_prefill and self.all_hot:
                         weights = self.hot_bank
                     elif use_indirect:
@@ -354,6 +398,9 @@ class RoutedFFN(nn.Module):
             scores = torch.stack([route[1] for route in routes], dim=-3)
             h = self.project_exchange(h, self.bank, ids, scores, self.swap_idx)
             return self.w_out(h.flatten(-2))
+        if vertical and not mapped_pull and not jointly_routed:
+            routes = [carried if carried is not None else self.route(x, self.routers[0]),
+                      self.route(x, self.routers[1])]
         if jointly_routed and not early_async and not mapped_pull:
             routes = [self.route(x, router) for router in self.routers]
             ids = torch.stack([route[0] for route in routes]).to("cpu")
@@ -453,9 +500,11 @@ class RoutedFFN(nn.Module):
                 if self.fused_router:
                     stage_ids, weight = ids[:, :, stage], scores[:, :, stage]
                 else:
-                    stage_ids, weight = self.route(x, self.routers[stage])
+                    stage_ids, weight = (routes[stage] if vertical else
+                                         self.route(x, self.routers[stage]))
                 h = self.apply_stage(h, stage, stage_ids) * weight
-        return self.w_out(h.flatten(-2))
+        output = self.w_out(h.flatten(-2))
+        return (output, routes[1]) if vertical else output
 
     def enqueue_stages(self, selected, device):
         if self.copy_stream is None:

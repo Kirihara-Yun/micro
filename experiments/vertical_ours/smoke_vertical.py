@@ -13,7 +13,8 @@ sys.path.insert(0, str(SOURCE))
 import torch  # noqa: E402
 from model import ModelConfig  # noqa: E402
 from model_v2 import CausalTransformer, KVCache  # noqa: E402
-from model_vertical import VerticalTransformer  # noqa: E402
+from execution_runtime import RoutedFFN  # noqa: E402
+from model_vertical import VerticalTransformer, forward_carry_ffn  # noqa: E402
 
 
 def main():
@@ -49,6 +50,19 @@ def main():
         chunks = [carried(ids[:, left:right], cache) for left, right in ((0, 4), (4, 7), (7, 10))]
         cached = torch.cat(chunks, dim=1)
         torch.testing.assert_close(direct, cached, atol=2e-4, rtol=2e-4)
+        # The serving FFN must reproduce the trained carried route and score.
+        first, second = (RoutedFFN(carried.layers[i].ffn, "resident", torch.float32)
+                         for i in (0, 1))
+        first_input = torch.randn(2, 3, cfg.d_model)
+        second_input = torch.randn_like(first_input)
+        expected_first, expected_route = forward_carry_ffn(
+            carried.layers[0].ffn, first_input, None)
+        expected_second, _ = forward_carry_ffn(
+            carried.layers[1].ffn, second_input, expected_route)
+        actual_first, route = first(first_input, next_ffn=second)
+        actual_second, _ = second(second_input, carried=route)
+        torch.testing.assert_close(actual_first, expected_first, atol=1e-5, rtol=1e-5)
+        torch.testing.assert_close(actual_second, expected_second, atol=1e-5, rtol=1e-5)
     carried.train()
     logits = carried(ids)
     loss = torch.nn.functional.cross_entropy(logits[:, :-1].transpose(1, 2), ids[:, 1:])

@@ -44,16 +44,20 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:31234")
     parser.add_argument("--prompts", required=True)
     parser.add_argument("--prompt-len", type=int, default=32)
+    parser.add_argument("--row-offset", type=int, default=0,
+                        help="First prompt row; use held-out rows for final timing")
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--tokens", type=int, default=32)
     parser.add_argument("--rounds", type=int, default=5)
     args = parser.parse_args()
-    if args.tokens < 2 or min(args.batch, args.rounds, args.prompt_len) < 1:
+    if (args.tokens < 2 or min(args.batch, args.rounds, args.prompt_len) < 1
+            or args.row_offset < 0):
         parser.error("Require positive workload sizes and at least two output tokens")
     data = np.load(args.prompts, mmap_mode="r")
-    if data.ndim != 2 or data.shape[0] < args.batch or data.shape[1] < args.prompt_len:
+    if (data.ndim != 2 or data.shape[0] < args.row_offset + args.batch or
+            data.shape[1] < args.prompt_len):
         parser.error("Prompt file does not contain enough rows and columns")
-    prompts = data[:args.batch, :args.prompt_len].tolist()
+    prompts = data[args.row_offset:args.row_offset + args.batch, :args.prompt_len].tolist()
     with ThreadPoolExecutor(max_workers=args.batch) as pool:
         for index in range(args.rounds + 1):
             barrier = Barrier(args.batch)
@@ -65,6 +69,7 @@ def main():
             ttft, tpot, finish, start, output = zip(*records)
             elapsed = max(finish) - min(start)
             print(json.dumps(dict(round=index, batch=args.batch, prompt_tokens=args.prompt_len,
+                                  row_offset=args.row_offset,
                                   new_tokens=args.tokens, ttft_p50_ms=float(np.median(ttft)) * 1000,
                                   tpot_p50_ms=float(np.median(tpot)) * 1000,
                                   tok_s=args.batch * args.tokens / elapsed,

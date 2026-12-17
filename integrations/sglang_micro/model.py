@@ -271,7 +271,13 @@ class MicroComposedForCausalLM(nn.Module):
         self.tok = VocabParallelEmbedding(cfg.vocab_size, cfg.d_model)
         self.position = nn.Embedding(cfg.context, cfg.d_model)
         self.native = getattr(config, "micro_kind", "two") == "moe"
+        self.vertical_carry = getattr(config, "micro_kind", "two") == "two_vertical_carry"
+        self.vertical_early_prefetch = os.environ.get("MICRO_VERTICAL_EARLY_PREFETCH") == "1"
+        if self.vertical_early_prefetch and not self.vertical_carry:
+            raise ValueError("MICRO_VERTICAL_EARLY_PREFETCH requires a carried A/B checkpoint")
         self.ab_policy = os.environ.get("MICRO_SGLANG_POLICY", "mapped-pull")
+        if self.vertical_early_prefetch and self.ab_policy != "mapped-hot-fused-input":
+            raise ValueError("Early vertical A delivery requires mapped-hot-fused-input")
         mapped = self.ab_policy in (MAPPED_POLICY, MAPPED_SERIAL_POLICY, MAPPED_DEDUP_POLICY,
                                     *MAPPED_HOT_POLICIES)
         host_candidates = mapped and os.environ.get("MICRO_AB_HOST_CANDIDATE_LOAD") == "1"
@@ -286,8 +292,20 @@ class MicroComposedForCausalLM(nn.Module):
 
     def forward(self, input_ids, positions, forward_batch):
         x = self.tok(input_ids) + self.position(positions)
-        for layer in self.layers:
-            x = layer(x, forward_batch)
+        if self.vertical_carry:
+            carried = None
+            for index, layer in enumerate(self.layers):
+                x = x + layer.attn(layer.norm1(x), forward_batch)
+                next_ffn = (self.layers[index + 1].ffn if index + 1 < len(self.layers)
+                            else None)
+                output, carried = layer.ffn(
+                    layer.norm2(x).unsqueeze(1), carried=carried, next_ffn=next_ffn,
+                    early_prefetch=self.vertical_early_prefetch,
+                )
+                x = x + output.squeeze(1)
+        else:
+            for layer in self.layers:
+                x = layer(x, forward_batch)
         return self.logits_processor(input_ids, self.norm(x), self.lm_head, forward_batch)
 
     def load_weights(self, weights):
