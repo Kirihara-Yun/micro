@@ -35,9 +35,9 @@ The 1704-slot 12-layer budget matches the earlier 142-slot/layer capacity; 512 a
 Run after the 96 GPU-hour training controller releases the A100. The queue is training only; this serving run is a separate experiment. The repository files are sufficient to prepare inputs and launch the first matched serving test.
 
 ```bash
-cd /home/qinzy/micro
+cd /home/qinzy/micro_vertical_serving_20261217
 PY=/home/qinzy/.conda/envs/kt/bin/python
-DATA=experiments/research_composed_operators/data/val.npy
+DATA=/home/qinzy/micro/experiments/research_composed_operators/data/val.npy
 OUT=/data/qinzy/vertical_serving_20261217
 mkdir -p "$OUT"
 
@@ -90,7 +90,7 @@ export MICRO_CARRY_CHECKPOINT=/data/qinzy/micro_vertical_96h_20261215/full12_car
 export MICRO_CONTROL_LAYOUT=/data/qinzy/vertical_serving_20261217/control_512.npz
 export MICRO_CARRY_LAYOUT=/data/qinzy/vertical_serving_20261217/carry_512.npz
 export MICRO_PROMPTS=/home/qinzy/micro/experiments/research_composed_operators/data/val.npy
-export MICRO_RESEARCH_SOURCE=/home/qinzy/micro/experiments/research_composed_operators
+export MICRO_RESEARCH_SOURCE=/home/qinzy/micro_vertical_serving_20261217/experiments/research_composed_operators
 export MICRO_BENCH_OUTPUT=/data/qinzy/vertical_serving_20261217/serve_512
 export CUDA_HOME=/usr/local/cuda-12.6 CUDAHOSTCXX=/usr/bin/g++-12
 export TORCH_CUDA_ARCH_LIST=8.0 MAX_JOBS=2 MICRO_TORCH_CUDA_CAP_MIB=8192
