@@ -111,6 +111,12 @@ for variant in control carry_late carry_early carry_early_repeat carry_late_repe
             --url "http://127.0.0.1:$PORT" --row-offset "$ROW_OFFSET" --bf16 \
             > "$OUT/${variant}_parity.json"
     fi
+    allowed_pids="$(nvidia-smi --query-compute-apps=pid \
+        --format=csv,noheader,nounits | sort -u)"
+    if [[ -z "$allowed_pids" ]]; then
+        echo "No serving worker appeared in GPU process accounting" >&2
+        exit 1
+    fi
     nvidia-smi --query-compute-apps=pid,used_gpu_memory \
         --format=csv,noheader,nounits --loop-ms=100 \
         > "$OUT/${variant}_gpu_memory.csv" &
@@ -126,6 +132,15 @@ for variant in control carry_late carry_early carry_early_repeat carry_late_repe
         done
     done
     stop
+    observed_pids="$(cut -d, -f1 "$OUT/${variant}_gpu_memory.csv" | tr -d ' ' | \
+        grep -E '^[0-9]+$' | sort -u || true)"
+    while read -r pid; do
+        [[ -z "$pid" ]] && continue
+        if ! grep -qx "$pid" <<< "$allowed_pids"; then
+            echo "A second GPU process appeared during $variant: PID $pid" >&2
+            exit 75
+        fi
+    done <<< "$observed_pids"
     for ((attempt=0; attempt<80; attempt++)); do
         if check_idle_gpu >/dev/null 2>&1; then break; fi
         sleep 0.25
